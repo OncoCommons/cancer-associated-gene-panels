@@ -1,0 +1,8 @@
+.DS_Store
+.claude/
+node_modules/
+
+# Internal tooling that builds genepanels/ from its upstream sources. Kept out
+# of the public repository on purpose — the panels themselves, and the
+# panelSource column on every row, are the published record.
+/local/

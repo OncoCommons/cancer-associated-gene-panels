@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver Gene Panel Workbench</title>
+<meta name="description" content="Compare Driver Gene Panels and export union/intersection/difference as a valid hmftools DriverGenePanel TSV.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%F0%9F%A7%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Driver Gene Panel Workbench</h1>
+      <span class="sub">compare &middot; merge &middot; export</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn sm" id="btn-source">Panel source&hellip;</button>
+    <button class="btn sm icon" id="btn-theme" title="Toggle light/dark" aria-label="Toggle light/dark">◐</button>
+  </header>
+
+  <div class="main">
+
+    <aside class="sidebar">
+
+      <div id="source-config" hidden>
+        <h2 class="section">Panel source</h2>
+        <label class="field">
+          <span>GitHub repository (owner/name)</span>
+          <input type="text" id="src-repo" placeholder="OncoCommons/cancer-associated-gene-panels" spellcheck="false">
+        </label>
+        <div class="row">
+          <label class="field" style="flex:1">
+            <span>Ref</span>
+            <input type="text" id="src-ref" value="main" spellcheck="false">
+          </label>
+          <label class="field" style="flex:1">
+            <span>Path</span>
+            <input type="text" id="src-path" value="genepanels" spellcheck="false">
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn sm primary" id="btn-load-repo">Load</button>
+          <button class="btn sm" id="btn-reset-repo">Use bundled</button>
+        </div>
+        <p class="note" style="margin:8px 0 0">Reads <span class="mono">manifest.json</span> from that folder, or falls back to listing <span class="mono">*.tsv</span> via the GitHub API.</p>
+      </div>
+
+      <div>
+        <h2 class="section">Available panels</h2>
+        <div id="repo-status" class="note" style="margin-bottom:8px">Loading&hellip;</div>
+        <div id="repo-list"></div>
+      </div>
+
+      <div>
+        <h2 class="section">Add your own</h2>
+        <div class="dropzone" id="dropzone">
+          <strong>Drop .tsv files</strong><br>or click to choose
+        </div>
+        <input type="file" id="file-input" accept=".tsv,.txt,text/tab-separated-values" multiple hidden>
+        <details style="margin-top:8px">
+          <summary class="note" style="cursor:pointer">Paste a panel instead</summary>
+          <label class="field" style="margin-top:6px">
+            <span>Name</span>
+            <input type="text" id="paste-name" placeholder="pasted panel">
+          </label>
+          <textarea id="paste-text" rows="5" placeholder="gene&#9;reportMissense&#9;&hellip;"></textarea>
+          <button class="btn sm" id="btn-paste" style="margin-top:6px">Add panel</button>
+        </details>
+      </div>
+
+      <div>
+        <h2 class="section">Loaded <span id="loaded-count" class="badge">0</span></h2>
+        <div id="loaded-list"><p class="note">Nothing loaded yet.</p></div>
+      </div>
+
+    </aside>
+
+    <main class="content">
+
+      <!-- Rides at the top of every tab: which panels are loaded and which
+           role each one holds, so a colour elsewhere always has a name. -->
+      <div class="contenthead">
+        <div id="panelbar" class="panelbar" hidden></div>
+        <div class="tabs">
+          <button data-tab="overview" class="on">Overview</button>
+          <button data-tab="compare">Compare</button>
+          <button data-tab="export">Merge &amp; export</button>
+        </div>
+      </div>
+
+      <!-- ------------------------------------------------------ overview -->
+      <section id="tab-overview">
+        <div id="overview-body"></div>
+      </section>
+
+      <!-- ------------------------------------------------------- compare -->
+      <section id="tab-compare" hidden>
+        <div id="compare-body"></div>
+      </section>
+
+      <!-- -------------------------------------------------------- export -->
+      <section id="tab-export" hidden>
+        <div id="export-body"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="panel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

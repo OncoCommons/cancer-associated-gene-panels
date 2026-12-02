@@ -1,0 +1,88 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'genepanels/v*'
+      - 'app/v*'
+  pull_request:
+
+jobs:
+  panels:
+    name: Validate panel files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate genepanels/ against the DriverGenePanel schema
+        run: python3 scripts/validate_panels.py
+
+      # The manifest is derived from the panel files, so a panel added
+      # without regenerating it would be invisible to the app. This is the
+      # one step that has to be run after dropping a file in.
+      - name: manifest.json is current
+        run: python3 scripts/build_manifest.py --check
+
+  logic:
+    name: Test diff / merge logic
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Behaviour of panel.js, on fixtures
+        run: node scripts/test-panel.js
+
+      # Conformance for whatever is in genepanels/. Names no panel, so a new
+      # one is covered the moment it is added.
+      - name: Every panel in genepanels/ conforms
+        run: node scripts/test-panels.js
+
+  release-version:
+    name: Released panels declare the release tag
+    # Only panel releases carry a panel version. An app/v* tag never touches
+    # panel metadata, so it is skipped here.
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'genepanels/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Panels changed in this release must carry its tag in panelVersion
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"              # e.g. genepanels/v2.1.0
+          VERSION="${TAG#genepanels/}"          # e.g. v2.1.0
+
+          # --match keeps this from picking up an app/v* tag as the predecessor.
+          PREV="$(git describe --tags --abbrev=0 --match 'genepanels/v*' "${TAG}^" 2>/dev/null || true)"
+
+          if [ -z "${PREV}" ]; then
+            echo "No previous panel release — checking every panel against ${VERSION}."
+            # Panels live at genepanels/<cancer type>/<vendor>/<panel>.tsv, so
+            # this has to recurse. A glob would match nothing and, under
+            # 'set -e', take the whole step down with it.
+            CHANGED="$(find genepanels -type f -name '*.tsv' | sort)"
+          else
+            echo "Comparing ${PREV}..${TAG}"
+            # '*' in a git pathspec crosses '/', so this does reach the
+            # nested files.
+            CHANGED="$(git diff --name-only "${PREV}".."${TAG}" -- 'genepanels/*.tsv')"
+          fi
+
+          if [ -z "${CHANGED}" ]; then
+            echo "No panel file changed in this release; nothing to check."
+            exit 0
+          fi
+
+          echo "Changed panels:"
+          echo "${CHANGED}"
+          # shellcheck disable=SC2086
+          python3 scripts/validate_panels.py --release-tag "${VERSION}" ${CHANGED}

@@ -1,0 +1,843 @@
+/* Driver Gene Panel Workbench — styles */
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --surface-3: #e6e9ee;
+  --border: #d8dde5;
+  --border-strong: #c0c7d1;
+  --text: #1b2028;
+  --text-dim: #5c6675;
+  --text-faint: #8a93a1;
+  --accent: #2f6fd0;
+  --accent-soft: #e5eefb;
+  --add: #1a7f45;
+  --add-bg: #e4f6ea;
+  --add-border: #a8ddbc;
+  --del: #b4262a;
+  --del-bg: #fdeaea;
+  --del-border: #f0b7b7;
+  /* Panel identity. A, B and C mean the same thing everywhere they appear —
+     sidebar selection, diff columns, Venn, patch lines — so a colour always
+     names a panel rather than a kind of change. Red and blue are the
+     OncoCommons brand pair. */
+  --a: #e2483b;
+  --a-bg: #fdecea;
+  --a-border: #f3b4ae;
+  --b: #1e4fc2;
+  --b-bg: #e9eefb;
+  --b-border: #b3c4ec;
+  --c: #9a6400;
+  --c-bg: #fdf3e0;
+  --c-border: #ecd19a;
+  /* Venn regions blend their members, so A ∩ B reads as purple rather than
+     as a third arbitrary colour. */
+  --ab: #803f80;
+  --ac: #be561d;
+  --bc: #4a7352;
+  --abc: #6e5a52;
+  /* Asteroid 3, for the four gene categories. The palette value is the
+     border and the accent; the text is darkened where it would otherwise
+     fail against a light tint. */
+  --onco: #5495cf;
+  --onco-fg: #40719d;
+  --onco-bg: #eaf2f9;
+  --tsg: #db4743;
+  --tsg-fg: #bf3e3a;
+  --tsg-bg: #fbe9e8;
+  --germ: #f5af4d;
+  --germ-fg: #93692e;
+  --germ-bg: #fef5ea;
+  --pgx: #7c873e;
+  --pgx-fg: #687134;
+  --pgx-bg: #eff1e8;
+  /* "Changed" needs its own identity, clear of A, B and C — it marks a kind
+     of difference, not a panel. Warnings keep amber, which is what that
+     convention is for; the two used to share one token. */
+  --mod: #6b4f9e;
+  --mod-bg: #f2edf9;
+  --mod-border: #d0c2e6;
+  --warn: #9a6400;
+  --warn-bg: #fdf3e0;
+  --warn-border: #ecd19a;
+  --same: #6b7483;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  --radius: 8px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181d;
+    --surface: #1c2026;
+    --surface-2: #23282f;
+    --surface-3: #2c323a;
+    --border: #333a44;
+    --border-strong: #454e5a;
+    --text: #e6e9ee;
+    --text-dim: #a2abb8;
+    --text-faint: #767f8c;
+    --accent: #6ba3f0;
+    --accent-soft: #1e2b3d;
+    --add: #5fd38d;
+    --add-bg: #15291e;
+    --add-border: #2c5a3e;
+    --del: #f58a8a;
+    --del-bg: #2c1819;
+    --del-border: #5e2f31;
+    /* Same three identities, lifted for contrast on the dark surface. The
+       brand blue is too dark here, so this is the lighter blue from the
+       same palette. */
+    --a: #f0675a;
+    --a-bg: #2e1816;
+    --a-border: #6b2f29;
+    --b: #6f8edb;
+    --b-bg: #161d33;
+    --b-border: #2f4480;
+    --c: #e8b860;
+    --c-bg: #2b2317;
+    --c-border: #5c4824;
+    --ab: #a97fd0;
+    --ac: #ec8f55;
+    --bc: #8fc49a;
+    --abc: #b3a295;
+    --onco: #5495cf;
+    --onco-fg: #5495cf;
+    --onco-bg: #1b242f;
+    --tsg: #db4743;
+    --tsg-fg: #df5d5a;
+    --tsg-bg: #291d21;
+    --germ: #f5af4d;
+    --germ-fg: #f5af4d;
+    --germ-bg: #2b2722;
+    --pgx: #7c873e;
+    --pgx-fg: #848e4a;
+    --pgx-bg: #1f2320;
+    --mod: #b9a3dd;
+    --mod-bg: #231d33;
+    --mod-border: #453a63;
+    --warn: #e8b860;
+    --warn-bg: #2b2317;
+    --warn-border: #5c4824;
+    --same: #8a93a1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px rgba(0, 0, 0, .4);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #15181d;
+  --surface: #1c2026;
+  --surface-2: #23282f;
+  --surface-3: #2c323a;
+  --border: #333a44;
+  --border-strong: #454e5a;
+  --text: #e6e9ee;
+  --text-dim: #a2abb8;
+  --text-faint: #767f8c;
+  --accent: #6ba3f0;
+  --accent-soft: #1e2b3d;
+  --add: #5fd38d;
+  --add-bg: #15291e;
+  --add-border: #2c5a3e;
+  --del: #f58a8a;
+  --del-bg: #2c1819;
+  --del-border: #5e2f31;
+  --a: #f0675a;
+  --a-bg: #2e1816;
+  --a-border: #6b2f29;
+  --b: #6f8edb;
+  --b-bg: #161d33;
+  --b-border: #2f4480;
+  --c: #e8b860;
+  --c-bg: #2b2317;
+  --c-border: #5c4824;
+  --ab: #a97fd0;
+  --ac: #ec8f55;
+  --bc: #8fc49a;
+  --abc: #b3a295;
+  --onco: #5495cf;
+  --onco-fg: #5495cf;
+  --onco-bg: #1b242f;
+  --tsg: #db4743;
+  --tsg-fg: #df5d5a;
+  --tsg-bg: #291d21;
+  --germ: #f5af4d;
+  --germ-fg: #f5af4d;
+  --germ-bg: #2b2722;
+  --pgx: #7c873e;
+  --pgx-fg: #848e4a;
+  --pgx-bg: #1f2320;
+  --mod: #b9a3dd;
+  --mod-bg: #231d33;
+  --mod-border: #453a63;
+  --warn: #e8b860;
+  --warn-bg: #2b2317;
+  --warn-border: #5c4824;
+  --same: #8a93a1;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px rgba(0, 0, 0, .4);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* ---------------------------------------------------------------- layout */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand h1 { font-size: 15px; font-weight: 650; margin: 0; letter-spacing: -.01em; white-space: nowrap; }
+.brand .sub { font-size: 12px; color: var(--text-faint); white-space: nowrap; }
+.topbar .spacer { flex: 1 1 auto; }
+
+.main {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+
+.sidebar {
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 53px;
+  max-height: calc(100vh - 53px);
+  overflow-y: auto;
+}
+
+.content { padding: 18px 20px 60px; min-width: 0; }
+
+/* ---------------------------------------------------------------- bits */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+h2.section {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-faint);
+  margin: 0 0 8px;
+  font-weight: 650;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-2); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); background: var(--accent); }
+.btn.sm { padding: 3px 8px; font-size: 12px; }
+.btn.icon { padding: 4px 7px; }
+
+input[type="text"], input[type="search"], select, textarea {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+textarea { font-family: var(--mono); font-size: 12px; resize: vertical; }
+
+label.field { display: block; margin-bottom: 10px; }
+label.field > span { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 3px; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+
+.badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-3);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.badge.onco { background: var(--onco-bg); color: var(--onco-fg); border: 1px solid var(--onco); }
+.badge.tsg { background: var(--tsg-bg); color: var(--tsg-fg); border: 1px solid var(--tsg); }
+.badge.germline { background: var(--germ-bg); color: var(--germ-fg); border: 1px solid var(--germ); }
+.badge.pgx { background: var(--pgx-bg); color: var(--pgx-fg); border: 1px solid var(--pgx); }
+.badge.del { background: var(--del-bg); color: var(--del); border: 1px solid var(--del-border); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+
+.note { font-size: 12px; color: var(--text-dim); }
+.mono { font-family: var(--mono); }
+
+.banner {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn);
+  margin-bottom: 12px;
+}
+.banner.error { border-color: var(--del-border); background: var(--del-bg); color: var(--del); }
+.banner.ok { border-color: var(--add-border); background: var(--add-bg); color: var(--add); }
+
+/* ---------------------------------------------------------------- panel list */
+
+.panel-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  background: var(--surface-2);
+}
+.panel-item.sel-a { border-color: var(--a-border); box-shadow: inset 3px 0 0 var(--a); }
+.panel-item.sel-b { border-color: var(--b-border); box-shadow: inset 3px 0 0 var(--b); }
+.panel-item.sel-c { border-color: var(--c-border); box-shadow: inset 3px 0 0 var(--c); }
+.panel-item .pname { font-weight: 600; font-size: 13px; word-break: break-word; display: flex; gap: 5px; align-items: baseline; flex-wrap: wrap; }
+.panel-item .pmeta { font-size: 11.5px; color: var(--text-faint); margin-top: 1px; }
+.panel-item .pacts { display: flex; gap: 5px; align-items: center; margin-top: 7px; flex-wrap: wrap; }
+
+.ab-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 5px; overflow: hidden; }
+.ab-toggle button {
+  border: 0; background: var(--surface); padding: 2px 9px; font-size: 11.5px;
+  font-weight: 650; cursor: pointer; color: var(--text-dim);
+}
+.ab-toggle button + button { border-left: 1px solid var(--border-strong); }
+.ab-toggle button.on[data-side="A"] { background: var(--a); color: #fff; }
+.ab-toggle button.on[data-side="B"] { background: var(--b); color: #fff; }
+
+.chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-dim); cursor: pointer; }
+
+/* ---------------------------------------------------------- overview tab */
+
+/* The Overview's copy is a bigger target than the sidebar's. It carries only
+   the letter now, so it no longer needs room for a panel name. */
+.ab-toggle.big button { padding: 5px 16px; font-size: 13px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+  padding: 3px 9px; border-radius: 5px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  transition: transform .08s, box-shadow .12s;
+}
+.chip:hover { box-shadow: var(--shadow); }
+/* A gene carries one colour, picked by the cardinality in geneCategory():
+   PGX, then germline, then TSG, then ONCO. */
+.chip.onco { border-color: var(--onco); background: var(--onco-bg); color: var(--onco-fg); }
+.chip.tsg { border-color: var(--tsg); background: var(--tsg-bg); color: var(--tsg-fg); }
+.chip.germline { border-color: var(--germ); background: var(--germ-bg); color: var(--germ-fg); }
+.chip.pgx { border-color: var(--pgx); background: var(--pgx-bg); color: var(--pgx-fg); }
+.chip.on { box-shadow: 0 0 0 2px var(--text); }
+
+.metacard { padding: 10px 14px; margin-bottom: 14px; }
+.metahead {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--text-faint); font-weight: 650;
+  cursor: pointer; list-style: none;
+}
+.metahead::-webkit-details-marker { display: none; }
+/* The caret is drawn here rather than left to the browser, so it matches the
+   one on the diff rows and turns the same way. */
+.metahead::before {
+  content: '▶'; font-size: 9px; color: var(--text-faint);
+  transition: transform .12s; display: inline-block;
+}
+.metacard[open] > .metahead::before { transform: rotate(90deg); }
+/* The identity stays readable when everything else is folded away. */
+.metahead .mt { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--text); }
+.metagrid {
+  display: grid; grid-template-columns: minmax(130px, auto) minmax(0, 1fr);
+  gap: 3px 14px; margin-top: 10px; font-size: 12.5px; align-items: baseline;
+}
+.metagrid .mk { color: var(--text-dim); }
+.metagrid .mv { word-break: break-word; }
+
+.metaform {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px; margin-top: 12px;
+}
+
+.dfield .faint { color: var(--text-faint); }
+th.metacol, td.metacol { background: var(--accent-soft); }
+
+.grouphead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 2px;
+  margin: 10px 0 6px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-dim);
+  user-select: none;
+}
+.grouphead:first-child { margin-top: 0; }
+.grouphead:hover { color: var(--text); }
+.grouphead .caret { font-size: 9px; color: var(--text-faint); transition: transform .12s; transform: rotate(90deg); }
+.grouphead.collapsed .caret { transform: rotate(0deg); }
+.grouphead .glabel { flex: 1; }
+
+.panel-item.ingroup { margin-left: 8px; }
+.groupempty { margin: 0 0 8px 10px; font-style: italic; }
+
+/* One box per panel series; each release inside it is a single row, so four
+   Hartwig versions read as one thing with four buttons, not four cards. */
+.series {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.series.ingroup { margin-left: 8px; }
+.series-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.series-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 12.5px;
+  word-break: break-word;
+}
+.release {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 12px;
+}
+.release + .release { border-top: 1px solid var(--border); }
+.release:hover { background: var(--surface-3); }
+.release-label {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 11ch;
+}
+.release-meta {
+  flex: 1;
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.release.isloaded .release-label { color: var(--text-dim); }
+.release .btn.sm { flex: none; }
+
+.dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  cursor: pointer;
+  background: var(--surface-2);
+}
+.dropzone.over { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+/* ---------------------------------------------------------------- tabs */
+
+/* The panel bar and the tabs travel together at the top of the content
+   column, so which panels are loaded stays on screen on every tab and at any
+   scroll position. The negative margins undo .content's padding so the bar
+   spans the full width of the column. */
+.contenthead {
+  position: sticky; top: 0; z-index: 20;
+  margin: -18px -20px 16px; padding: 12px 20px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.contenthead .tabs { margin-bottom: 0; border-bottom: 0; }
+
+.panelbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 9px; }
+.pslot {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  max-width: 340px; padding: 3px 10px;
+  border: 1px solid; border-radius: 999px;
+  font-family: var(--mono); font-size: 12px;
+}
+.pslot .sl { font-weight: 700; }
+.pslot .pn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pslot .pc { opacity: .75; }
+/* The version travels with the name as a tag rather than as part of it. */
+.vt { font-family: var(--mono); font-size: .92em; opacity: .7; font-weight: 600; }
+/* Same A / B / C identities as everywhere else. */
+.pslot.s0 { color: var(--a); border-color: var(--a-border); background: var(--a-bg); }
+.pslot.s1 { color: var(--b); border-color: var(--b-border); background: var(--b-bg); }
+.pslot.s2 { color: var(--c); border-color: var(--c-border); background: var(--c-bg); }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.tabs button {
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 8px 14px; cursor: pointer; font-size: 13.5px; font-weight: 550; color: var(--text-dim);
+  margin-bottom: -1px;
+}
+.tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
+
+/* ---------------------------------------------------------------- stats */
+
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.stat {
+  flex: 1 1 110px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.stat .n { font-size: 20px; font-weight: 650; font-family: var(--mono); line-height: 1.2; }
+.stat .l { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .05em; }
+/* On the Overview these same tiles are the gene-type filter, so there they
+   are buttons. Elsewhere a .stat is a plain readout and stays a div. */
+button.stat {
+  font: inherit; color: var(--text); text-align: left;
+  cursor: pointer; transition: box-shadow .12s;
+}
+button.stat:hover { box-shadow: var(--shadow); }
+/* Same selected ring the gene chips use, so "this one is active" reads the
+   same way in both places. */
+button.stat.sel { box-shadow: 0 0 0 2px var(--text); }
+button.stat:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+/* "only in B" and "only in A" name panels, so they take the panel colours.
+   Named for the side rather than for add/remove, because the colour follows
+   the panel and not the kind of change. */
+.stat.sideb .n { color: var(--b); } .stat.sideb { border-color: var(--b-border); background: var(--b-bg); }
+.stat.sidea .n { color: var(--a); } .stat.sidea { border-color: var(--a-border); background: var(--a-bg); }
+.stat.mod .n { color: var(--mod); } .stat.mod { border-color: var(--mod-border); background: var(--mod-bg); }
+.stat.warn .n { color: var(--warn); } .stat.warn { border-color: var(--warn-border); background: var(--warn-bg); }
+/* The four gene categories, in the Asteroid 3 palette. */
+.stat.onco .n { color: var(--onco-fg); } .stat.onco { border-color: var(--onco); background: var(--onco-bg); }
+.stat.tsg .n { color: var(--tsg-fg); } .stat.tsg { border-color: var(--tsg); background: var(--tsg-bg); }
+.stat.germline .n { color: var(--germ-fg); } .stat.germline { border-color: var(--germ); background: var(--germ-bg); }
+.stat.pgx .n { color: var(--pgx-fg); } .stat.pgx { border-color: var(--pgx); background: var(--pgx-bg); }
+/* Validation is pass/fail, not a panel, so it keeps plain green and red. */
+.stat.ok .n { color: var(--add); } .stat.ok { border-color: var(--add-border); background: var(--add-bg); }
+.stat.err .n { color: var(--del); } .stat.err { border-color: var(--del-border); background: var(--del-bg); }
+
+/* ---------------------------------------------------------------- diff */
+
+.diff-head {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  padding: 9px 12px; border: 1px solid var(--border); border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0; background: var(--surface-2);
+  font-family: var(--mono); font-size: 12.5px;
+}
+.diff-head .fa { color: var(--a); } .diff-head .fb { color: var(--b); }
+
+/* Four narrow columns do not need the whole page. */
+.genecmp { max-width: 50%; min-width: 440px; }
+@media (max-width: 1000px) { .genecmp { max-width: 100%; min-width: 0; } }
+
+/* No longer sits under a header bar, so it is rounded all round. */
+.difflist { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+
+.genetable { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
+.genetable thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+  padding: 6px 10px; text-align: left;
+  font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--text-faint); font-weight: 700;
+}
+.genetable thead th.ca { color: var(--a); }
+.genetable thead th.cb { color: var(--b); }
+/* Second header row: which panel each side is. Lighter than the letters
+   above it, and it carries the border so the two read as one header. */
+.genetable thead tr.panelrow th {
+  padding-top: 0; text-transform: none; letter-spacing: 0;
+  font-size: 11.5px; font-weight: 600; white-space: nowrap;
+}
+.genetable thead tr:first-child th { border-bottom: 0; padding-bottom: 2px; }
+.genetable thead tr.panelrow .pn { font-family: var(--mono); }
+.genetable td { padding: 4px 10px; vertical-align: middle; }
+.genetable td.gene { font-weight: 650; white-space: nowrap; }
+.genetable td.gene .sign { font-weight: 700; display: inline-block; width: 12px; text-align: center; }
+.genetable td.gene .caret { color: var(--text-faint); font-size: 10px; display: inline-block; width: 12px; transition: transform .12s; }
+.genetable td.hint { color: var(--text-faint); font-size: 12px; white-space: nowrap; }
+.genetable .none { color: var(--text-faint); }
+
+.drow { border-top: 1px solid var(--border); cursor: pointer; }
+.drow.flat { cursor: default; }
+.drow:first-child { border-top: 0; }
+.drow:hover > td { background: var(--surface-2); }
+/* "added" means present in B, "removed" means present only in A, so these
+   follow the panel identities rather than diff-tool green and red. The tint
+   is on the cells, so it runs the full width of the row. */
+.drow.added > td { background: var(--b-bg); }
+.drow.removed > td { background: var(--a-bg); }
+.drow.modified > td { background: var(--mod-bg); }
+.drow.added > td:first-child { box-shadow: inset 3px 0 0 var(--b); }
+.drow.removed > td:first-child { box-shadow: inset 3px 0 0 var(--a); }
+.drow.modified > td:first-child { box-shadow: inset 3px 0 0 var(--mod); }
+.drow.same > td:first-child { box-shadow: inset 3px 0 0 var(--border); }
+.drow.added .sign { color: var(--b); } .drow.removed .sign { color: var(--a); }
+.drow.modified .sign { color: var(--mod); } .drow.same .sign { color: var(--text-faint); }
+.drow.open .caret { transform: rotate(90deg); }
+.ddetail > td { padding: 0; background: var(--surface); }
+
+.dfields { padding: 2px 12px 10px 34px; background: var(--surface); font-family: var(--mono); font-size: 12.5px; }
+/* Field name, then one column per panel, so the two values line up under
+   their own heading instead of reading as "from → to". */
+.dfield {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 2px 0;
+  align-items: baseline;
+}
+.dfield .fname { color: var(--text-dim); }
+.dfield .sideA, .dfield .sideB { padding: 0 4px; border-radius: 3px; overflow-wrap: anywhere; }
+.dfield .sideA { color: var(--a); background: var(--a-bg); }
+.dfield .sideB { color: var(--b); background: var(--b-bg); }
+.dfield .none { color: var(--text-faint); background: none; }
+.dfhead {
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3px;
+  padding-bottom: 3px;
+}
+.dfhead .sideA, .dfhead .sideB { background: none; font-weight: 700; }
+
+.patch {
+  margin: 0; overflow: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  max-height: 70vh;
+}
+.patchtable {
+  border-collapse: collapse; width: 100%;
+  font-family: var(--mono); font-size: 12px;
+}
+/* 23 column names will not fit across the top as prose, so they are set
+   vertically. vertical-rl plus a half turn reads bottom-to-top, which is the
+   way round that stays legible. */
+.patchtable thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 6px 2px; vertical-align: bottom;
+  font-weight: 600; color: var(--text-dim);
+}
+.patchtable thead th span {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  white-space: nowrap; font-size: 11px;
+}
+.patchtable td {
+  padding: 1px 6px; white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+.patchtable td.none { color: var(--text-faint); }
+.patchtable .psign { text-align: center; font-weight: 700; padding: 1px 4px; }
+/* The tint is on the cells, so a row is coloured across the whole table
+   rather than only as far as its text reaches. */
+.patchtable tr.add > td { background: var(--b-bg); color: var(--b); }
+.patchtable tr.del > td { background: var(--a-bg); color: var(--a); }
+.patchtable tr.hdr > td { color: var(--text-faint); font-weight: 600; white-space: pre; }
+.patchtable tr.hunk > td { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+.empty { padding: 40px 20px; text-align: center; color: var(--text-faint); font-size: 13.5px; }
+
+/* ---------------------------------------------------------------- export */
+
+.opgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 9px; margin-bottom: 4px; }
+.opcard {
+  border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 9px 11px;
+  cursor: pointer; background: var(--surface); transition: border-color .12s, background .12s;
+}
+.opcard:hover { background: var(--surface-2); }
+.opcard.off { opacity: .45; cursor: not-allowed; }
+.opcard.off:hover { background: none; }
+.opcard.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+.opcard .opname { font-weight: 600; font-size: 13px; display: flex; align-items: baseline; gap: 7px; }
+.opcard .opdesc { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; }
+.opcard .opglyph { font-family: var(--mono); font-size: 14px; color: var(--accent); white-space: nowrap; flex: 0 0 auto; }
+
+/* ---------------------------------------------------------------- venn */
+
+.vennrow {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.vennstats { flex: 1 1 320px; min-width: 0; }
+.vennstats .stats { margin-bottom: 8px; }
+
+.venn {
+  flex: 0 0 auto;
+  width: 250px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.vennsvg { display: block; width: 100%; height: auto; }
+
+/* Each region is filled from the panels it belongs to, so a shared region
+   reads as the mix — A and B overlap as purple. */
+.vregion { fill: var(--accent); opacity: .07; transition: opacity .18s; }
+.vregion.r0 { fill: var(--a); }
+.vregion.r1 { fill: var(--b); }
+.vregion.r2 { fill: var(--c); }
+.vregion.r01 { fill: var(--ab); }
+.vregion.r02 { fill: var(--ac); }
+.vregion.r12 { fill: var(--bc); }
+.vregion.r012 { fill: var(--abc); }
+.vregion.on { opacity: .34; }
+.vregion.on.zero { opacity: .12; }
+
+.voutline { fill: none; stroke: var(--border-strong); stroke-width: 1.2; }
+
+.vcount {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 650;
+  fill: var(--text-faint);
+  transition: fill .18s;
+}
+.vcount.on { fill: var(--text); }
+.vcount.zero { font-size: 12px; font-weight: 400; opacity: .55; }
+
+.vletter {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--text-faint);
+}
+/* The circle, its letter and its legend key all take the panel's colour. */
+.vletter.s0 { fill: var(--a); } .vletter.s1 { fill: var(--b); } .vletter.s2 { fill: var(--c); }
+.voutline.s0 { stroke: var(--a); } .voutline.s1 { stroke: var(--b); } .voutline.s2 { stroke: var(--c); }
+.vlegend .vkey.s0 { color: #fff; background: var(--a); }
+.vlegend .vkey.s1 { color: #fff; background: var(--b); }
+.vlegend .vkey.s2 { color: #fff; background: var(--c); }
+
+.vlegend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.vlegend li { display: flex; align-items: baseline; gap: 6px; font-size: 11.5px; min-width: 0; }
+.vlegend .vkey {
+  flex: 0 0 auto; width: 15px; text-align: center;
+  font-family: var(--sans); font-weight: 700; font-size: 11px;
+  color: var(--text-dim); background: var(--surface-3); border-radius: 3px;
+}
+.vlegend .vlabel {
+  color: var(--text-dim); min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+
+table.preview { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+table.preview th, table.preview td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.preview th { position: sticky; top: 0; background: var(--surface-2); color: var(--text-dim); font-weight: 600; z-index: 1; }
+table.preview tr.conflict td { background: var(--mod-bg); }
+table.preview td.fieldname { color: var(--text-dim); white-space: nowrap; }
+table.preview td.sidecell { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+table.preview td.sidecell.s0, table.preview th.sidehead.s0 { color: var(--a); }
+table.preview td.sidecell.s1, table.preview th.sidehead.s1 { color: var(--b); }
+table.preview td.sidecell.s2, table.preview th.sidehead.s2 { color: var(--c); }
+table.preview td.sidecell.none { color: var(--text-faint); }
+.tablewrap { max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+
+ul.issues { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; }
+ul.issues li { margin-bottom: 3px; }
+ul.issues li.err { color: var(--del); }
+ul.issues li.warn { color: var(--warn); }
+
+details.rules { margin-top: 10px; font-size: 12.5px; }
+details.rules summary { cursor: pointer; color: var(--accent); }
+details.rules table { border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+details.rules td { padding: 2px 10px 2px 0; vertical-align: top; }
+details.rules td:first-child { font-family: var(--mono); color: var(--text-dim); white-space: nowrap; }
+
+.toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 999px;
+  font-size: 13px; box-shadow: var(--shadow); z-index: 100; opacity: 0;
+  pointer-events: none; transition: opacity .18s, transform .18s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+
+/* ---------------------------------------------------------------- narrow */
+
+@media (max-width: 560px) {
+  .brand .sub { display: none; }
+  .topbar { gap: 8px; padding: 10px 16px; }
+}
+
+@media (max-width: 860px) {
+  .main { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); }
+  .content { padding: 16px; }
+  .genetable { font-size: 12.5px; }
+  .genetable td, .genetable thead th { padding-left: 6px; padding-right: 6px; }
+  .dfields { padding-left: 20px; }
+  /* Keep A and B beside each other; the field name takes its own line. */
+  .dfield { grid-template-columns: 1fr 1fr; gap: 0 8px; }
+  .dfield .fname { grid-column: 1 / -1; }
+}

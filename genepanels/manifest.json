@@ -1,0 +1,115 @@
+{
+  "schema": "driver-gene-panel-manifest/v1",
+  "description": "Driver gene panels for use with hmftools. Each file carries its own provenance: panelSource names the upstream it came from, panelDerivedFrom any panel it was built out of.",
+  "groups": [
+    "adult_solid",
+    "haematological",
+    "paediatric"
+  ],
+  "panels": [
+    {
+      "id": "hartwig-wgts-panel-5.34",
+      "name": "Hartwig_AS",
+      "series": "Hartwig_AS",
+      "group": "adult_solid",
+      "version": "5.34",
+      "genes": 474,
+      "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2024-08-26",
+      "description": "Hartwig driver gene panel for whole genome sequencing, as published in HMF pipeline resources 5.34 and pinned by nf-core/oncoanalyser 1.0.0. Gene rows are unmodified.",
+      "vendor": "hartwig"
+    },
+    {
+      "id": "hartwig-wgts-panel-2.0.0",
+      "name": "Hartwig_AS",
+      "series": "Hartwig_AS",
+      "group": "adult_solid",
+      "version": "2.0.0",
+      "genes": 531,
+      "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2025-04-10",
+      "description": "Hartwig driver gene panel for whole genome sequencing, as published in HMF pipeline resources 2.0.0 and pinned by nf-core/oncoanalyser 2.0.0 and 2.1.0. Gene rows are unmodified.",
+      "vendor": "hartwig"
+    },
+    {
+      "id": "hartwig-wgts-panel-2.2.0",
+      "name": "Hartwig_AS",
+      "series": "Hartwig_AS",
+      "group": "adult_solid",
+      "version": "2.2.0",
+      "genes": 530,
+      "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2025-08-02",
+      "description": "Hartwig driver gene panel for whole genome sequencing, as published in HMF pipeline resources 2.2.0 and pinned by nf-core/oncoanalyser 2.2.0. Gene rows are unmodified.",
+      "vendor": "hartwig"
+    },
+    {
+      "id": "hartwig-wgts-panel-2.3.0",
+      "name": "Hartwig_AS",
+      "series": "Hartwig_AS",
+      "group": "adult_solid",
+      "version": "2.3.0",
+      "genes": 530,
+      "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2025-12-11",
+      "description": "Hartwig driver gene panel for whole genome sequencing, as published in HMF pipeline resources 2.3.0 and pinned by nf-core/oncoanalyser 2.3.0. Gene rows are unmodified.",
+      "vendor": "hartwig"
+    },
+    {
+      "id": "hartwig-wgts-panel-3.0.0",
+      "name": "Hartwig_AS",
+      "series": "Hartwig_AS",
+      "group": "adult_solid",
+      "version": "3.0.0",
+      "genes": 514,
+      "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2026-09-01",
+      "description": "Hartwig driver gene panel for whole genome sequencing, as published in HMF pipeline resources 3.0.0 and pinned by nf-core/oncoanalyser 3.0.0. Gene rows are unmodified.",
+      "vendor": "hartwig"
+    },
+    {
+      "id": "tso500-2.3.0",
+      "name": "TSO500_AS",
+      "series": "TSO500_AS",
+      "group": "adult_solid",
+      "version": "2.3.0",
+      "genes": 523,
+      "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2025-12-11",
+      "description": "Hartwig driver gene panel for the Illumina TSO500 targeted assay, as published in HMF panel resources 2.3.0 and pinned by nf-core/oncoanalyser 2.3.0. Gene rows are unmodified.",
+      "vendor": "illumina"
+    },
+    {
+      "id": "intogen-haematological",
+      "name": "IntOGen haematological drivers",
+      "series": "IntOGen-derived",
+      "group": "haematological",
+      "version": "1.0.0",
+      "genes": 235,
+      "file": "haematological/oncocommons/intogen-haematological.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2026-12-02",
+      "description": "Genes called as drivers by IntOGen in at least one haematological cohort, covering acute lymphoblastic leukaemia, acute myeloid leukaemia, Burkitt lymphoma, chronic lymphocytic leukaemia / small lymphocytic lymphoma, diffuse large B-cell lymphoma, natural killer / T-cell lymphoma, myelodysplastic syndrome, mature B-cell lymphoma, non-Hodgkin lymphoma, plasma cell myeloma. likelihoodType follows IntOGen's consensus role; germline reporting is left at NONE.",
+      "vendor": "oncocommons"
+    },
+    {
+      "id": "itcc-pedcan",
+      "name": "ITCC_PEAD",
+      "series": "ITCC_PEAD",
+      "group": "paediatric",
+      "version": "1.0.0",
+      "genes": 1844,
+      "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2026-12-02",
+      "description": "Paediatric cancer driver gene panel maintained by ITCC, supplied as DriverGenePanel_ITCC-PedCan_fixed.38.tsv. Gene rows are unmodified; only the panel metadata columns are appended.",
+      "vendor": "itcc"
+    }
+  ]
+}
