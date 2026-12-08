@@ -1,6 +1,7 @@
 /* Driver Gene Panel Workbench — styles */
 
 :root {
+  --dim: .5;
   --bg: #f6f7f9;
   --surface: #ffffff;
   --surface-2: #f0f2f5;
@@ -46,12 +47,12 @@
   --tsg: #db4743;
   --tsg-fg: #bf3e3a;
   --tsg-bg: #fbe9e8;
-  --germ: #f5af4d;
-  --germ-fg: #93692e;
-  --germ-bg: #fef5ea;
-  --pgx: #7c873e;
-  --pgx-fg: #687134;
-  --pgx-bg: #eff1e8;
+  --pgx: #f5af4d;
+  --pgx-fg: #93692e;
+  --pgx-bg: #fef5ea;
+  --tx: #3aa39a;
+  --tx-fg: #1f7a72;
+  --tx-bg: #e6f5f3;
   /* "Changed" needs its own identity, clear of A, B and C — it marks a kind
      of difference, not a panel. Warnings keep amber, which is what that
      convention is for; the two used to share one token. */
@@ -70,6 +71,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --dim: .36;
     --bg: #15181d;
     --surface: #1c2026;
     --surface-2: #23282f;
@@ -109,12 +111,12 @@
     --tsg: #db4743;
     --tsg-fg: #df5d5a;
     --tsg-bg: #291d21;
-    --germ: #f5af4d;
-    --germ-fg: #f5af4d;
-    --germ-bg: #2b2722;
-    --pgx: #7c873e;
-    --pgx-fg: #848e4a;
-    --pgx-bg: #1f2320;
+    --pgx: #f5af4d;
+    --pgx-fg: #f5af4d;
+    --pgx-bg: #2b2722;
+    --tx: #4ec9bf;
+    --tx-fg: #6fd8ce;
+    --tx-bg: #132b29;
     --mod: #b9a3dd;
     --mod-bg: #231d33;
     --mod-border: #453a63;
@@ -127,6 +129,7 @@
 }
 
 :root[data-theme="dark"] {
+  --dim: .36;
   --bg: #15181d;
   --surface: #1c2026;
   --surface-2: #23282f;
@@ -163,12 +166,12 @@
   --tsg: #db4743;
   --tsg-fg: #df5d5a;
   --tsg-bg: #291d21;
-  --germ: #f5af4d;
-  --germ-fg: #f5af4d;
-  --germ-bg: #2b2722;
-  --pgx: #7c873e;
-  --pgx-fg: #848e4a;
-  --pgx-bg: #1f2320;
+  --pgx: #f5af4d;
+  --pgx-fg: #f5af4d;
+  --pgx-bg: #2b2722;
+  --tx: #4ec9bf;
+  --tx-fg: #6fd8ce;
+  --tx-bg: #132b29;
   --mod: #b9a3dd;
   --mod-bg: #231d33;
   --mod-border: #453a63;
@@ -314,8 +317,16 @@ label.field > span { display: block; font-size: 12px; color: var(--text-dim); ma
 }
 .badge.onco { background: var(--onco-bg); color: var(--onco-fg); border: 1px solid var(--onco); }
 .badge.tsg { background: var(--tsg-bg); color: var(--tsg-fg); border: 1px solid var(--tsg); }
-.badge.germline { background: var(--germ-bg); color: var(--germ-fg); border: 1px solid var(--germ); }
 .badge.pgx { background: var(--pgx-bg); color: var(--pgx-fg); border: 1px solid var(--pgx); }
+/* Treatment is evidence-only -- no panel column produces it -- so it gets its
+   own colour rather than borrowing ONCO/TSG/PGX, which all mean "the panel
+   said so". Teal is unused elsewhere in the app. */
+.badge.treatment { background: var(--tx-bg); color: var(--tx-fg); border: 1px solid var(--tx); }
+/* Germline is an outline, not a fill -- see .chip.gl below. On a badge of its
+   own it has no category colour to sit on, so it borrows the neutral border. */
+.badge.germline { background: transparent; color: var(--text-dim); border: 2px dotted var(--border-strong); padding: 0 5px; }
+/* ...and as a marker on a coloured badge it keeps that badge's own colour. */
+.badge.gl { border-style: dotted; border-width: 2px; padding: 0 5px; }
 .badge.del { background: var(--del-bg); color: var(--del); border: 1px solid var(--del-border); }
 .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
 
@@ -375,12 +386,17 @@ label.field > span { display: block; font-size: 12px; color: var(--text-dim); ma
   transition: transform .08s, box-shadow .12s;
 }
 .chip:hover { box-shadow: var(--shadow); }
-/* A gene carries one colour, picked by the cardinality in geneCategory():
-   PGX, then germline, then TSG, then ONCO. */
+/* A gene's fill is picked by the cardinality in geneCategory(): PGX, then
+   TSG, then ONCO. Germline is deliberately not a fill -- it rides on top as a
+   dotted outline, because a germline gene is still an ONCO or a TSG and the
+   fill should keep saying which. */
 .chip.onco { border-color: var(--onco); background: var(--onco-bg); color: var(--onco-fg); }
 .chip.tsg { border-color: var(--tsg); background: var(--tsg-bg); color: var(--tsg-fg); }
-.chip.germline { border-color: var(--germ); background: var(--germ-bg); color: var(--germ-fg); }
 .chip.pgx { border-color: var(--pgx); background: var(--pgx-bg); color: var(--pgx-fg); }
+/* The outline takes the chip's own colour, so the two channels read together:
+   colour says ONCO/TSG/PGX, dotted says germline-reported. Padding drops by
+   the extra border width so the chip does not change size. */
+.chip.gl { border-style: dotted; border-width: 2px; padding: 2px 8px; }
 .chip.on { box-shadow: 0 0 0 2px var(--text); }
 
 .metacard { padding: 10px 14px; margin-bottom: 14px; }
@@ -570,11 +586,13 @@ button.stat:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 .stat.sidea .n { color: var(--a); } .stat.sidea { border-color: var(--a-border); background: var(--a-bg); }
 .stat.mod .n { color: var(--mod); } .stat.mod { border-color: var(--mod-border); background: var(--mod-bg); }
 .stat.warn .n { color: var(--warn); } .stat.warn { border-color: var(--warn-border); background: var(--warn-bg); }
-/* The four gene categories, in the Asteroid 3 palette. */
+/* The gene categories. Germline is the odd one out: a dotted outline rather
+   than a fill, matching the chips the tile filters. */
 .stat.onco .n { color: var(--onco-fg); } .stat.onco { border-color: var(--onco); background: var(--onco-bg); }
 .stat.tsg .n { color: var(--tsg-fg); } .stat.tsg { border-color: var(--tsg); background: var(--tsg-bg); }
-.stat.germline .n { color: var(--germ-fg); } .stat.germline { border-color: var(--germ); background: var(--germ-bg); }
 .stat.pgx .n { color: var(--pgx-fg); } .stat.pgx { border-color: var(--pgx); background: var(--pgx-bg); }
+.stat.germline .n { color: var(--text); }
+.stat.germline { border: 2px dotted var(--border-strong); background: var(--surface); padding: 8px 11px; }
 /* Validation is pass/fail, not a panel, so it keeps plain green and red. */
 .stat.ok .n { color: var(--add); } .stat.ok { border-color: var(--add-border); background: var(--add-bg); }
 .stat.err .n { color: var(--del); } .stat.err { border-color: var(--del-border); background: var(--del-bg); }
@@ -645,8 +663,13 @@ button.stat:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
    their own heading instead of reading as "from → to". */
 .dfield {
   display: grid;
-  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
+  /* 230px, not 200: the longest field name in the spec is
+     additionalReportedTranscripts at ~219px, and reportGermlineAmplification
+     at ~204px. Capped at 200 those two overflowed their own column and ran
+     into the value beside them. The wider gap keeps a short name from
+     reading as if it were joined to the value. */
+  grid-template-columns: minmax(140px, 230px) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2px 16px;
   padding: 2px 0;
   align-items: baseline;
 }
@@ -841,3 +864,179 @@ details.rules td:first-child { font-family: var(--mono); color: var(--text-dim);
   .dfield { grid-template-columns: 1fr 1fr; gap: 0 8px; }
   .dfield .fname { grid-column: 1 / -1; }
 }
+
+/* ------------------------------------------------------------- review tab */
+
+/* The verdict scale is diverging, not categorical, and it is ordered: the
+   tiles read left to right from the strongest evidence that the gene IS a
+   driver to the strongest evidence that it is not, and the colour runs along
+   that same axis. Green is "yes", magenta is "no", and the neutral middle is
+   white -- "insufficient" means nobody has shown either, so it should look
+   like an absence rather than like a third opinion. "Contested" sits on the
+   negative side on purpose: real evidence both ways is a reason to doubt the
+   panel's claim, not a mild version of agreeing with it.
+
+   These are literal values rather than references to --add / --del, because
+   the panel-identity tokens mean "panel A", "added line" elsewhere in the app
+   and must stay free to change without dragging the evidence scale with them.
+
+       established   likely   emerging | insufficient | contested  refuted
+       <------------- green ----------- white ----------- magenta ----------->
+*/
+.v-established { --v: #0b6b36; --v-bg: #d9f2e3; --v-border: #8ccfa8; }
+.v-likely      { --v: #2e7d4f; --v-bg: #e8f6ec; --v-border: #b3dcc4; }
+.v-emerging    { --v: #5f8a6f; --v-bg: #f2f8f4; --v-border: #cfe4d7; }
+.v-insufficient{ --v: #6b7483; --v-bg: #ffffff; --v-border: #d8dde5; }
+.v-contested   { --v: #9c4a84; --v-bg: #f9ebf4; --v-border: #e3bcd5; }
+.v-refuted     { --v: #a81a73; --v-bg: #fcdcec; --v-border: #f0a0cc; }
+.v-all         { --v: var(--text); --v-bg: var(--surface); --v-border: var(--border); }
+
+/* Same ramp for dark: the hues hold, the lightness flips so the tint is a
+   wash over the dark surface rather than a glowing block. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .v-established { --v: #3fd089; --v-bg: #0d2c1c; --v-border: #1d5e38; }
+  :root:not([data-theme="light"]) .v-likely      { --v: #6bc79c; --v-bg: #14281e; --v-border: #2a523c; }
+  :root:not([data-theme="light"]) .v-emerging    { --v: #92b8a6; --v-bg: #1a2420; --v-border: #33463c; }
+  :root:not([data-theme="light"]) .v-insufficient{ --v: #98a1ae; --v-bg: #1c2026; --v-border: #454e5a; }
+  :root:not([data-theme="light"]) .v-contested   { --v: #d685bd; --v-bg: #2b1a27; --v-border: #5a3049; }
+  :root:not([data-theme="light"]) .v-refuted{ --v: #f45fa8; --v-bg: #34142c; --v-border: #732054; }
+}
+:root[data-theme="dark"] .v-established { --v: #3fd089; --v-bg: #0d2c1c; --v-border: #1d5e38; }
+:root[data-theme="dark"] .v-likely      { --v: #6bc79c; --v-bg: #14281e; --v-border: #2a523c; }
+:root[data-theme="dark"] .v-emerging    { --v: #92b8a6; --v-bg: #1a2420; --v-border: #33463c; }
+:root[data-theme="dark"] .v-insufficient{ --v: #98a1ae; --v-bg: #1c2026; --v-border: #454e5a; }
+:root[data-theme="dark"] .v-contested   { --v: #d685bd; --v-bg: #2b1a27; --v-border: #5a3049; }
+:root[data-theme="dark"] .v-refuted{ --v: #f45fa8; --v-bg: #34142c; --v-border: #732054; }
+
+/* "Loaded panels only" -- narrows the same set the tiles count, so it sits
+   directly under them. */
+/* The total is a readout, not a step on the scale, so it keeps its own row
+   and its own width instead of stretching across one. */
+.stats.total { margin-bottom: 0; }
+.stats.total .stat { flex: 0 0 152px; }
+/* Six steps in one row: the order IS the information, so it must not wrap. */
+.stats.scale { margin-top: 12px; }
+.stats.scale .stat { flex: 1 1 92px; }
+
+.onlyloaded {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 9px; font-size: 12.5px; color: var(--text-dim); cursor: pointer;
+  user-select: none;
+}
+.onlyloaded input { cursor: pointer; }
+.onlyloaded.disabled { cursor: default; opacity: .55; }
+.onlyloaded.disabled input { cursor: default; }
+
+/* A group nobody reviewed must not read like a group with no evidence. */
+.badge.unassessed {
+  border: 1px dashed var(--border-strong); background: transparent;
+  color: var(--text-faint); font-style: italic;
+}
+tr.unassessed td { color: var(--text-dim); }
+
+.chip.v-established, .chip.v-likely, .chip.v-emerging, .chip.v-contested,
+.chip.v-insufficient, .chip.v-refuted {
+  border-color: var(--v-border); background: var(--v-bg); color: var(--v);
+}
+
+/* A reviewed gene that none of the selected panels names is still a real
+   review -- it is just not about anything currently loaded. Fading says
+   "out of scope right now" while leaving it readable and clickable; hiding
+   would make the list disagree with its own count. Hover, keyboard focus and
+   the open chip go back to full strength so nothing is unreadable when
+   someone actually looks at it. */
+.chip.off-panel { opacity: var(--dim); }
+.chip.off-panel:hover,
+.chip.off-panel:focus-visible,
+.chip.off-panel.on { opacity: 1; }
+.dim-note { opacity: .7; }
+.badge.v-established, .badge.v-likely, .badge.v-emerging, .badge.v-contested,
+.badge.v-insufficient, .badge.v-refuted {
+  border: 1px solid var(--v-border); background: var(--v-bg); color: var(--v);
+}
+.stat.v-established, .stat.v-likely, .stat.v-emerging, .stat.v-contested,
+.stat.v-insufficient, .stat.v-refuted, .stat.v-all {
+  border-color: var(--v-border); background: var(--v-bg);
+}
+.stat.v-established .n, .stat.v-likely .n, .stat.v-emerging .n,
+.stat.v-contested .n, .stat.v-insufficient .n, .stat.v-refuted .n { color: var(--v); }
+
+.warnbar {
+  border: 1px solid var(--warn-border); background: var(--warn-bg); color: var(--warn);
+  border-radius: var(--radius); padding: 9px 12px; margin-bottom: 12px; font-size: 13px;
+}
+
+.evcard { margin-top: 14px; padding: 12px 14px; }
+.evsum { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+.evh {
+  margin: 16px 0 6px; font-size: 11px; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--text-faint); font-weight: 650;
+}
+
+.evtable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.evtable th {
+  text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--text-faint); font-weight: 650; padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+.evtable td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.evtable tr:last-child td { border-bottom: 0; }
+/* The note column carries the reasoning and is the widest thing in the row,
+   so it gets the slack and everything else stays as narrow as it reads. */
+.evnote { color: var(--text-dim); line-height: 1.5; width: 42%; }
+
+/* Direction is the one thing a reader scans for, so it is a filled pill while
+   confidence beside it stays an outline -- same information density, clear
+   priority between them. */
+.dir {
+  display: inline-block; padding: 1px 7px; border-radius: 999px;
+  font-size: 11px; font-weight: 650; white-space: nowrap;
+}
+.dir.d-supporting { background: var(--add-bg); color: var(--add); border: 1px solid var(--add-border); }
+.dir.d-refuting   { background: var(--del-bg); color: var(--del); border: 1px solid var(--del-border); }
+.dir.d-mixed      { background: var(--mod-bg); color: var(--mod); border: 1px solid var(--mod-border); }
+.dir.d-untested   { background: var(--surface); color: var(--text-faint); border: 1px dashed var(--border-strong); }
+
+.conf {
+  display: inline-block; padding: 0 6px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em;
+  border: 1px solid var(--border-strong); color: var(--text-dim);
+}
+.conf.c-high { border-color: var(--add-border); color: var(--add); }
+.conf.c-low { border-style: dashed; color: var(--text-faint); }
+
+.pmids { white-space: normal; }
+.pmid {
+  display: inline-block; font-family: var(--mono); font-size: 11.5px;
+  padding: 1px 5px; margin: 0 3px 3px 0; border-radius: 4px;
+  background: var(--surface-3); color: var(--text-dim); text-decoration: none;
+}
+.pmid:hover { background: var(--surface-2); color: var(--accent); text-decoration: underline; }
+
+.evlist { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: var(--text); }
+.evlist li { margin-bottom: 6px; }
+
+.evsources { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+.evsources li { padding: 5px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+.evsources li:last-child { border-bottom: 0; }
+.evsources a { color: var(--accent); text-decoration: none; }
+.evsources a:hover { text-decoration: underline; }
+/* Every source is supposed to have been resolved against an API, so the tick
+   is the quiet case and the exclamation is the one worth noticing. */
+.vok { margin-left: 6px; color: var(--add); font-weight: 700; }
+.vbad {
+  margin-left: 6px; color: var(--del); font-weight: 700;
+  border: 1px solid var(--del-border); border-radius: 999px; padding: 0 5px;
+}
+
+/* What the loaded panels call this gene, next to what the evidence says. */
+.evcalls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 2px; }
+.evcall { display: inline-flex; align-items: center; gap: 6px; }
+.evcall .vkey {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 4px;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+}
+.evcall .vkey.s0 { color: #fff; background: var(--a); }
+.evcall .vkey.s1 { color: #fff; background: var(--b); }
+.evcall .vkey.s2 { color: #fff; background: var(--c); }

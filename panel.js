@@ -958,13 +958,23 @@
   // would otherwise have to hunt for are the ones that win.
   var CATEGORY_ORDER = ['pgx', 'germline', 'tsg', 'onco'];
 
+  // Germline is left out of the fill because it is orthogonal to the rest: a
+  // germline-reported gene is still an ONCO or a TSG, and painting it a third
+  // colour hid which one. It is drawn as a dotted outline over the fill
+  // instead, so a gene can be read as both at once.
+  var FILL_CATEGORIES = ['pgx', 'tsg', 'onco'];
+
   var CATEGORY_LABELS = {
-    onco: 'ONCO', germline: 'Germline', tsg: 'TSG', pgx: 'PGX'
+    onco: 'ONCO', germline: 'Germline', tsg: 'TSG', pgx: 'PGX',
+    // Not a panel column: only the evidence files use it, for a gene whose
+    // role is therapeutic rather than causal.
+    treatment: 'Treatment'
   };
 
+  // The one category that fills the gene's chip. Germline is not among them;
+  // isGermline() drives the outline separately.
   function geneCategory(g) {
     if (g.reportPGX) return 'pgx';
-    if (isGermline(g)) return 'germline';
     return g.likelihoodType === 'ONCO' ? 'onco' : 'tsg';
   }
 
@@ -1014,6 +1024,7 @@
     geneCategory: geneCategory,
     geneCategories: geneCategories,
     CATEGORY_ORDER: CATEGORY_ORDER,
+    FILL_CATEGORIES: FILL_CATEGORIES,
     CATEGORY_LABELS: CATEGORY_LABELS,
     fmtValue: fmtValue,
     widenGermline: widenGermline,

@@ -1,0 +1,27 @@
+# Who must approve what.
+#
+# A panel change is a scientific decision; an app change is a code review.
+# GitHub only enforces these once branch protection on main has
+# "Require review from Code Owners" enabled.
+#
+# Replace the placeholder teams below with real ones before this takes effect —
+# a team that does not exist is silently ignored, which looks like protection
+# but is not.
+
+# Default: the maintainers of this repository.
+*                       @OncoCommons/panel-maintainers
+
+# Panel definitions and their index.
+/genepanels/            @OncoCommons/panel-curators
+
+# The schema validator encodes what a valid panel is, so it belongs with
+# the curators as well as the developers.
+/scripts/validate_panels.py   @OncoCommons/panel-curators @OncoCommons/panel-maintainers
+
+# The comparator app.
+/index.html             @OncoCommons/panel-maintainers
+/app.js                 @OncoCommons/panel-maintainers
+/panel.js               @OncoCommons/panel-maintainers
+/styles.css             @OncoCommons/panel-maintainers
+/scripts/test-panel.js  @OncoCommons/panel-maintainers
+/.github/               @OncoCommons/panel-maintainers

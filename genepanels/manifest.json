@@ -86,6 +86,19 @@
       "vendor": "illumina"
     },
     {
+      "id": "umccr-cancer-genes-26.03.0",
+      "name": "UMCCR_AS",
+      "series": "UMCCR_AS",
+      "group": "adult_solid",
+      "version": "26.03.0",
+      "genes": 801,
+      "file": "adult_solid/umccr/umccr-cancer-genes-26.03.0.DriverGenePanel.tsv",
+      "refGenome": "GRCh38",
+      "created": "2026-03-27",
+      "description": "UMCCR somatic cancer gene panel, taken from umccr/gene_panels release v26.03.0 (somatic_panel/4_panel_data/output/hmftools/DriverGenePanel.38.tsv). A core panel is assembled automatically from multiple sources -- Bushman, CancerMine, CIViC, CPSR, HMF, IntOGen, NCG, OncoEnrichr, OncoKB, PMCC-FCC, ICGC, OncoVar, Sinkala, TCGA and TSO500 -- and then narrowed by expert review through maintained inclusion and exclusion lists. Gene rows are unmodified; this repository adds only the panel metadata columns.",
+      "vendor": "umccr"
+    },
+    {
       "id": "intogen-haematological",
       "name": "IntOGen haematological drivers",
       "series": "IntOGen-derived",
