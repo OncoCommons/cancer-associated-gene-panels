@@ -557,11 +557,18 @@
 
   /* ------------------------------------------------------------ set operations */
 
+  /**
+   * minPanels is how many operands the operation actually needs. The set
+   * operations are defined on one panel (they return it unchanged); the
+   * overlap operations are not, because "the genes A shares with another
+   * panel" needs that other panel to exist. The view reads this rather than
+   * deciding for itself, so a card cannot be offered that returns nothing.
+   */
   var OPERATIONS = {
-    union:     { glyph: 'A ∪ B', label: 'Union',          desc: 'Every gene in any selected panel.' },
-    intersect: { glyph: 'A ∩ B', label: 'Intersection',   desc: 'Only genes present in every selected panel.' },
-    overlapAB: { glyph: 'A + B', label: 'A + B overlap',  desc: 'Every gene in A, nothing added. Only genes A shares with another panel take merged settings; genes unique to A keep A’s exactly.' },
-    overlapBA: { glyph: 'B + A', label: 'B + A overlap',  desc: 'Every gene in B, nothing added. Only genes B shares with another panel take merged settings; genes unique to B keep B’s exactly.' }
+    union:     { minPanels: 1, glyph: 'A ∪ B', label: 'Union',          desc: 'Every gene in any selected panel.' },
+    intersect: { minPanels: 1, glyph: 'A ∩ B', label: 'Intersection',   desc: 'Only genes present in every selected panel.' },
+    overlapAB: { minPanels: 2, glyph: 'A + B', label: 'A + B overlap',  desc: 'Every gene in A, nothing added. Only genes A shares with another panel take merged settings; genes unique to A keep A’s exactly.' },
+    overlapBA: { minPanels: 2, glyph: 'B + A', label: 'B + A overlap',  desc: 'Every gene in B, nothing added. Only genes B shares with another panel take merged settings; genes unique to B keep B’s exactly.' }
   };
 
   /**
