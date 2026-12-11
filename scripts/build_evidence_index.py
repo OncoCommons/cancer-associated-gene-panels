@@ -22,11 +22,15 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVIDENCE = os.path.join(ROOT, "evidence")
 INDEX = os.path.join(EVIDENCE, "index.json")
-# The sixteen curated resources, with their tier, display label and link-out.
-# The skill's checker and resource_hits.py read the same file; copying it into
-# the index is what keeps the app off a seventeenth copy of the same table.
-RESOURCES_JSON = os.path.join(ROOT, ".claude", "skills", "gene-evidence",
-                              "references", "resources.json")
+# The shared vocabularies: the curated resources with their tier,
+# label and link-out, the three cancer-type groups, and the verdict scale.
+# The skill's checker and resource_hits.py read the same file; copying the
+# parts the app needs into the index is what keeps the app off its own copy
+# of each of them.
+VOCABULARY = os.path.join(ROOT, ".claude", "skills", "gene-evidence",
+                          "references", "vocabulary.json")
+with open(VOCABULARY, encoding="utf-8") as _fh:
+    VOCAB = json.load(_fh)
 
 # The format reference pins this: the last ```json fence in the file is the
 # machine-readable summary. Nothing else in the file may use a json fence.
@@ -35,9 +39,8 @@ FENCE = re.compile(r"```json\s*\n(.*?)\n```", re.S)
 # Strongest-positive to strongest-negative, with "insufficient" as the neutral
 # middle. The app draws its filter tiles and its colour scale in this order,
 # so emitting it here keeps one ranking rather than three.
-VERDICT_ORDER = ["established", "likely", "emerging",
-                 "insufficient", "mixed-signals"]
-GROUP_ORDER = ["adult_solid", "haematological", "paediatric"]
+VERDICT_ORDER = [v["id"] for v in VOCAB["verdicts"]]
+GROUP_ORDER = [g["id"] for g in VOCAB["groups"]]
 
 
 def in_order(values, order):
@@ -125,9 +128,6 @@ def build():
     groups = in_order({g["group"] for e in entries for g in e["groups"] if g["group"]},
                       GROUP_ORDER)
 
-    with open(RESOURCES_JSON, encoding="utf-8") as fh:
-        resources = json.load(fh)
-
     return {
         "schema": "gene-evidence-index/v1",
         "description": "Derived from evidence/*.md by scripts/build_evidence_index.py. "
@@ -136,7 +136,11 @@ def build():
         "count": len(entries),
         "verdicts": verdicts,
         "groups": groups,
-        "resources": resources,
+        "resources": VOCAB["resources"],
+        # Labels as well as ids, so the app has no reason to keep its own
+        # copy of either scale.
+        "verdictLabels": dict((v["id"], v["label"]) for v in VOCAB["verdicts"]),
+        "groupLabels": dict((g["id"], g["label"]) for g in VOCAB["groups"]),
         "genes": entries,
     }, problems
 

@@ -51,10 +51,17 @@ META_COLUMNS = {
     "panelCreated": "created",
 }
 
-# The order groups are listed in, when present. A group outside this list is
-# kept and sorted after the known ones rather than dropped, so a new cancer
-# type needs no change here either.
-GROUP_ORDER = ["adult_solid", "haematological", "paediatric", "other"]
+# The order groups are listed in, from schema/columns.json so that it is the
+# same list validate_panels.py enforces. It used to be a literal here with a
+# fourth value, "other", and a comment promising that an unknown group would
+# be kept and sorted last -- a flexibility nothing else in the pipeline had.
+# A panel filed under genepanels/other/ would have been sorted happily here
+# and then failed twice by the validator, once for the folder and once for
+# the manifest this script had just written. The list is closed; the
+# validator is what closes it.
+with open(os.path.join(HERE, "schema", "columns.json"), encoding="utf-8") as _fh:
+    SCHEMA = json.load(_fh)
+GROUP_ORDER = list(SCHEMA["cancerTypes"])
 
 DESCRIPTION = ("Driver gene panels for use with hmftools. Each file carries "
                "its own provenance: panelSource names the upstream it came "
@@ -65,19 +72,13 @@ DESCRIPTION = ("Driver gene panels for use with hmftools. Each file carries "
 # header (panelId) or in the dotted form validate_panels.py documents
 # (panel.id). Both are read, because a file written against the validator's
 # vocabulary should not produce a manifest entry with the name missing.
-DOTTED_ALIASES = {
-    "panel.id": "panelId",
-    "panel.name": "panelName",
-    "panel.series": "panelSeries",
-    "panel.version": "panelVersion",
-    "panel.cancerType": "panelCancerType",
-    "panel.refGenome": "panelRefGenome",
-    "panel.description": "panelDescription",
-    "panel.created": "panelCreated",
-}
+# The dotted spelling of each column name, from the schema -- the same
+# key/column pairs panel.js declares and validate_panels.py enforces. This
+# was a hand-written second copy of that mapping for about a day.
 META_DIRECTIVES = dict(META_COLUMNS)
-for _dotted, _column in DOTTED_ALIASES.items():
-    META_DIRECTIVES[_dotted] = META_COLUMNS[_column]
+for _m in SCHEMA["metaKeys"]:
+    if _m["column"] in META_COLUMNS:
+        META_DIRECTIVES[_m["key"]] = META_COLUMNS[_m["column"]]
 
 
 def read_panel(path):

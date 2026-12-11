@@ -1,0 +1,173 @@
+{
+  "schema": "gene-evidence-vocabulary/v1",
+  "description": "The vocabularies the gene-evidence review shares with the app. Each one was written out in three to six places before this file existed, in Python, JavaScript, CSS and Markdown, and the copies had already drifted. scripts/check_evidence.py and scripts/resource_hits.py read it directly; scripts/build_evidence_index.py copies it into evidence/index.json so the app reads it too. Order is meaningful throughout: resources run qualifying-then-quorum, verdicts run strongest-positive to strongest-negative, groups run in the order every evidence file must list them.",
+  "resources": [
+    {
+      "id": "cancermine",
+      "tier": "qualifying",
+      "label": "CancerMine",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "public_list": true
+    },
+    {
+      "id": "ncg",
+      "tier": "qualifying",
+      "label": "Network of Cancer Genes",
+      "url": "http://network-cancer-genes.org/",
+      "public_list": true
+    },
+    {
+      "id": "cgc_tier1",
+      "tier": "qualifying",
+      "label": "COSMIC Cancer Gene Census, tier 1",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "public_list": true
+    },
+    {
+      "id": "cacao",
+      "tier": "qualifying",
+      "label": "CACAO hotspots",
+      "url": "https://github.com/sigven/cacao",
+      "public_list": true
+    },
+    {
+      "id": "cpsr",
+      "tier": "supporting",
+      "label": "CPSR predisposition superpanel",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "public_list": true
+    },
+    {
+      "id": "cgc_tier2",
+      "tier": "supporting",
+      "label": "COSMIC Cancer Gene Census, tier 2",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "public_list": true
+    },
+    {
+      "id": "az300",
+      "tier": "supporting",
+      "label": "AZ300",
+      "url": "",
+      "public_list": false
+    },
+    {
+      "id": "familial_cancer",
+      "tier": "supporting",
+      "label": "Familial Cancer",
+      "url": "",
+      "public_list": false
+    },
+    {
+      "id": "oncokb",
+      "tier": "supporting",
+      "label": "OncoKB annotated",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "public_list": true
+    },
+    {
+      "id": "mskcc_impact",
+      "tier": "supporting",
+      "label": "MSK-IMPACT",
+      "url": "https://www.mskcc.org/msk-impact",
+      "public_list": true
+    },
+    {
+      "id": "mskcc_heme",
+      "tier": "supporting",
+      "label": "MSK-IMPACT Heme",
+      "url": "https://www.mskcc.org/msk-impact",
+      "public_list": true
+    },
+    {
+      "id": "pmcc_ccp",
+      "tier": "supporting",
+      "label": "Peter Mac (pmcc_fcc list)",
+      "url": "https://www.petermac.org/",
+      "public_list": true
+    },
+    {
+      "id": "illumina_ts500",
+      "tier": "supporting",
+      "label": "Illumina TruSight Oncology 500",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "public_list": true
+    },
+    {
+      "id": "tempus",
+      "tier": "supporting",
+      "label": "Tempus xT",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "public_list": false
+    },
+    {
+      "id": "foundation_one",
+      "tier": "supporting",
+      "label": "FoundationOne CDx",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "public_list": true
+    },
+    {
+      "id": "foundation_heme",
+      "tier": "supporting",
+      "label": "FoundationOne Heme",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "public_list": true
+    },
+    {
+      "id": "driverspec",
+      "tier": "annotation",
+      "label": "Driverspec",
+      "url": "https://driverspec.org/",
+      "public_list": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "adult_solid",
+      "label": "Adult solid"
+    },
+    {
+      "id": "haematological",
+      "label": "Haematological"
+    },
+    {
+      "id": "paediatric",
+      "label": "Paediatric"
+    }
+  ],
+  "verdicts": [
+    {
+      "id": "established",
+      "label": "Established"
+    },
+    {
+      "id": "likely",
+      "label": "Likely"
+    },
+    {
+      "id": "emerging",
+      "label": "Emerging"
+    },
+    {
+      "id": "insufficient",
+      "label": "Insufficient"
+    },
+    {
+      "id": "mixed-signals",
+      "label": "Mixed signals"
+    }
+  ],
+  "resource_tiers": {
+    "qualifying": "Carries a gene on its own. One is enough for `established`.",
+    "supporting": "Counts toward a quorum. Two or more mean `established`.",
+    "annotation": "Read and linked, but never counted toward the verdict. Driverspec is derivative of CIViC, ClinVar, cancerhotspots and the GDC, several of which are already counted above; letting it vote would count the same curation twice."
+  },
+  "link_patterns": {
+    "driverspec_gene": "https://driverspec.org/#{gene}",
+    "driverspec_item": "https://driverspec.org/#{item_id}",
+    "driverspec_diagnosis": "https://driverspec.org/#/diagnosis/{doid}",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+    "doi": "https://doi.org/{doi}"
+  }
+}

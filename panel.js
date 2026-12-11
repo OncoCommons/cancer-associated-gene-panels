@@ -46,6 +46,17 @@
   var COLUMN_BY_NAME = {};
   COLUMNS.forEach(function (c) { COLUMN_BY_NAME[c.name] = c; });
 
+  /* The four DriverGeneGermlineReporting columns, derived rather than typed
+     out. This list was written three times in this file -- in validate(), in
+     validate()'s "does this gene report anything" predicate, and in
+     isGermline() -- two of them inside long boolean chains. A fifth germline
+     column in a future oncoanalyser release would have meant finding all
+     three. reportGermlineAmplification is NOT one of them: it is a plain
+     boolean, which is why isGermline() still names it separately. */
+  var GERMLINE_COLUMNS = COLUMNS.filter(function (c) {
+    return c.type === 'germline';
+  }).map(function (c) { return c.name; });
+
   var CATEGORIES = ['ONCO', 'TSG'];
   var GERMLINE = ['NONE', 'WILDTYPE_LOST', 'VARIANT_NOT_LOST', 'ANY'];
   // Permissiveness ordering. WILDTYPE_LOST and VARIANT_NOT_LOST are siblings, not
@@ -67,18 +78,24 @@
   var FORMAT_KEY = 'driver-gene-panel-version';
   var FORMAT_VERSION = '1';
 
+  /* `required: true` marks what a panel committed to THIS repository must
+     declare. The app does not enforce it -- it accepts other people's files,
+     and validateMeta() below checks none of these for presence. It is here
+     because it is a fact about the metadata vocabulary, and because
+     validate_panels.py and test-panels.js both enforce it and used to each
+     carry their own copy of the list. */
   var META_KEYS = [
-    { key: 'panel.id',          column: 'panelId',          label: 'Identifier' },
+    { key: 'panel.id',          column: 'panelId',          label: 'Identifier', required: true },
     // How the panel wants to be called, and which block it belongs in. They
     // live in the file so that dropping one into genepanels/ is all it takes
     // to list it -- nothing about a panel is held in the app or the manifest
     // that the panel does not state itself.
     { key: 'panel.name',        column: 'panelName',        label: 'Name' },
     { key: 'panel.series',      column: 'panelSeries',      label: 'Series' },
-    { key: 'panel.version',     column: 'panelVersion',     label: 'Version (git tag)' },
-    { key: 'panel.creator',     column: 'panelCreator',     label: 'Creator' },
+    { key: 'panel.version',     column: 'panelVersion',     label: 'Version (git tag)', required: true },
+    { key: 'panel.creator',     column: 'panelCreator',     label: 'Creator', required: true },
     { key: 'panel.contact',     column: 'panelContact',     label: 'Contact' },
-    { key: 'panel.cancerType',  column: 'panelCancerType',  label: 'Cancer type' },
+    { key: 'panel.cancerType',  column: 'panelCancerType',  label: 'Cancer type', required: true },
     { key: 'panel.refGenome',   column: 'panelRefGenome',   label: 'Reference genome' },
     { key: 'panel.created',     column: 'panelCreated',     label: 'Created' },
     { key: 'panel.description', column: 'panelDescription', label: 'Description' },
@@ -155,6 +172,20 @@
    * Parse a DriverGenePanel TSV.
    * @returns {{genes: Array, extraColumns: Array, issues: Array, header: Array}}
    */
+  /** One warning for the whole file, however many cells carry the spelling. */
+  function flushBoolCase(ctx) {
+    var spellings = Object.keys(ctx.boolCase).sort();
+    if (!spellings.length) return;
+    var cells = spellings.reduce(function (n, s) { return n + ctx.boolCase[s]; }, 0);
+    ctx.issues.push({
+      level: 'warn',
+      msg: 'Booleans are spelled ' + spellings.map(function (s) { return '"' + s + '"'; }).join(', ') +
+           ' rather than "true"/"false" in ' + cells + ' cell(s). Boolean.parseBoolean() reads them ' +
+           'correctly, so hmftools loads the file, but a case-sensitive reader will not. ' +
+           'Exports from here are written in lower case.'
+    });
+  }
+
   function parseTsv(text) {
     /* The third implementation of this format, and necessarily so: the app is
        dependency-free and runs from a file:// URL, so it cannot import the
@@ -163,6 +194,13 @@
        and metadata carried in a column must hold one value down the whole
        file. Change the format there first, then mirror it here. */
     var issues = [];
+    /* Per-file state coerce() accumulates while it runs. It used to be hung
+       off `issues` itself -- an array that was also, for part of its life, a
+       dictionary -- so anything that copied the array with slice() or
+       concat() between the tally and the flush would have dropped it
+       silently. validate_panels.py has had this as Report.bool_case all
+       along; this is the same shape. */
+    var ctx = { issues: issues, boolCase: {} };
     var lines = String(text).replace(/\r\n?/g, '\n').split('\n');
     while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
 
@@ -253,7 +291,7 @@
         var raw = (i === undefined) ? null : values[i];
         if (raw === null || raw === undefined) { rec[c.name] = cloneDefault(c); return; }
         raw = raw.trim();
-        rec[c.name] = coerce(c, raw, rowNo, issues);
+        rec[c.name] = coerce(c, raw, rowNo, ctx);
       });
 
       extraColumns.forEach(function (h) { rec._extra[h] = values[index[h]]; });
@@ -273,20 +311,7 @@
       genes.push(rec);
     }
 
-    // One line for the whole file, however many cells carry the spelling.
-    if (issues.boolCase) {
-      var spellings = Object.keys(issues.boolCase).sort();
-      var cells = 0;
-      spellings.forEach(function (s) { cells += issues.boolCase[s]; });
-      issues.push({
-        level: 'warn',
-        msg: 'Booleans are spelled ' + spellings.map(function (s) { return '"' + s + '"'; }).join(', ') +
-             ' rather than "true"/"false" in ' + cells + ' cell(s). Boolean.parseBoolean() reads them ' +
-             'correctly, so hmftools loads the file, but a case-sensitive reader will not. ' +
-             'Exports from here are written in lower case.'
-      });
-      delete issues.boolCase;
-    }
+    flushBoolCase(ctx);
 
     // Metadata carried in columns is repeated on every row; lift it to the panel.
     metaColumns.forEach(function (h) {
@@ -331,7 +356,7 @@
 
   function cloneDefault(c) { return c.type === 'list' ? [] : c.def; }
 
-  function coerce(c, raw, rowNo, issues) {
+  function coerce(c, raw, rowNo, ctx) {
     switch (c.type) {
       case 'string':
         return raw;
@@ -342,10 +367,9 @@
           // cell, so warning per row would bury everything else. Record the
           // spelling and let the caller say it once for the file.
           if (raw.toLowerCase() === 'true' || raw.toLowerCase() === 'false') {
-            issues.boolCase = issues.boolCase || {};
-            issues.boolCase[raw] = (issues.boolCase[raw] || 0) + 1;
+            ctx.boolCase[raw] = (ctx.boolCase[raw] || 0) + 1;
           } else {
-            issues.push({
+            ctx.issues.push({
               level: 'warn',
               msg: 'Line ' + rowNo + ': ' + c.name + '="' + raw + '" is not "true"/"false"; ' +
                    'Boolean.parseBoolean() reads it as ' + (parseBool(raw) ? 'true' : 'false') + '.'
@@ -357,7 +381,7 @@
       case 'number': {
         var n = parseFloat(raw);
         if (raw === '' || isNaN(n)) {
-          issues.push({ level: 'error', msg: 'Line ' + rowNo + ': ' + c.name + '="' + raw + '" is not a number.' });
+          ctx.issues.push({ level: 'error', msg: 'Line ' + rowNo + ': ' + c.name + '="' + raw + '" is not a number.' });
           return c.def;
         }
         return n;
@@ -366,11 +390,11 @@
       case 'category': {
         var up = raw.toUpperCase();
         if (CATEGORIES.indexOf(up) < 0) {
-          issues.push({ level: 'error', msg: 'Line ' + rowNo + ': likelihoodType="' + raw + '" is not ONCO or TSG.' });
+          ctx.issues.push({ level: 'error', msg: 'Line ' + rowNo + ': likelihoodType="' + raw + '" is not ONCO or TSG.' });
           return c.def;
         }
         if (up !== raw) {
-          issues.push({ level: 'error', msg: 'Line ' + rowNo + ': likelihoodType="' + raw + '" must be upper case — DriverCategory.valueOf() is case sensitive.' });
+          ctx.issues.push({ level: 'error', msg: 'Line ' + rowNo + ': likelihoodType="' + raw + '" must be upper case — DriverCategory.valueOf() is case sensitive.' });
         }
         return up;
       }
@@ -381,11 +405,11 @@
           return u === 'TRUE' ? 'ANY' : 'NONE';  // pre-v5.32 compatibility
         }
         if (GERMLINE.indexOf(u) < 0) {
-          issues.push({ level: 'error', msg: 'Line ' + rowNo + ': ' + c.name + '="' + raw + '" is not one of ' + GERMLINE.join(', ') + '.' });
+          ctx.issues.push({ level: 'error', msg: 'Line ' + rowNo + ': ' + c.name + '="' + raw + '" is not one of ' + GERMLINE.join(', ') + '.' });
           return c.def;
         }
         if (u !== raw && !c.lenientCase) {
-          issues.push({
+          ctx.issues.push({
             level: 'error',
             msg: 'Line ' + rowNo + ': ' + c.name + '="' + raw + '" must be upper case — this field is not upper-cased before valueOf().'
           });
@@ -809,7 +833,7 @@
       if (/[\s"']/.test(g.gene)) issues.push({ level: 'error', msg: 'Gene "' + g.gene + '" contains whitespace or quotes.' });
       if (CATEGORIES.indexOf(g.likelihoodType) < 0) issues.push({ level: 'error', msg: g.gene + ': likelihoodType "' + g.likelihoodType + '" is not ONCO/TSG.' });
 
-      ['reportGermlineVariant', 'reportGermlineHotspot', 'reportGermlineDisruption', 'reportGermlineDeletion'].forEach(function (f) {
+      GERMLINE_COLUMNS.forEach(function (f) {
         if (GERMLINE.indexOf(g[f]) < 0) issues.push({ level: 'error', msg: g.gene + ': ' + f + ' "' + g[f] + '" is not a DriverGeneGermlineReporting value.' });
       });
 
@@ -825,13 +849,14 @@
         }
       });
 
-      var reports = g.reportMissense || g.reportNonsense || g.reportSplice || g.reportDeletion ||
-        g.reportDisruption || g.reportAmplification || g.reportSomaticHotspot || g.reportHetDeletion ||
-        g.reportLoh || g.reportPGX ||
-        g.reportGermlineVariant !== 'NONE' || g.reportGermlineHotspot !== 'NONE' ||
-        g.reportGermlineDisruption !== 'NONE' || g.reportGermlineDeletion !== 'NONE' ||
-        g.reportGermlineAmplification || g.reportHighExpression || g.reportLowExpression ||
-        g.reportNovelSpliceJunction;
+      /* Every reporting column, by type: 'NONE' is off for a germline enum,
+         falsy is off for everything else. The hand-written chain this
+         replaces happened to name all seventeen, but nothing made it stay
+         complete as columns were added. */
+      var reports = COLUMNS.some(function (c) {
+        if (c.name.slice(0, 6) !== 'report') return false;
+        return c.type === 'germline' ? g[c.name] !== 'NONE' : !!g[c.name];
+      });
       if (!reports) issues.push({ level: 'warn', msg: g.gene + ': every reporting flag is off — the gene contributes nothing.' });
     });
 
@@ -860,6 +885,20 @@
   }
 
   /* --------------------------------------------------------- metadata helpers */
+
+  /* `issues.filter(i => i.level === 'error').length` was the single most
+     repeated expression in the repository -- 22 occurrences across app.js and
+     the two suites, written with three different parameter names. In the
+     tests especially it made assertions about behaviour read as assertions
+     about filtering. */
+  function errors(issues) {
+    return (issues || []).filter(function (i) { return i.level === 'error'; });
+  }
+  function warnings(issues) {
+    return (issues || []).filter(function (i) { return i.level === 'warn'; });
+  }
+  function errorCount(issues) { return errors(issues).length; }
+  function warningCount(issues) { return warnings(issues).length; }
 
   function validateMeta(meta) {
     var issues = [];
@@ -960,9 +999,8 @@
   // than NONE. reportGermlineAmplification is a plain boolean, the rest are
   // the NONE/WILDTYPE_LOST/VARIANT_NOT_LOST/ANY enum.
   function isGermline(g) {
-    return g.reportGermlineVariant !== 'NONE' || g.reportGermlineHotspot !== 'NONE' ||
-           g.reportGermlineDisruption !== 'NONE' || g.reportGermlineDeletion !== 'NONE' ||
-           !!g.reportGermlineAmplification;
+    return GERMLINE_COLUMNS.some(function (n) { return g[n] !== 'NONE'; }) ||
+           !!g.reportGermlineAmplification;   // plain boolean, not the enum
   }
 
   // The categories a gene is in overlap: a TSG can be germline-reported and
@@ -1018,8 +1056,13 @@
     META_KEYS: META_KEYS,
     CANCER_TYPES: CANCER_TYPES,
     REF_GENOMES: REF_GENOMES,
+    REF_GENOME_ALIASES: REF_GENOME_ALIASES,
     FORMAT_KEY: FORMAT_KEY,
     FORMAT_VERSION: FORMAT_VERSION,
+    errors: errors,
+    warnings: warnings,
+    errorCount: errorCount,
+    warningCount: warningCount,
     validateMeta: validateMeta,
     deriveMeta: deriveMeta,
     normaliseRefGenome: normaliseRefGenome,

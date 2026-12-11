@@ -127,8 +127,27 @@
       "label": "FoundationOne Heme",
       "url": "https://www.foundationmedicine.com/test/foundationone-heme",
       "public_list": true
+    },
+    {
+      "id": "driverspec",
+      "tier": "annotation",
+      "label": "Driverspec",
+      "url": "https://driverspec.org/",
+      "public_list": true
     }
   ],
+  "verdictLabels": {
+    "established": "Established",
+    "likely": "Likely",
+    "emerging": "Emerging",
+    "insufficient": "Insufficient",
+    "mixed-signals": "Mixed signals"
+  },
+  "groupLabels": {
+    "adult_solid": "Adult solid",
+    "haematological": "Haematological",
+    "paediatric": "Paediatric"
+  },
   "genes": [
     {
       "gene": "ABCB1",

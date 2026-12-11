@@ -13,29 +13,15 @@
 var fs = require('fs');
 var path = require('path');
 var D = require(path.join(__dirname, '..', 'panel.js'));
+var T = require(path.join(__dirname, 'tiny-test.js'));
 
-var ROOT = path.join(__dirname, '..', 'genepanels');
-var SUFFIX = '.DriverGenePanel.tsv';
-var fails = 0, passes = 0;
+var ROOT = T.PANELS;
+var SUFFIX = T.SUFFIX;
+var t = T.harness();
+var ok = t.ok, eq = t.eq;
 
-function ok(cond, label, detail) {
-  if (cond) { passes++; console.log('  ok   ' + label); }
-  else { fails++; console.log('  FAIL ' + label + (detail ? '  -> ' + detail : '')); }
-}
-function eq(a, b, label) { ok(a === b, label, JSON.stringify(a) + ' !== ' + JSON.stringify(b)); }
-
-function walk(dir, out) {
-  out = out || [];
-  fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
-    var full = path.join(dir, e.name);
-    if (e.isDirectory()) walk(full, out);
-    else if (e.name.endsWith(SUFFIX)) out.push(full);
-  });
-  return out;
-}
-
-var files = walk(ROOT).sort();
-var rel = function (f) { return path.relative(ROOT, f).split(path.sep).join('/'); };
+var files = T.panelFiles();
+var rel = function (f) { return T.relative(f); };
 
 console.log('\ndiscovery');
 ok(files.length > 0, 'genepanels/ holds at least one panel', 'found none');
@@ -67,14 +53,16 @@ files.forEach(function (file) {
   console.log('\n' + name);
 
   // --- it loads -----------------------------------------------------------
-  var errs = panel.issues.filter(function (i) { return i.level === 'error'; });
+  var errs = D.errors(panel.issues);
   ok(errs.length === 0, 'parses with no errors',
     errs.map(function (e) { return e.msg; }).join('; '));
   ok(panel.genes.length > 0, 'has at least one gene');
 
   // --- it says who it is --------------------------------------------------
-  ['panel.id', 'panel.version', 'panel.creator', 'panel.cancerType'].forEach(function (k) {
-    ok(!!meta[k], 'carries ' + k);
+  // The required subset is declared once, in panel.js's META_KEYS, and
+  // validate_panels.py enforces the same list through schema/columns.json.
+  D.META_KEYS.filter(function (m) { return m.required; }).forEach(function (m) {
+    ok(!!meta[m.key], 'carries ' + m.key);
   });
   ok(!seenIds[meta['panel.id']], 'its panel.id is unique in the repository',
     'duplicate: ' + meta['panel.id']);
@@ -114,7 +102,7 @@ files.forEach(function (file) {
   eq(out.split('\n')[0].split('\t').slice(0, CANONICAL.length).join('\t'), CANONICAL_HEADER,
     'an export of it is written in DriverGeneFile.Columns order');
   var back = D.makePanel('rt', out, 'rt');
-  eq(back.issues.filter(function (i) { return i.level === 'error'; }).length, 0,
+  eq(D.errorCount(back.issues), 0,
     'that export re-imports with no errors');
   eq(back.genes.length, panel.genes.length, 'and keeps every gene');
   eq(back.genes.map(function (g) { return g.gene; }).join(','), names.join(','),
@@ -175,7 +163,7 @@ for (var i = 0; i < panels.length; i++) {
     var merged = D.toTsv(D.combine('union', [a, b], 'permissive').genes,
       { meta: D.deriveMeta('union', [a, b], {}), metaMode: 'columns' });
     var reread = D.makePanel('m', merged, 'm');
-    ok(reread.issues.filter(function (x) { return x.level === 'error'; }).length === 0
+    ok(D.errorCount(reread.issues) === 0
       && reread.genes.length === union,
       label + ': their union exports and re-imports cleanly');
     pairs++;
@@ -183,5 +171,4 @@ for (var i = 0; i < panels.length; i++) {
 }
 console.log('       ' + pairs + ' pair(s) checked');
 
-console.log('\n' + passes + ' passed, ' + fails + ' failed\n');
-process.exit(fails ? 1 : 0);
+t.done();

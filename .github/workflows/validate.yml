@@ -64,6 +64,13 @@ jobs:
       - name: Every panel in genepanels/ conforms
         run: node scripts/test-panels.js
 
+      # The app is seven files loaded by seven <script> tags, so a helper
+      # that moves between them and is never exported breaks the page and
+      # nothing else. This loads them the way index.html does, against a DOM
+      # stub, and calls every renderer.
+      - name: The app loads and every renderer runs
+        run: node scripts/test-app.js
+
   release-version:
     name: Released panels declare the release tag
     # Only panel releases carry a panel version. An app/v* tag never touches

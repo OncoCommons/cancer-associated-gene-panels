@@ -233,6 +233,39 @@ support and tractability. `sources.md` says when each is worth the detour and
 how to record it. They are not a routine fourth step; an unambiguous gene does
 not need them.
 
+### 3b. Ask Driverspec what the alterations are
+
+```bash
+python3 .claude/skills/gene-evidence/scripts/driverspec.py <GENE>
+```
+
+The curated sources answer *is this gene cancer-associated*.
+[Driverspec](https://driverspec.org/) answers *which alteration, and so what*
+— it specifies driver alterations on the genome with a relevance class that
+cites its source. It is the only resource here that addresses single
+mutations, so it is where a per-mutation link-out comes from, and it is worth
+reading for every gene.
+
+Carry three things into the file:
+
+- the **release string** beside any link, because Driverspec is a pre-release
+  draft that changes under a stable URL — the checker enforces this;
+- the **link-outs for the events whose item ids name them** (`TP53.lof.001` on
+  `truncating`, `MYCN.amp.001` on `amplification`). A plain numeric id does not
+  say whether it is hotspot or missense, so it stays on the gene page;
+- its **relevance classes**, where they cross over: `predisposition` is a
+  germline claim, `pharmacogenomic` is a PGX one. `oncogenic` is a driver call
+  that does not separate ONCO from TSG, so it settles nothing about class.
+
+It annotates, it does not adjudicate: Driverspec is built on CIViC, ClinVar
+and cancerhotspots, which this skill counts already, so it sits at annotation
+tier and takes no part in the verdict. And it has **no paediatric axis** —
+`solid` says nothing about childhood tumours.
+
+`references/sources.md` has the link patterns, the vocabularies and the
+licence; note that its hash-routed URLs return HTTP 200 for anything, so an
+identifier is verified against `data/index.json`, never by fetching it.
+
 ### 4. Go looking for the counter-argument
 
 Still worth doing, but it is now aimed at the **claim**, not at the gene.
@@ -329,10 +362,11 @@ literature supports and let the app do the comparison.
 | Path | What it holds |
 | --- | --- |
 | `scripts/resource_hits.py` | Which curated catalogues and clinical panels list a gene. `--json`, `--offline`, `--census` for a downloaded COSMIC Census. |
+| `scripts/driverspec.py` | What Driverspec specifies for the gene: scope, kinds, relevance classes, and a link-out per alteration. `--items`, `--json`. |
 | `scripts/check_evidence.py` | Validates a finished file. `--all` for the folder. |
 | `references/format.md` | Section order, vocabularies, JSON schema. |
 | `references/sources.md` | Search recipes, verified landmark cohorts, database links. |
-| `references/resources.json` | The sixteen curated resources: id, tier, label, link-out. Read by both scripts and copied into `evidence/index.json` for the app, so a label or a tier is changed here and nowhere else. |
+| `references/vocabulary.json` | The shared vocabularies: the curated resources (id, tier, label, link-out), the tier glossary, the link patterns, the three cancer-type groups and the verdict scale. Read by both scripts and copied into `evidence/index.json` for the app, so a label, a tier or a verdict is changed here and nowhere else. |
 | `assets/TEMPLATE.md` | The file shape, filled in. Copy this to start. |
 
 Eight database skills are vendored beside this one and own their sources

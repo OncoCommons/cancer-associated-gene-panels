@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Validate every DriverGenePanel TSV in genepanels/ plus genepanels/manifest.json.
 
-Checks the same things the web app does, so a panel that passes here is one
-hmftools' DriverGeneFile.read() can load, and carries the metadata this
-repository requires.
+Checks everything the web app checks, plus the house rules a panel committed
+here must follow -- so a panel that passes is one hmftools'
+DriverGeneFile.read() can load AND one this repository will carry. The extra
+strictness is deliberate and it is not symmetric: a legacy assembly name like
+V38 is a warning in the app, which reads other people's files, and an error
+here, which guards ours.
 
 Usage:
     python3 scripts/validate_panels.py [genepanels_dir | file.tsv ...] [options]
@@ -18,6 +21,7 @@ Options:
 
 Exit code 0 when clean, 1 when any error was found. Warnings do not fail.
 """
+import argparse
 import json
 import os
 import re
@@ -87,25 +91,12 @@ CANCER_TYPES = set(_schema["cancerTypes"])
 # those are read as legacy aliases. panelRefGenome is metadata of ours; it is
 # NOT the value for hmftools' -ref_genome_version flag, which wants 37 or 38.
 REF_GENOMES = list(_schema["refGenomes"])
-REF_GENOME_ALIASES = {
-    "GRCH37": "GRCh37", "V37": "GRCh37", "HG37": "GRCh37", "37": "GRCh37",
-    "GRCH38": "GRCh38", "V38": "GRCh38", "HG38": "GRCh38", "38": "GRCh38",
-}
+REF_GENOME_ALIASES = dict(_schema["refGenomeAliases"])
 
-# What a panel committed to this repository must declare.
-REQUIRED_META = ["panel.id", "panel.version", "panel.creator", "panel.cancerType"]
-
-CANCER_TYPES = {"adult_solid", "haematological", "paediatric"}
-
-# Reference assemblies use Genome Reference Consortium naming. hmftools'
-# RefGenomeVersion enum uses V37 / V38 (and accepts 37, 38, HG37, HG38), so
-# those are read as legacy aliases. panelRefGenome is metadata of ours; it is
-# NOT the value for hmftools' -ref_genome_version flag, which wants 37 or 38.
-REF_GENOMES = ["GRCh37", "GRCh38"]
-REF_GENOME_ALIASES = {
-    "GRCH37": "GRCh37", "V37": "GRCh37", "HG37": "GRCh37", "37": "GRCh37",
-    "GRCH38": "GRCh38", "V38": "GRCh38", "HG38": "GRCh38", "38": "GRCh38",
-}
+# What a panel committed to this repository must declare. Flagged in
+# panel.js's META_KEYS and carried through the schema, so this list and the
+# one test-panels.js asserts are the same list.
+REQUIRED_META = [m["key"] for m in _schema["metaKeys"] if m.get("required")]
 
 
 def normalise_ref_genome(raw):
@@ -426,16 +417,40 @@ def validate_manifest(panels_dir, files):
     return rep
 
 
+def parse_args(argv):
+    """The options the docstring above documents, parsed by argparse.
+
+    This was hand-rolled, and the hand-rolled version dropped
+    `--release-tag=v1.0.0` on the floor: the value filter was
+    `not a.startswith("--")`, so the whole `--release-tag=v1.0.0` token was
+    treated as an option and `"--release-tag" in argv` was then false. The
+    run proceeded with no tag and passed clean -- in the one CI job named
+    "Released panels declare the release tag". The space-separated form,
+    which is what validate.yml passes, worked. Nothing announced the
+    difference.
+    """
+    ap = argparse.ArgumentParser(
+        prog="validate_panels.py", description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("paths", nargs="*", metavar="PATH",
+                    help="a genepanels directory, or .tsv files; "
+                         "defaults to genepanels/ beside this script")
+    ap.add_argument("--release-tag", metavar="TAG",
+                    help="require each checked panel's panelVersion to equal "
+                         "TAG. Pass the panels changed in that release rather "
+                         "than the whole directory, so panels deliberately "
+                         "pinned to an older version are not flagged.")
+    ap.add_argument("--allow-comment-header", action="store_true",
+                    help="downgrade the '#' header block error to a warning "
+                         "(only safe once hmftools skips leading '#' lines)")
+    return ap.parse_args(argv[1:])
+
+
 def main(argv):
-    args = [a for a in argv[1:] if not a.startswith("--")]
-    release_tag = None
-    if "--release-tag" in argv:
-        i = argv.index("--release-tag")
-        if i + 1 < len(argv):
-            release_tag = argv[i + 1]
-            if release_tag in args:
-                args.remove(release_tag)
-    allow_comment_header = "--allow-comment-header" in argv
+    opts = parse_args(argv)
+    args = opts.paths
+    release_tag = opts.release_tag
+    allow_comment_header = opts.allow_comment_header
 
     default_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "genepanels")
     explicit_files = [a for a in args if a.endswith(".tsv")]

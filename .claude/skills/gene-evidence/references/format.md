@@ -182,9 +182,26 @@ rendering half a story.
       "confidence": "high",
       "supporting": ["PMID:29625053"],
       "refuting": [],
-      "note": "..."
+      "note": "...",
+      "driverspec": [                  // optional per-mutation link-outs; only
+        {                              // items whose id names this event
+          "item_id": "TP53.lof.001",
+          "url": "https://driverspec.org/#TP53.lof.001"
+        }
+      ]
     }
   ],
+  "driverspec": {                      // optional; required if any event links
+    "status": "listed",                // listed | absent | unchecked
+    "release": "2026-12-10h",          // REQUIRED beside any link
+    "url": "https://driverspec.org/#TP53",
+    "scope": "both",                   // solid | haematological | both |
+                                       // not_tumour_specific
+    "kinds": ["variant", "loss"],
+    "classes": ["oncogenic", "predisposition"],
+    "items": 152,
+    "checked_on": "2026-12-11"
+  },
   "resources": [                       // who else carries this gene; one row
     {                                  // per resource in references/sources.md
       "resource": "cancermine",        // the id from that file's tables
@@ -333,6 +350,41 @@ The block is optional, because the files written before it existed are still
 good reviews; the checker warns rather than fails when it is missing. New
 reviews carry it.
 
+## Driverspec link-outs
+
+`driverspec` is optional, and carries the per-mutation link-outs that no other
+resource in this skill can give. `references/sources.md` has the full picture;
+three rules matter for the file itself.
+
+**The release is not optional once a link is.** Driverspec is a pre-release
+draft whose content changes under a stable URL, so `driverspec.release` must
+be recorded as soon as any Driverspec link appears anywhere in the file. The
+checker treats a link without a release as an error, because an undated link
+into a moving resource cannot be checked by the next reader.
+
+**Only link an item whose id names the event.** `TP53.lof.001` is loss of
+function and belongs on `truncating`; `MYCN.amp.001` belongs on
+`amplification`. A plain numeric id such as `TP53.001` is one specified
+variant whose kind is not in the index, so it belongs on the gene page, not on
+a guess. The checker verifies that every linked `item_id` starts with the
+file's gene and that its `url` is exactly
+`https://driverspec.org/#<item_id>`.
+
+**It annotates; it does not adjudicate.** Driverspec sits at `annotation` tier
+and takes no part in the qualifying/supporting arithmetic, because it is built
+on CIViC, ClinVar and cancerhotspots, which are counted already. Record it in
+`resources` like any other row, and leave the verdict to the sixteen.
+
+Get the values from the script rather than the website:
+
+```bash
+python3 .claude/skills/gene-evidence/scripts/driverspec.py <GENE> --json
+```
+
+Its hash-routed URLs all return HTTP 200 whatever you put after the `#`, so a
+fetch cannot tell a real identifier from a typo. The script checks against
+`data/index.json`, which can.
+
 ## Rules a checker enforces
 
 `scripts/check_evidence.py` fails the file when:
@@ -352,6 +404,9 @@ reviews carry it.
 - a source has no `url`, or carries `verified: "not-verified"`;
 - a `resources[]` row holds a `resource` or `status` outside its vocabulary,
   repeats a resource, or claims `status: "listed"` with no `detail`;
+- a Driverspec link appears with no `driverspec.release` recorded;
+- a linked Driverspec `item_id` does not belong to this gene, or its `url` is
+  not `https://driverspec.org/#<item_id>`;
 - the only class the evidence supports anywhere is `treatment` and the verdict
   is not `established`.
 

@@ -77,28 +77,41 @@ SOURCE_TO_RESOURCE = {
     "tso500": "illumina_ts500",
     "pmcc_fcc": "pmcc_ccp",
 }
-# The sixteen curated resources: id, tier, display label, link-out, and
+# The curated resources: id, tier, display label, link-out, and
 # whether the resource publishes a per-gene list anybody can fetch.
 #
-# references/resources.json is the single declaration. It used to live here as
-# four parallel literals (labels, order, URLs, the no-public-list set) with a
-# fifth copy in check_evidence.py and a sixth in app.js, and they drifted:
-# six of the sixteen labels differed between this file and the app, including
+# references/vocabulary.json is the single declaration. It used to live here
+# as four parallel literals (labels, order, URLs, the no-public-list set) with
+# a fifth copy in check_evidence.py and a sixth in app.js, and they drifted:
+# six of the labels differed between this file and the app, including
 # `pmcc_ccp`, where the app asserted "Peter Mac CCP" -- the exact identity
 # references/sources.md warns is unproven. One file, loaded by everything.
 #
 # Order is the file's order and it is meaningful: qualifying resources first,
 # then the quorum, matching the tables in references/sources.md.
-_RESOURCES_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                               "..", "references", "resources.json")
-with open(_RESOURCES_JSON, encoding="utf-8") as _fh:
-    RESOURCES = json.load(_fh)
+VOCABULARY = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "..", "references", "vocabulary.json")
+with open(VOCABULARY, encoding="utf-8") as _fh:
+    RESOURCES = json.load(_fh)["resources"]
 
 ORDER = [r["id"] for r in RESOURCES]
 LABELS = {r["id"]: r["label"] for r in RESOURCES}
 URLS = {r["id"]: r["url"] for r in RESOURCES}
-QUALIFYING = [r["id"] for r in RESOURCES if r["tier"] == "qualifying"]
-SUPPORTING = [r["id"] for r in RESOURCES if r["tier"] == "supporting"]
+
+
+def _tier(name):
+    return [r["id"] for r in RESOURCES if r["tier"] == name]
+
+
+QUALIFYING = _tier("qualifying")
+SUPPORTING = _tier("supporting")
+# Read and linked, never counted towards the verdict. Printed in its own
+# section so that a tier added to the vocabulary cannot drop out of the
+# human-readable output while still appearing in --json, which is what
+# happened when `annotation` arrived.
+ANNOTATION = _tier("annotation")
+UNTIERED = [r["id"] for r in RESOURCES
+            if r["id"] not in QUALIFYING + SUPPORTING + ANNOTATION]
 # No public per-gene list under a stable URL. Always unchecked from here.
 NO_PUBLIC_LIST = [r["id"] for r in RESOURCES if not r["public_list"]]
 # In the UMCCR table but outside the criteria list -- the catalogues a driver
@@ -486,10 +499,12 @@ def role_text(rec):
 
 
 # -------------------------------------------------------------- assembling
-def collect(gene, use_network, table, census=None):
-    """resource id -> (status, detail, source-of-answer). Plus warnings."""
-    res, warn, extra = {}, [], {}
+def _from_oncokb(gene, use_network, res, warn):
+    """OncoKB's cancer gene list: six resources from one authoritative file.
 
+    First because it is the most authoritative of the three readable places
+    and because the local table's rows are checked against what it says.
+    """
     ok = oncokb_row(gene) if use_network else None
     if ok is None and use_network:
         warn.append("OncoKB list could not be fetched; six resources fall "
@@ -525,6 +540,9 @@ def collect(gene, use_network, table, census=None):
                 res[rid] = ("absent", "not in the OncoKB cancer gene list",
                             "oncokb-live")
 
+
+def _from_cacao(gene, use_network, res, warn):
+    """CACAO's hotspot BED: the gene, the codon and its q-value."""
     cac = cacao_hits(gene) if use_network else None
     if cac is None and use_network:
         warn.append("CACAO BED could not be fetched; cacao stays unchecked")
@@ -532,72 +550,89 @@ def collect(gene, use_network, table, census=None):
         status, detail = cacao_detail(cac)
         res["cacao"] = (status, detail, "cacao-live")
 
-    if table:
-        local = local_sources(table, gene)
-        extra = {s: role_text(r) for s, r in local.items() if s in EXTRA_LABELS}
-        for src, rec in local.items():
-            rid = SOURCE_TO_RESOURCE.get(src)
-            if not rid:
-                continue
-            if rid in res and res[rid][2] == "oncokb-live":
-                if res[rid][0] == "absent":
-                    warn.append("%s: local table says listed, live OncoKB says "
-                                "not -- the live answer is used" % rid)
-                continue
-            res[rid] = ("listed", role_text(rec), "umccr-table")
-        for rid in ("cancermine", "ncg", "cpsr", "illumina_ts500", "pmcc_ccp"):
-            if rid not in res:
-                res[rid] = ("absent", "not in the membership table",
-                            "umccr-table")
-        # CancerMine carries a threshold, so membership is not the answer.
-        cm = cancermine_rows(table, gene)
-        if cm is not None:
-            status, detail = cancermine_verdict(cm)
-            if res.get("cancermine", ("",))[0] == "listed" and status == "absent":
-                warn.append("cancermine: the gene IS in CancerMine but does "
-                            "not meet the >=%d-entries-at->=%d-citations rule, "
-                            "so it is recorded absent -- membership and the "
-                            "criterion are different questions"
-                            % (CANCERMINE_MIN_ROWS, CANCERMINE_MIN_CITATIONS))
-            res["cancermine"] = (status, detail, "cancermine-raw")
-        # NCG likewise: known cancer gene, not merely present.
-        icgc = icgc_census(table, gene)
-        if icgc is not None:
-            for rid in ("cgc_tier1", "cgc_tier2"):
-                st, detail, src = res.get(rid, ("unchecked", "", "none"))
-                if src != "oncokb-live":
-                    continue
-                if st == "absent" and icgc:
-                    res[rid] = ("unchecked",
-                                "the two Census mirrors disagree: absent from "
-                                "the OncoKB CGC v99 column, present in the "
-                                "ICGC Census export -- neither settles it, so "
-                                "open the Census entry", "mirrors-disagree")
-                    warn.append("%s: Census mirrors disagree (OncoKB says no, "
-                                "ICGC export says yes) -- recorded unchecked"
-                                % rid)
-                elif st == "unchecked" and icgc:
-                    res[rid] = (st, detail + " Confirmed present in the ICGC "
-                                "Census export too.", src)
-        ncg = ncg_verdict(table, gene)
-        if ncg is not None:
-            if res.get("ncg", ("",))[0] == "listed" and ncg[0] == "absent":
-                warn.append("ncg: the gene is in NCG but only as a CANDIDATE, "
-                            "so it is recorded absent -- the criterion asks "
-                            "for known cancer genes")
-            res["ncg"] = (ncg[0], ncg[1], "ncg-raw")
-        if "oncokb" in res and res["oncokb"][2] == "umccr-table":
-            pass
-        elif "oncokb" not in res:
-            res["oncokb"] = ("unchecked", "", "none")
-        # The staleness that prompted the live fetch in the first place.
-        if ("oncokb" in res and res["oncokb"][2] == "oncokb-live"
-                and res["oncokb"][0] == "listed" and "oncokb" not in local):
-            warn.append("oncokb: the local UMCCR table does not carry this "
-                        "gene but the live list does -- the table is a "
-                        "snapshot and goes stale")
 
-    # The Census itself outranks both mirrors: it is the thing they mirror.
+def _from_local_table(gene, table, res, warn, extra):
+    """UMCCR's gene_panels membership table, if a checkout is on this machine.
+
+    Runs after _from_oncokb on purpose: a row here is a snapshot of somebody
+    else's processing run, so where the two overlap the live answer wins and
+    the disagreement becomes a warning. Fills `extra` with the catalogues
+    outside the criteria list.
+    """
+    local = local_sources(table, gene)
+    # update(), not rebind: `extra` belongs to the caller.
+    extra.update({s: role_text(r) for s, r in local.items()
+                  if s in EXTRA_LABELS})
+    for src, rec in local.items():
+        rid = SOURCE_TO_RESOURCE.get(src)
+        if not rid:
+            continue
+        if rid in res and res[rid][2] == "oncokb-live":
+            if res[rid][0] == "absent":
+                warn.append("%s: local table says listed, live OncoKB says "
+                            "not -- the live answer is used" % rid)
+            continue
+        res[rid] = ("listed", role_text(rec), "umccr-table")
+    for rid in ("cancermine", "ncg", "cpsr", "illumina_ts500", "pmcc_ccp"):
+        if rid not in res:
+            res[rid] = ("absent", "not in the membership table",
+                        "umccr-table")
+    # CancerMine carries a threshold, so membership is not the answer.
+    cm = cancermine_rows(table, gene)
+    if cm is not None:
+        status, detail = cancermine_verdict(cm)
+        if res.get("cancermine", ("",))[0] == "listed" and status == "absent":
+            warn.append("cancermine: the gene IS in CancerMine but does "
+                        "not meet the >=%d-entries-at->=%d-citations rule, "
+                        "so it is recorded absent -- membership and the "
+                        "criterion are different questions"
+                        % (CANCERMINE_MIN_ROWS, CANCERMINE_MIN_CITATIONS))
+        res["cancermine"] = (status, detail, "cancermine-raw")
+    # NCG likewise: known cancer gene, not merely present.
+    icgc = icgc_census(table, gene)
+    if icgc is not None:
+        for rid in ("cgc_tier1", "cgc_tier2"):
+            st, detail, src = res.get(rid, ("unchecked", "", "none"))
+            if src != "oncokb-live":
+                continue
+            if st == "absent" and icgc:
+                res[rid] = ("unchecked",
+                            "the two Census mirrors disagree: absent from "
+                            "the OncoKB CGC v99 column, present in the "
+                            "ICGC Census export -- neither settles it, so "
+                            "open the Census entry", "mirrors-disagree")
+                warn.append("%s: Census mirrors disagree (OncoKB says no, "
+                            "ICGC export says yes) -- recorded unchecked"
+                            % rid)
+            elif st == "unchecked" and icgc:
+                res[rid] = (st, detail + " Confirmed present in the ICGC "
+                            "Census export too.", src)
+    ncg = ncg_verdict(table, gene)
+    if ncg is not None:
+        if res.get("ncg", ("",))[0] == "listed" and ncg[0] == "absent":
+            warn.append("ncg: the gene is in NCG but only as a CANDIDATE, "
+                        "so it is recorded absent -- the criterion asks "
+                        "for known cancer genes")
+        res["ncg"] = (ncg[0], ncg[1], "ncg-raw")
+    # The local table does carry an OncoKB column, but it is a snapshot,
+    # so a row from it is left as it stands rather than being overwritten
+    # here. Only a gene no source mentioned at all needs a placeholder.
+    if "oncokb" not in res:
+        res["oncokb"] = ("unchecked", "", "none")
+    # The staleness that prompted the live fetch in the first place.
+    if ("oncokb" in res and res["oncokb"][2] == "oncokb-live"
+            and res["oncokb"][0] == "listed" and "oncokb" not in local):
+        warn.append("oncokb: the local UMCCR table does not carry this "
+                    "gene but the live list does -- the table is a "
+                    "snapshot and goes stale")
+
+
+def _from_census(gene, census, res, warn):
+    """A downloaded COSMIC Census export, which outranks both mirrors.
+
+    Last because it is the thing the other two mirror: a tier read here
+    replaces a tier inferred anywhere else.
+    """
     cen = census_tier(census or CENSUS_DEFAULT, gene)
     if cen is not None:
         tier, detail = cen
@@ -612,6 +647,24 @@ def collect(gene, use_network, table, census=None):
                 res[rid] = ("absent",
                             "in the Cancer Gene Census, but tier %s" % tier,
                             "census-csv")
+
+
+def collect(gene, use_network, table, census=None):
+    """resource id -> (status, detail, source-of-answer). Plus warnings.
+
+    Four readable places, merged in the ascending order of authority the
+    module docstring describes. Each step is its own function and each may
+    overwrite what an earlier one wrote; the order of these four calls is the
+    policy, and it used to be 130 lines of straight-line code at up to five
+    levels of indentation with that order implicit in the layout.
+    """
+    res, warn, extra = {}, [], {}
+
+    _from_oncokb(gene, use_network, res, warn)
+    _from_cacao(gene, use_network, res, warn)
+    if table:
+        _from_local_table(gene, table, res, warn, extra)
+    _from_census(gene, census, res, warn)
 
     for rid in NO_PUBLIC_LIST:
         res.setdefault(rid, ("unchecked", "no public per-gene list under a "
@@ -679,6 +732,18 @@ def main():
         role = role_label(detail) if st == "listed" else ""
         print("  [%s] %-36s %-9s %s"
               % (mark[st], LABELS[rid], role, detail))
+    for heading, group in (("Annotation only (never counts towards the verdict)",
+                            ANNOTATION),
+                           ("Outside every known tier -- check the vocabulary",
+                            UNTIERED)):
+        if not group:
+            continue
+        print("\n" + heading)
+        for rid in group:
+            st, detail, _ = res[rid]
+            role = role_label(detail) if st == "listed" else ""
+            print("  [%s] %-36s %-9s %s"
+                  % (mark[st], LABELS[rid], role, detail))
     if extra:
         print("\nOther catalogues (UMCCR table, outside the criteria list)")
         for src, text in extra.items():

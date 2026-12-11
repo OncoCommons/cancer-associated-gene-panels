@@ -47,9 +47,19 @@ function build() {
     refGenomes: DGP.REF_GENOMES,
     // key is what a '##key=value' line says, column is the equivalent column
     // header. Both carriers are legal, so both tools need both names.
+    // `required` is the house rule -- what a panel committed here must
+    // declare. validate_panels.py and test-panels.js each used to carry
+    // their own copy of that subset.
     metaKeys: DGP.META_KEYS.map(function (m) {
-      return { key: m.key, column: m.column };
+      var out = { key: m.key, column: m.column };
+      if (m.required) out.required = true;
+      return out;
     }),
+    // Legacy assembly spellings hmftools' RefGenomeVersion accepts. The app
+    // warns on one and the validator errors on it -- a deliberate split, the
+    // app reading other people's files and the validator guarding this
+    // repository's -- but the table itself must not drift between them.
+    refGenomeAliases: DGP.REF_GENOME_ALIASES,
     // Order is the order a file is written in, so it is part of the contract
     // and not an implementation detail. lenientCase and allowsBoolean are
     // per-column leniencies the validator has to honour to agree with the app.

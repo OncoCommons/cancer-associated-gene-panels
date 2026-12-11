@@ -113,7 +113,16 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- Order matters: app.core.js defines what the rest alias, app.init.js
+     calls into all of them and starts the app. No bundler, no modules;
+     the browser runs these in order and each is a closure over APP. -->
 <script src="panel.js"></script>
-<script src="app.js"></script>
+<script src="app.core.js"></script>
+<script src="app.sidebar.js"></script>
+<script src="app.overview.js"></script>
+<script src="app.compare.js"></script>
+<script src="app.export.js"></script>
+<script src="app.review.js"></script>
+<script src="app.init.js"></script>
 </body>
 </html>

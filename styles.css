@@ -87,6 +87,22 @@
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* A, B and C in one place.
+
+   sideIndex() in app.js produces 0, 1 or 2 and the stylesheet used to map
+   that to a colour in seven separate rule groups, under five different
+   naming schemes (.sel-a, .s0, .sidea, .fa, and two more), about twenty
+   rules whose entire content was "A is --a, B is --b, C is --c". The
+   invariant the palette comment states -- a colour always names a panel --
+   had seven places to be enforced and therefore seven places to miss.
+
+   Now the class sets three custom properties and every rule below reads
+   those. Converging the suffixes on .s0/.s1/.s2 is what makes it possible;
+   app.js emits those names. */
+.s0 { --side: var(--a); --side-bg: var(--a-bg); --side-border: var(--a-border); }
+.s1 { --side: var(--b); --side-bg: var(--b-bg); --side-border: var(--b-border); }
+.s2 { --side: var(--c); --side-bg: var(--c-bg); --side-border: var(--c-border); }
+
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
@@ -275,9 +291,9 @@ label.field > span { display: block; font-size: 12px; color: var(--text-dim); ma
   margin-bottom: 8px;
   background: var(--surface-2);
 }
-.panel-item.sel-a { border-color: var(--a-border); box-shadow: inset 3px 0 0 var(--a); }
-.panel-item.sel-b { border-color: var(--b-border); box-shadow: inset 3px 0 0 var(--b); }
-.panel-item.sel-c { border-color: var(--c-border); box-shadow: inset 3px 0 0 var(--c); }
+.panel-item.s0, .panel-item.s1, .panel-item.s2 {
+  border-color: var(--side-border); box-shadow: inset 3px 0 0 var(--side);
+}
 .panel-item .pname { font-weight: 600; font-size: 13px; word-break: break-word; display: flex; gap: 5px; align-items: baseline; flex-wrap: wrap; }
 .panel-item .pmeta { font-size: 11.5px; color: var(--text-faint); margin-top: 1px; }
 .panel-item .pacts { display: flex; gap: 5px; align-items: center; margin-top: 7px; flex-wrap: wrap; }
@@ -483,9 +499,7 @@ th.metacol, td.metacol { background: var(--accent-soft); }
 /* The version travels with the name as a tag rather than as part of it. */
 .vt { font-family: var(--mono); font-size: .92em; opacity: .7; font-weight: 600; }
 /* Same A / B / C identities as everywhere else. */
-.pslot.s0 { color: var(--a); border-color: var(--a-border); background: var(--a-bg); }
-.pslot.s1 { color: var(--b); border-color: var(--b-border); background: var(--b-bg); }
-.pslot.s2 { color: var(--c); border-color: var(--c-border); background: var(--c-bg); }
+.pslot { color: var(--side); border-color: var(--side-border); background: var(--side-bg); }
 
 .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
 .tabs button {
@@ -521,8 +535,8 @@ button.stat:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
 /* "only in B" and "only in A" name panels, so they take the panel colours.
    Named for the side rather than for add/remove, because the colour follows
    the panel and not the kind of change. */
-.stat.sideb .n { color: var(--b); } .stat.sideb { border-color: var(--b-border); background: var(--b-bg); }
-.stat.sidea .n { color: var(--a); } .stat.sidea { border-color: var(--a-border); background: var(--a-bg); }
+.stat.s0, .stat.s1 { border-color: var(--side-border); background: var(--side-bg); }
+.stat.s0 .n, .stat.s1 .n { color: var(--side); }
 .stat.mod .n { color: var(--mod); } .stat.mod { border-color: var(--mod-border); background: var(--mod-bg); }
 .stat.warn .n { color: var(--warn); } .stat.warn { border-color: var(--warn-border); background: var(--warn-bg); }
 /* The gene categories. Germline is the odd one out: a dotted outline rather
@@ -544,7 +558,7 @@ button.stat:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
   border-radius: var(--radius) var(--radius) 0 0; background: var(--surface-2);
   font-family: var(--mono); font-size: 12.5px;
 }
-.diff-head .fa { color: var(--a); } .diff-head .fb { color: var(--b); }
+.diff-head .s0, .diff-head .s1 { color: var(--side); }
 
 /* Four narrow columns do not need the whole page. */
 .genecmp { max-width: 50%; min-width: 440px; }
@@ -735,11 +749,9 @@ button.stat:focus-visible { outline: 2px solid var(--text); outline-offset: 2px;
   fill: var(--text-faint);
 }
 /* The circle, its letter and its legend key all take the panel's colour. */
-.vletter.s0 { fill: var(--a); } .vletter.s1 { fill: var(--b); } .vletter.s2 { fill: var(--c); }
-.voutline.s0 { stroke: var(--a); } .voutline.s1 { stroke: var(--b); } .voutline.s2 { stroke: var(--c); }
-.vlegend .vkey.s0 { color: #fff; background: var(--a); }
-.vlegend .vkey.s1 { color: #fff; background: var(--b); }
-.vlegend .vkey.s2 { color: #fff; background: var(--c); }
+.vletter { fill: var(--side); }
+.voutline { stroke: var(--side); }
+.vlegend .vkey { color: #fff; background: var(--side); }
 
 .vlegend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
 .vlegend li { display: flex; align-items: baseline; gap: 6px; font-size: 11.5px; min-width: 0; }
@@ -760,9 +772,8 @@ table.preview th { position: sticky; top: 0; background: var(--surface-2); color
 table.preview tr.conflict td { background: var(--mod-bg); }
 table.preview td.fieldname { color: var(--text-dim); white-space: nowrap; }
 table.preview td.sidecell { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
-table.preview td.sidecell.s0, table.preview th.sidehead.s0 { color: var(--a); }
-table.preview td.sidecell.s1, table.preview th.sidehead.s1 { color: var(--b); }
-table.preview td.sidecell.s2, table.preview th.sidehead.s2 { color: var(--c); }
+table.preview td.sidecell, table.preview th.sidehead { color: var(--side); }
+/* After the --side rule above, so an absent value stays grey. */
 table.preview td.sidecell.none { color: var(--text-faint); }
 .tablewrap { max-height: 420px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 
@@ -823,7 +834,13 @@ details.rules td:first-child { font-family: var(--mono); color: var(--text-dim);
        <------------- green ----------- white ----------- magenta ----->
    Each stop is written once, light and dark side by side: the dark ramp
    holds the same hues and flips the lightness, so the tint is a wash over
-   the dark surface rather than a glowing block. */
+   the dark surface rather than a glowing block.
+
+   The five class names and their order are the one copy of the verdict scale
+   that cannot be generated, there being no build step. The authority is
+   .claude/skills/gene-evidence/references/vocabulary.json, which the checker,
+   the index builder and the app all read; a verdict added or renamed there
+   needs a stop added here by hand, and CI will not catch it. */
 .v-established  { --v: light-dark(#0b6b36, #3fd089); --v-bg: light-dark(#d9f2e3, #0d2c1c); --v-border: light-dark(#8ccfa8, #1d5e38); }
 .v-likely       { --v: light-dark(#2e7d4f, #6bc79c); --v-bg: light-dark(#e8f6ec, #14281e); --v-border: light-dark(#b3dcc4, #2a523c); }
 .v-emerging     { --v: light-dark(#5f8a6f, #92b8a6); --v-bg: light-dark(#f2f8f4, #1a2420); --v-border: light-dark(#cfe4d7, #33463c); }
@@ -994,6 +1011,4 @@ tr.unassessed td { color: var(--text-dim); }
   width: 16px; height: 16px; border-radius: 4px;
   font-family: var(--mono); font-size: 10.5px; font-weight: 700;
 }
-.evcall .vkey.s0 { color: #fff; background: var(--a); }
-.evcall .vkey.s1 { color: #fff; background: var(--b); }
-.evcall .vkey.s2 { color: #fff; background: var(--c); }
+.evcall .vkey { color: #fff; background: var(--side); }

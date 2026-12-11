@@ -380,6 +380,113 @@ a cancer hotspot would be wrong. Say so when you find it.
 Neither of these lowers the verdict. They change what the file tells a panel
 maintainer to do about the gene.
 
+## Driverspec — alterations, not just genes
+
+[driverspec.org](https://driverspec.org/) specifies cancer driver alterations
+on the genome and gives each a relevance class that cites its published
+source. Every other resource in this file answers *is this gene cancer-
+associated*. Driverspec answers *which alteration, where, and so what* — which
+is why it is the only one that can produce a link-out for a single mutation.
+
+Read it for every gene:
+
+```bash
+python3 .claude/skills/gene-evidence/scripts/driverspec.py <GENE>
+python3 .claude/skills/gene-evidence/scripts/driverspec.py <GENE> --items
+```
+
+### Annotation tier: linked, never counted
+
+Driverspec is built on CIViC, ClinVar, cancerhotspots, 3D Hotspots, the GDC
+and PubMed. Several of those this skill already counts in its own right, so
+letting Driverspec vote toward the quorum would count one body of curation
+twice — the same double-counting the CancerMine threshold exists to stop.
+
+So it sits at `annotation` tier: record it in `resources` like any other, link
+it from the events, and leave the verdict arithmetic to the sixteen above. The
+checker enforces this by leaving the annotation tier out of the quorum.
+
+### It is a pre-release draft
+
+The site says so itself: *"Pre-release; not reviewed and not for clinical or
+production use."* It is © 2026 Markus Mayrhofer, Johan Lindberg, Felix Haglund
+and Hannes Olauson at Karolinska Institutet.
+
+Two consequences, both enforced by `check_evidence.py`:
+
+- **Record the release beside every link.** `data/index.json` carries a
+  `release` string — `2026-12-10h` at the time of writing. Content changes
+  under a stable URL, so an undated Driverspec link cannot be checked later.
+- **Never let it outrank a peer-reviewed cohort.** Where it disagrees with a
+  published study, the study wins and the disagreement is worth recording.
+
+### Link-out patterns, verified
+
+| What | Pattern | Example |
+| --- | --- | --- |
+| Gene | `https://driverspec.org/#<GENE>` | [`#TP53`](https://driverspec.org/#TP53) |
+| One alteration | `https://driverspec.org/#<item_id>` | [`#TP53.lof.001`](https://driverspec.org/#TP53.lof.001) |
+| Diagnosis | `https://driverspec.org/#/diagnosis/<DOID>` | [`#/diagnosis/DOID:1612`](https://driverspec.org/#/diagnosis/DOID:1612) |
+
+**You cannot verify these by fetching them.** Driverspec is a single-page app
+with hash routing, so every one of those URLs returns the same 280 KB shell
+with HTTP 200 — a wrong gene symbol looks exactly like a right one. Verify an
+identifier against `data/index.json` instead, which is what `driverspec.py`
+does. This is the one place in this skill where a 200 means nothing.
+
+### Item ids name their own kind
+
+An item id is `<GENE>.<nnn>`, or `<GENE>.<kind>.<nnn>` where the alteration has
+a kind:
+
+| Segment | Event | Example |
+| --- | --- | --- |
+| `lof` | `truncating` | `TP53.lof.001` |
+| `amp` | `amplification` | `MYCN.amp.001` |
+| `homdel` | `deletion` | — |
+| `sv` | `disruption` | — |
+| `excl` | not an event; a carve-out | `ABCB1.excl.001` |
+| plain number | one specified variant | `TP53.001` |
+
+A plain numeric id does **not** say whether the variant is a hotspot or a
+missense; that lives on the item's own page, not in the index. Link those from
+the gene page rather than assigning them to an event you have not checked.
+
+### Its vocabularies against ours
+
+`scope` — `solid`, `haematological`, `both`, `not_tumour_specific`.
+
+**Driverspec has no paediatric axis.** `solid` is not a claim about childhood
+solid tumours, and reading it as one invents a claim the resource never made.
+Leave the paediatric group to the paediatric sources.
+
+`kinds` — `variant`, `amp`, `loss`, `fusion`, `partner`.
+
+`classes` — `diagnostic`, `oncogenic`, `risk_stratification`,
+`therapy_sensitivity`, `therapy_resistance`, `predisposition`,
+`immune_evasion`, `pharmacogenomic`, `synthetic_lethality_target`. Only three
+cross over to this skill's gene classes: `predisposition` → `germline`,
+`pharmacogenomic` → `pgx`, and `oncogenic` is a driver call that does *not*
+distinguish ONCO from TSG. The rest are clinical relevance, not mode of action.
+
+`data/index.json`'s per-gene `classes` list is **not complete**: the fuller
+record is `data/gene_classes.json`. TP53 is the case that found it — the index
+omits `predisposition`, so a reviewer trusting it alone would miss Li-Fraumeni.
+`driverspec.py` merges the two.
+
+### Licence
+
+Data under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/); text,
+the statement sentences included, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It also carries
+cancerhotspots.org and 3D Hotspots content under the ODbL.
+
+Linking and citing is uncontroversial. Copying its statement sentences into an
+evidence file is CC BY and needs attribution. **Bulk-importing its tables into
+this repository would engage ODbL share-alike on the result**, which is a
+decision for the repository's maintainers and not one to take while writing a
+review. Link out; do not vendor the data.
+
 ## Primary data, when the catalogues are not enough
 
 The sixteen resources above are all curation: somebody read the literature and
