@@ -9,6 +9,16 @@ __pycache__/
 .claude/*
 !.claude/skills/
 
+# ...except the skills vendored from elsewhere. They are somebody else's
+# work, carried here so the gene-evidence review can call them, and they are
+# re-fetched rather than maintained -- committing them would make this
+# repository look like their home and would put a copy of them in every
+# clone. The repository's own skill, gene-evidence, is the one that stays.
+# 'depmap' is listed on its own because it does not carry the suffix.
+.claude/skills/*-database/
+.claude/skills/depmap/
+.claude/skills/LICENSE.vendored-scientific-skills.md
+
 # scripts/ is NOT ignored. .github/workflows/validate.yml runs every file in
 # it, so ignoring the directory means CI checks out a tree without the tools
 # it is about to invoke -- which is exactly what happened: the validate
