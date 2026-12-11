@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Derive genepanels/manifest.json from the panel files themselves.
+
+Adding a panel to this repository is meant to be one step: drop a valid
+DriverGenePanel TSV into genepanels/<cancer type>/<vendor>/ and run this.
+Nothing here knows the name of any particular panel, so nothing here has to
+change when one is added, renamed or removed.
+
+Every field in the manifest is read off the file:
+
+    id           panelId                       file path if absent
+    name         panelName                     panelId if absent
+    series       panelSeries                   panelName if absent
+    version      panelVersion
+    group        the <cancer type> folder      panelCancerType if flat
+    vendor       the <vendor> folder           absent if the panel is flat
+    refGenome    panelRefGenome
+    description  panelDescription
+    genes        counted
+    file         the path, relative to genepanels/
+
+Run it after adding or changing a panel:
+
+    python3 scripts/build_manifest.py
+
+--check writes nothing and exits non-zero if the manifest on disk is not what
+this script would produce, which is what CI runs.
+"""
+import argparse
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PANELS = "genepanels"
+SUFFIX = ".DriverGenePanel.tsv"
+
+# Keys the manifest takes from the panel's own metadata. Everything else in a
+# panel file is gene data, which the manifest does not duplicate.
+META_COLUMNS = {
+    "panelId": "id",
+    "panelName": "name",
+    "panelSeries": "series",
+    "panelVersion": "version",
+    "panelCancerType": "cancerType",
+    "panelRefGenome": "refGenome",
+    "panelDescription": "description",
+    "panelCreated": "created",
+}
+
+# The order groups are listed in, when present. A group outside this list is
+# kept and sorted after the known ones rather than dropped, so a new cancer
+# type needs no change here either.
+GROUP_ORDER = ["adult_solid", "haematological", "paediatric", "other"]
+
+DESCRIPTION = ("Driver gene panels for use with hmftools. Each file carries "
+               "its own provenance: panelSource names the upstream it came "
+               "from, panelDerivedFrom any panel it was built out of.")
+
+
+def read_panel(path):
+    """Return (metadata dict, gene count) for one panel file.
+
+    Metadata is carried either in columns repeated on every row, or in a
+    leading '##key=value' block. Both forms are read; the column form wins
+    when a file somehow has both.
+    """
+    meta = {}
+    header = None
+    genes = 0
+
+    with io.open(path, encoding="utf-8") as handle:
+        for line in handle:
+            line = line.rstrip("\n")
+            if not line.strip():
+                continue
+            if header is None and line.startswith("#"):
+                if line.startswith("##") and "=" in line:
+                    key, _, value = line[2:].partition("=")
+                    meta.setdefault(key.strip(), value.strip())
+                continue
+            if header is None:
+                header = line.split("\t")
+                continue
+            genes += 1
+            if genes == 1:
+                values = line.split("\t")
+                for column, index in [(c, i) for i, c in enumerate(header)]:
+                    if column in META_COLUMNS and index < len(values):
+                        value = values[index].strip()
+                        if value:
+                            meta[column] = value
+
+    if header is None:
+        raise ValueError("%s has no header row" % path)
+    return meta, genes
+
+
+def entry_for(path, root):
+    rel = os.path.relpath(path, root).replace(os.sep, "/")
+    meta, genes = read_panel(path)
+    segments = rel.split("/")
+
+    # <group>/<vendor>/<panel>.tsv, with the vendor level optional.
+    group = segments[0] if len(segments) > 1 else meta.get("panelCancerType", "")
+    vendor = segments[1] if len(segments) > 2 else ""
+
+    name = meta.get("panelName") or meta.get("panelId") or segments[-1][:-len(SUFFIX)]
+    entry = {
+        "id": meta.get("panelId") or rel,
+        "name": name,
+        "series": meta.get("panelSeries") or name,
+        "group": group,
+        "version": meta.get("panelVersion", ""),
+        "genes": genes,
+        "file": rel,
+        "refGenome": meta.get("panelRefGenome", ""),
+        "created": meta.get("panelCreated", ""),
+        "description": meta.get("panelDescription", ""),
+    }
+    if vendor:
+        entry["vendor"] = vendor
+    return entry
+
+
+def group_key(group):
+    return (GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER),
+            group)
+
+
+def version_key(version):
+    """Sort versions numerically where they look numeric, so 2.10 follows 2.9."""
+    parts = []
+    for piece in str(version).lstrip("vV").split("."):
+        parts.append((0, int(piece)) if piece.isdigit() else (1, 0, piece))
+    return parts
+
+
+def build(root):
+    panels = []
+    for base, _dirs, files in os.walk(root):
+        for name in files:
+            if name.endswith(SUFFIX):
+                panels.append(entry_for(os.path.join(base, name), root))
+
+    # Within a series, oldest first -- by the date the panel states, not by
+    # its version. Version numbering is not continuous across a series: the
+    # oldest Hartwig panel is 5.34, from before the oncoanalyser 1.0.0
+    # scheme, so sorting numerically would put the oldest file last.
+    panels.sort(key=lambda e: (group_key(e["group"]), e.get("vendor", ""),
+                               e["series"], e.get("created", ""),
+                               version_key(e["version"]), e["id"]))
+
+    groups = []
+    for entry in panels:
+        if entry["group"] and entry["group"] not in groups:
+            groups.append(entry["group"])
+    groups.sort(key=group_key)
+
+    return {
+        "schema": "driver-gene-panel-manifest/v1",
+        "description": DESCRIPTION,
+        "groups": groups,
+        "panels": panels,
+    }
+
+
+def render(manifest):
+    return json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--root", default=os.path.join(HERE, PANELS),
+                        help="the genepanels directory (default: %(default)s)")
+    parser.add_argument("--check", action="store_true",
+                        help="verify the manifest on disk is current; write nothing")
+    args = parser.parse_args(argv)
+
+    manifest = build(args.root)
+    text = render(manifest)
+    path = os.path.join(args.root, "manifest.json")
+
+    if args.check:
+        current = io.open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+        if current != text:
+            sys.stderr.write(
+                "manifest.json is out of date — run: python3 scripts/build_manifest.py\n")
+            return 1
+        print("manifest.json is current (%d panel(s))" % len(manifest["panels"]))
+        return 0
+
+    io.open(path, "w", encoding="utf-8", newline="").write(text)
+    for entry in manifest["panels"]:
+        print("  %-28s %5d genes  %s" % (entry["id"], entry["genes"], entry["file"]))
+    print("wrote %s (%d panel(s))" % (path, len(manifest["panels"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
