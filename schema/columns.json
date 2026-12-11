@@ -1,0 +1,201 @@
+{
+  "schema": "driver-gene-panel-columns/v1",
+  "description": "Generated from panel.js by scripts/dump-schema.js. Do not edit by hand: change panel.js and re-run. scripts/validate_panels.py reads this file so that the column set is declared once.",
+  "specVersion": "3.0.0",
+  "formatKey": "driver-gene-panel-version",
+  "formatVersion": "1",
+  "categories": [
+    "ONCO",
+    "TSG"
+  ],
+  "germline": [
+    "NONE",
+    "WILDTYPE_LOST",
+    "VARIANT_NOT_LOST",
+    "ANY"
+  ],
+  "cancerTypes": [
+    "adult_solid",
+    "haematological",
+    "paediatric"
+  ],
+  "refGenomes": [
+    "GRCh37",
+    "GRCh38"
+  ],
+  "metaKeys": [
+    {
+      "key": "panel.id",
+      "column": "panelId"
+    },
+    {
+      "key": "panel.name",
+      "column": "panelName"
+    },
+    {
+      "key": "panel.series",
+      "column": "panelSeries"
+    },
+    {
+      "key": "panel.version",
+      "column": "panelVersion"
+    },
+    {
+      "key": "panel.creator",
+      "column": "panelCreator"
+    },
+    {
+      "key": "panel.contact",
+      "column": "panelContact"
+    },
+    {
+      "key": "panel.cancerType",
+      "column": "panelCancerType"
+    },
+    {
+      "key": "panel.refGenome",
+      "column": "panelRefGenome"
+    },
+    {
+      "key": "panel.created",
+      "column": "panelCreated"
+    },
+    {
+      "key": "panel.description",
+      "column": "panelDescription"
+    },
+    {
+      "key": "panel.source",
+      "column": "panelSource"
+    },
+    {
+      "key": "panel.derivedFrom",
+      "column": "panelDerivedFrom"
+    },
+    {
+      "key": "panel.oncoanalyser",
+      "column": "panelOncoanalyser"
+    }
+  ],
+  "columns": [
+    {
+      "name": "gene",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "reportMissense",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "reportNonsense",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "reportSplice",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "reportDeletion",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "reportHetDeletion",
+      "type": "bool",
+      "required": false
+    },
+    {
+      "name": "reportLoh",
+      "type": "bool",
+      "required": false
+    },
+    {
+      "name": "hetDeletionThreshold",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "reportDisruption",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "reportAmplification",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "amplificationRatio",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "reportSomaticHotspot",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "likelihoodType",
+      "type": "category",
+      "required": true
+    },
+    {
+      "name": "reportGermlineVariant",
+      "type": "germline",
+      "required": true,
+      "lenientCase": true
+    },
+    {
+      "name": "reportGermlineHotspot",
+      "type": "germline",
+      "required": true,
+      "lenientCase": true
+    },
+    {
+      "name": "reportGermlineDisruption",
+      "type": "germline",
+      "required": true,
+      "lenientCase": true,
+      "allowsBoolean": true
+    },
+    {
+      "name": "reportGermlineDeletion",
+      "type": "germline",
+      "required": true
+    },
+    {
+      "name": "reportGermlineAmplification",
+      "type": "bool",
+      "required": false
+    },
+    {
+      "name": "additionalReportedTranscripts",
+      "type": "list",
+      "required": true
+    },
+    {
+      "name": "reportPGX",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "name": "reportHighExpression",
+      "type": "bool",
+      "required": false
+    },
+    {
+      "name": "reportLowExpression",
+      "type": "bool",
+      "required": false
+    },
+    {
+      "name": "reportNovelSpliceJunction",
+      "type": "bool",
+      "required": false
+    }
+  ]
+}

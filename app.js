@@ -1600,18 +1600,50 @@
      gene cancer-associated" is one COSMIC, OncoKB, NCG and the clinical panels
      have already answered -- so the ones that carry a gene are rendered as
      evidence in their own right, not as a footnote to the publications. */
+  /* index.json carries `resources` -- id, tier, label, url -- generated from
+     the skill's references/resources.json, which is also what writes the
+     evidence files. Read it from there. The literals below are the fallback
+     for an index built before that field existed, the same arrangement
+     VERDICT_ORDER uses above; they are not a second source of truth, and when
+     they disagree with the index the index wins. They did disagree: six of
+     these labels had drifted, 'Peter Mac CCP' among them, which asserts an
+     identity the skill's own sources reference says is unproven. */
   var RESOURCE_LABELS = {
     'cancermine': 'CancerMine', 'ncg': 'Network of Cancer Genes',
-    'cgc_tier1': 'COSMIC CGC tier 1', 'cacao': 'CACAO hotspots',
-    'cpsr': 'CPSR superpanel', 'cgc_tier2': 'COSMIC CGC tier 2',
+    'cgc_tier1': 'COSMIC Cancer Gene Census, tier 1',
+    'cacao': 'CACAO hotspots',
+    'cpsr': 'CPSR predisposition superpanel',
+    'cgc_tier2': 'COSMIC Cancer Gene Census, tier 2',
     'az300': 'AZ300', 'familial_cancer': 'Familial Cancer',
-    'oncokb': 'OncoKB', 'mskcc_impact': 'MSK-IMPACT',
-    'mskcc_heme': 'MSK-IMPACT Heme', 'pmcc_ccp': 'Peter Mac CCP',
-    'illumina_ts500': 'Illumina TSO500', 'tempus': 'Tempus xT',
+    'oncokb': 'OncoKB annotated', 'mskcc_impact': 'MSK-IMPACT',
+    'mskcc_heme': 'MSK-IMPACT Heme', 'pmcc_ccp': 'Peter Mac (pmcc_fcc list)',
+    'illumina_ts500': 'Illumina TruSight Oncology 500', 'tempus': 'Tempus xT',
     'foundation_one': 'FoundationOne CDx', 'foundation_heme': 'FoundationOne Heme'
   };
   // Four that qualify a gene on their own; the rest count towards a quorum.
   var RESOURCE_QUALIFYING = ['cancermine', 'ncg', 'cgc_tier1', 'cacao'];
+
+  /** The index's resource rows as {id: row}, or null when the index predates
+   *  the field. Recomputed per call: the index is swapped wholesale on load. */
+  function resourceTable() {
+    var rows = state.evidence && state.evidence.resources;
+    if (!rows || !rows.length) return null;
+    var by = {};
+    rows.forEach(function (r) { if (r && r.id) by[r.id] = r; });
+    return by;
+  }
+
+  function resourceLabel(id) {
+    var by = resourceTable();
+    if (by && by[id] && by[id].label) return by[id].label;
+    return RESOURCE_LABELS[id] || id;
+  }
+
+  function resourceIsQualifying(id) {
+    var by = resourceTable();
+    if (by) return !!(by[id] && by[id].tier === 'qualifying');
+    return RESOURCE_QUALIFYING.indexOf(id) >= 0;
+  }
 
   /** The index's verdicts in scale order, with anything unrecognised kept at
    *  the end rather than dropped -- a stray value should be visible. */
@@ -1901,7 +1933,7 @@
       var absent = resAll.filter(function (r) { return r.status === 'absent'; });
       var unchk  = resAll.filter(function (r) { return r.status === 'unchecked'; });
       var qual = listed.filter(function (r) {
-        return RESOURCE_QUALIFYING.indexOf(r.resource) >= 0;
+        return resourceIsQualifying(r.resource);
       });
 
       card.appendChild(el('h4', { class: 'evh' }, [
@@ -1919,8 +1951,8 @@
         // resource's own ONCO/TSG call after the name where it makes one.
         // The verbatim detail rides on the title so the row stays scannable.
         card.appendChild(el('div', { class: 'srcbtns' }, listed.map(function (r) {
-          var isQual = RESOURCE_QUALIFYING.indexOf(r.resource) >= 0;
-          var name = RESOURCE_LABELS[r.resource] || r.resource;
+          var isQual = resourceIsQualifying(r.resource);
+          var name = resourceLabel(r.resource);
           var kids = [el('span', { text: name })];
           if (r.role) kids.push(el('span', { class: 'srcrole', text: r.role }));
           var tip = (isQual ? 'Qualifies this gene on its own. ' : '') +
@@ -1944,13 +1976,13 @@
         if (absent.length) {
           tail.push(el('span', { text: 'Absent from: ' }));
           tail.push(el('span', { class: 'resmuted', text: absent.map(function (r) {
-            return RESOURCE_LABELS[r.resource] || r.resource;
+            return resourceLabel(r.resource);
           }).join(', ') }));
         }
         if (unchk.length) {
           tail.push(el('span', { text: (absent.length ? ' \u00b7 ' : '') + 'Not checked: ' }));
           tail.push(el('span', { class: 'resmuted', text: unchk.map(function (r) {
-            return RESOURCE_LABELS[r.resource] || r.resource;
+            return resourceLabel(r.resource);
           }).join(', ') }));
         }
         card.appendChild(el('div', { class: 'note resrest' }, tail));

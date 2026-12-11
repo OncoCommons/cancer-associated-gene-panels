@@ -20,8 +20,15 @@ SCHEMA = "gene-evidence/v1"
 # Ordered strongest-positive to strongest-negative, with "insufficient" as the
 # neutral middle. The app draws its colour scale off this order, so it is the
 # one place the ranking is written down.
+#
+# "mixed-signals" is the single negative pole. It replaced a "contested" /
+# "refuted" pair that drew a line nobody could hold: both said "the published
+# work does not line up behind this claim", and which one a reviewer reached
+# for depended on how forcefully the dissenting papers were written rather
+# than on anything about the gene. One value says the useful thing, and the
+# file's prose says which way the disagreement runs.
 VERDICT_ORDER = ["established", "likely", "emerging",
-                 "insufficient", "contested", "refuted"]
+                 "insufficient", "mixed-signals"]
 VERDICTS = set(VERDICT_ORDER)
 DIRECTIONS = {"supporting", "refuting", "mixed", "untested"}
 # "none" is for a group that was looked at and offers no judgement: with
@@ -44,10 +51,117 @@ EVENTS = {"hotspot", "missense", "truncating", "disruption", "amplification",
           "splice_junction", "pgx"}
 
 TOP_KEYS = ["schema", "gene", "generated", "verdict", "summary",
-            "cancer_types", "events", "panel_claims", "sources"]
+            "cancer_types", "events", "sources"]
+# "panel_claims" and events[].panel_columns were required while the skill read
+# this repository's panel files. It no longer does -- the app loads panels
+# dynamically, so comparing a gene against them is a separate job -- and both
+# fields are now optional. Older files still carry them and stay valid.
+
+# The curated expert sources, and whether each one lists this gene. These
+# SET THE VERDICT: the question "is this gene cancer-associated" is one COSMIC,
+# OncoKB, NCG and the clinical panels have already answered with more data than
+# one review can assemble, so when they carry a gene the file trusts them.
+# The literature's job is the narrower one of saying what to report about it.
+# They are grouped the way UMCCR's panel criteria group them.
+#
+# "qualifying" resources each carry a gene on their own; the rest count
+# towards a quorum. See references/sources.md for the thresholds and the
+# link-outs.
+#
+# The ids, tiers, labels and link-outs all live in references/resources.json,
+# which resource_hits.py and build_evidence_index.py read too -- the lists
+# used to be repeated in each of them and had drifted apart by six labels.
+_RESOURCES_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "..", "references", "resources.json")
+with open(_RESOURCES_JSON, encoding="utf-8") as _fh:
+    RESOURCES = json.load(_fh)
+
+RESOURCES_QUALIFYING = [r["id"] for r in RESOURCES if r["tier"] == "qualifying"]
+RESOURCES_SUPPORTING = [r["id"] for r in RESOURCES if r["tier"] == "supporting"]
+RESOURCE_IDS = [r["id"] for r in RESOURCES]
+# Same three-state shape as cancer_types.assessed, and for the same reason: a
+# resource that does not list the gene and a resource nobody opened are
+# opposite findings, and a missing row cannot tell them apart.
+RESOURCE_STATUS = {"listed", "absent", "unchecked"}
+# The resource's OWN call, normalised. Empty is the common case: most clinical
+# panels ship a gene list rather than a role.
+RESOURCE_ROLES = {"ONCO", "TSG", "ONCO/TSG"}
+
+# A finished file says what the evidence supports. It never says which panel
+# flagged it: panels are loaded dynamically by the app and change under the
+# file's feet, so a named panel or version dates the review the moment it is
+# written, and an hmftools column name ties the prose to one schema.
+# IntOGen's Compendium of Cancer Genes is one of the curated sources this
+# skill reads, so the database name itself is allowed; only IntOGen used as
+# the name of a gene panel in this repository is a panel reference.
+PANEL_WORDS = re.compile(
+    r"\bHartwig\w*|\bITCC\w*|\bTSO500\w*|\bUMCCR\w*"
+    r"|\bIntOGen[\w'\u2019-]*(?:\s+\w+){0,2}\s+panels?\b"
+    r"|\bintogen[-_]\w+"
+    r"|\bDriverGenePanel\b|\b\w+_AS\b|\b\w+_PEAD\b"
+    r"|\breport(?:Somatic|Germline|Missense|Nonsense|Splice|Deletion"
+    r"|Disruption|Amplification|High|PGX|Loh|LOH|Het|Expression|Novel)\w*")
+# Saying where a curated source's answer was read from is provenance, not a
+# panel claim, so those phrasings stay allowed.
+# Illumina's TSO500 is also one of the sixteen curated sources, so its own
+# row in the Resource coverage table is a source name, not a panel reference.
+PANEL_OK = re.compile(
+    r"UMCCR's `gene_panels`|UMCCR's CancerMine|local UMCCR|UMCCR germline bundle"
+    r"|criteria UMCCR uses"
+    r"|Illumina TSO500|^\| Tempus xT \|"
+    r"|IntOGen Compendium of Cancer Genes|intogen\.org|DB:intogen-"
+    r"|^\s*\"resource\": \"(?:illumina_ts500|tempus)\"")
+
+
+def check_no_panels(text, rep):
+    """No panel names anywhere in the file -- prose or JSON."""
+    for n, line in enumerate(text.split("\n"), 1):
+        if PANEL_OK.search(line):
+            continue
+        hit = PANEL_WORDS.search(line)
+        if hit:
+            rep.err("line %d names a panel or panel column (%r) \u2014 evidence "
+                    "files describe events and classes, never which panel "
+                    "flagged them" % (n, hit.group(0)))
 
 FENCE = re.compile(r"```json\s*\n(.*?)\n```", re.DOTALL)
 PMID_REF = re.compile(r"^PMID:(\d+)$")
+
+# The normative prose order, from references/format.md. Two genes are meant to
+# be readable side by side, which only works if the headings come in the same
+# sequence every time. Resource coverage leads because it is the quoted
+# evidence the verdict is drawn from -- the reading of it comes after.
+SECTION_ORDER = ["## Resource coverage", "## Gene class by cancer type",
+                 "## Events", "## Sources", "## Machine-readable summary"]
+# Mandated by SKILL.md but not by the original section order, and absent from
+# the older half of the corpus, so this one is a warning rather than an error.
+ALIAS_SECTION = "## Aliases searched"
+
+
+def check_sections(text, rep):
+    """The prose headings are present, once each, and in the normative order.
+
+    Only the JSON was ever validated, so a file could carry the right data
+    under headings in any sequence -- which is exactly what happened while the
+    template disagreed with references/format.md.
+    """
+    heads = [ln.rstrip() for ln in text.split("\n") if ln.startswith("## ")]
+    seen = []
+    for want in SECTION_ORDER:
+        n = heads.count(want)
+        if n == 0:
+            rep.err("missing section %r" % want)
+        elif n > 1:
+            rep.err("section %r appears %d times" % (want, n))
+        else:
+            seen.append((heads.index(want), want))
+    if len(seen) == len(SECTION_ORDER) and seen != sorted(seen):
+        rep.err("sections are out of order: %s — expected %s"
+                % (" → ".join(w for _, w in seen),
+                   " → ".join(SECTION_ORDER)))
+    if ALIAS_SECTION not in heads:
+        rep.warn("no %r table — record what each alias returned, including "
+                 "the ones that returned nothing or another gene" % ALIAS_SECTION)
 
 
 def repo_root(start=None):
@@ -121,6 +235,9 @@ def check(path, rep):
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
 
+    check_no_panels(text, rep)
+    check_sections(text, rep)
+
     data = extract_json(text, rep)
     if data is None:
         return
@@ -151,7 +268,7 @@ def check(path, rep):
                  "list came from (e.g. \"NCBI Gene GeneID:7157, read <date>\") so "
                  "a looked-up list can be told from a remembered one")
 
-    if data["verdict"] in ("insufficient", "refuted"):
+    if data["verdict"] in ("insufficient", "mixed-signals"):
         if not data.get("aliases"):
             rep.warn("verdict is %r with no aliases recorded — confirm the "
                      "literature was searched under the gene's other names "
@@ -217,6 +334,52 @@ def check(path, rep):
         rep.err("cancer_types groups are in %s order; they must read %s in "
                 "every file" % (" > ".join(order), " > ".join(GROUP_ORDER)))
 
+    # A gene whose only evidenced role is therapeutic is "established".
+    #
+    # This looks odd until you remember what the verdict answers: is this gene
+    # cancer-associated. For a drug target, a resistance determinant or a
+    # selection biomarker, the absence of driver evidence is not a weakness in
+    # the case -- it IS the case, fully made. Grading such a gene down to
+    # "insufficient" or "mixed-signals" reports the empty driver column as
+    # though someone had failed to fill it in, which is how DLL3 and UGT1A1
+    # ended up reading as doubtful genes when neither is in any doubt at all.
+    # The verdict grades the treatment claim on the same citation standard as
+    # any other; it just stops grading it against a question it never asked.
+    # The one qualifier: the verdict still grades the TREATMENT claim on the
+    # ordinary citation standard. A gene whose therapeutic case is a single
+    # preclinical study is weakly evidenced on its own terms, and that is a
+    # different complaint from the one this rule exists to stop. So the rule
+    # bites where the treatment evidence reaches moderate confidence or
+    # better; below that, the file says the case is thin and keeps a lower
+    # verdict, because the weakness is in what was published about the drug,
+    # not in the driver column nobody was ever going to fill.
+    classes_seen = set()
+    best = "low"
+    for ct in data["cancer_types"]:
+        if ct.get("assessed") is not True:
+            continue
+        classes_seen |= set(ct.get("classes") or [])
+        if "treatment" in (ct.get("classes") or []):
+            rank = {"low": 0, "moderate": 1, "high": 2}
+            if rank.get(ct.get("confidence"), -1) > rank.get(best, -1):
+                best = ct["confidence"]
+    treatment_only = ("treatment" in classes_seen
+                      and not (classes_seen - {"treatment", "none"}))
+    if treatment_only and best in ("moderate", "high"):
+        if data["verdict"] != "established":
+            rep.err("verdict is %r but the only class the evidence supports "
+                    "anywhere is \"treatment\", held at %s confidence — a gene "
+                    "whose case is therapeutic is established on that case, "
+                    "not downgraded for the driver evidence it was never going "
+                    "to have; use \"established\" and let the note say which "
+                    "kind of treatment role it is" % (data["verdict"], best))
+    elif treatment_only and data["verdict"] != "established":
+        rep.warn("treatment is the only class the evidence supports and it is "
+                 "held at low confidence everywhere — the verdict is grading "
+                 "the therapeutic case, which is the right thing to grade; "
+                 "check the note says plainly that the weakness is in the drug "
+                 "evidence, not in a missing driver literature")
+
     # --- events -------------------------------------------------------------
     cited = set()
     if not data["events"]:
@@ -224,7 +387,7 @@ def check(path, rep):
     seen_events = set()
     for i, ev in enumerate(data["events"]):
         where = "events[%d]" % i
-        for k in ("event", "panel_columns", "groups", "direction",
+        for k in ("event", "groups", "direction",
                   "confidence", "supporting", "refuting", "note"):
             if k not in ev:
                 rep.err("%s: missing %r" % (where, k))
@@ -261,6 +424,76 @@ def check(path, rep):
         if ev.get("direction") in ("refuting", "mixed") and not ref:
             rep.err("%s: direction %r but nothing in refuting"
                     % (where, ev["direction"]))
+
+    # --- resources ----------------------------------------------------------
+    # Optional, because the 156 files written before this block existed are
+    # still good reviews. New ones carry it; the warning below is what makes
+    # the backlog countable rather than invisible.
+    res = data.get("resources")
+    if res is None:
+        rep.warn("no resources block — the curated catalogues and clinical "
+                 "panels were not checked (see references/sources.md)")
+    else:
+        seen_res = set()
+        for i, r in enumerate(res):
+            where = "resources[%d]" % i
+            rid = r.get("resource")
+            check_vocab(rid, set(RESOURCE_IDS), where + ".resource", rep)
+            if rid in seen_res:
+                rep.err("%s: resource %r appears twice" % (where, rid))
+            seen_res.add(rid)
+            check_vocab(r.get("status"), RESOURCE_STATUS, where + ".status", rep)
+            if r.get("role"):
+                check_vocab(r["role"], RESOURCE_ROLES, where + ".role", rep)
+                if r.get("status") != "listed":
+                    rep.err("%s (%s): role %r on a %r row — only a resource "
+                            "that carries the gene can assign it one"
+                            % (where, rid, r["role"], r.get("status")))
+            # "listed" is a claim about an external resource, so it needs the
+            # same thing every other claim here needs: somewhere to look.
+            if r.get("status") == "listed" and not (r.get("detail") or "").strip():
+                rep.err("%s (%s): status is \"listed\" with no detail — say "
+                        "what it says about the gene (the role it assigns, the "
+                        "tier, the counts), so the next reader can check it"
+                        % (where, rid))
+        gaps = [r for r in RESOURCE_IDS if r not in seen_res]
+        if gaps:
+            rep.warn("resources omits %s — an omitted resource reads like an "
+                     "absent one; record \"unchecked\" instead"
+                     % ", ".join(gaps))
+
+        # The verdict follows the curated sources. One qualifying resource, or
+        # a quorum of two or more supporting ones, means the gene is
+        # cancer-associated and the verdict is `established`. A thin literature
+        # does not override that -- it means the events carry `untested`.
+        listed = {r.get("resource") for r in res if r.get("status") == "listed"}
+        qual = sorted(listed & set(RESOURCES_QUALIFYING))
+        supp = sorted(listed & set(RESOURCES_SUPPORTING))
+        carried = bool(qual) or len(supp) >= 2
+        if carried and data["verdict"] not in ("established", "mixed-signals"):
+            rep.err("verdict is %r but the curated sources carry this gene "
+                    "(%s) — one qualifying resource or two supporting ones "
+                    "means `established`. The literature says what to report, "
+                    "not whether the gene belongs (references/format.md)"
+                    % (data["verdict"],
+                       ", ".join(qual + supp) or "none"))
+        if carried and data["verdict"] == "mixed-signals":
+            # Still allowed, but only for a real curated conflict.
+            rep.warn("verdict is `mixed-signals` while %d curated source(s) "
+                     "carry the gene — that is only right when a curated "
+                     "authority has REFUTED the gene-disease relationship "
+                     "(ClinGen `Refuted`, say). Differing modes of action "
+                     "across cancer types are not a conflict; they are a "
+                     "reason for per-cancer-type reporting rules"
+                     % len(listed))
+        if not carried and data["verdict"] == "established":
+            treat_ok = ("treatment" in classes_seen
+                        and not (classes_seen - {"treatment", "none"}))
+            if not treat_ok:
+                rep.warn("verdict is `established` but no curated source "
+                         "carries this gene (no qualifying resource, %d "
+                         "supporting) — say in the prose what that rests on"
+                         % len(supp))
 
     # --- sources ------------------------------------------------------------
     by_id = {}

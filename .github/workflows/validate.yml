@@ -26,6 +26,19 @@ jobs:
       - name: manifest.json is current
         run: python3 scripts/build_manifest.py --check
 
+      # evidence/index.json is derived from evidence/*.md exactly the way the
+      # manifest is derived from the panel files, and carries the same risk: a
+      # review added without re-running the builder is invisible to the app,
+      # which lists the index and nothing else.
+      - name: evidence/index.json is current
+        run: python3 scripts/build_evidence_index.py --check
+
+      # An unverified citation is the one failure the gene-evidence skill
+      # exists to prevent, so its checker makes that an error rather than a
+      # warning. A checker that strict is only worth having if it runs.
+      - name: Every evidence file validates
+        run: python3 .claude/skills/gene-evidence/scripts/check_evidence.py --all
+
   logic:
     name: Test diff / merge logic
     runs-on: ubuntu-latest
@@ -34,6 +47,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      # schema/columns.json is generated from panel.js and read by
+      # validate_panels.py, which has no Node and so cannot regenerate it.
+      # That makes a stale committed copy the one way the two languages can
+      # drift again, and this is the step that catches it. It runs here
+      # rather than in the panels job because only this one has Node.
+      - name: schema/columns.json matches panel.js
+        run: node scripts/dump-schema.js --check
+
       - name: Behaviour of panel.js, on fixtures
         run: node scripts/test-panel.js
 

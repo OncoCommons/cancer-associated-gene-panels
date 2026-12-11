@@ -15,6 +15,120 @@
     "haematological",
     "paediatric"
   ],
+  "resources": [
+    {
+      "id": "cancermine",
+      "tier": "qualifying",
+      "label": "CancerMine",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "public_list": true
+    },
+    {
+      "id": "ncg",
+      "tier": "qualifying",
+      "label": "Network of Cancer Genes",
+      "url": "http://network-cancer-genes.org/",
+      "public_list": true
+    },
+    {
+      "id": "cgc_tier1",
+      "tier": "qualifying",
+      "label": "COSMIC Cancer Gene Census, tier 1",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "public_list": true
+    },
+    {
+      "id": "cacao",
+      "tier": "qualifying",
+      "label": "CACAO hotspots",
+      "url": "https://github.com/sigven/cacao",
+      "public_list": true
+    },
+    {
+      "id": "cpsr",
+      "tier": "supporting",
+      "label": "CPSR predisposition superpanel",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "public_list": true
+    },
+    {
+      "id": "cgc_tier2",
+      "tier": "supporting",
+      "label": "COSMIC Cancer Gene Census, tier 2",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "public_list": true
+    },
+    {
+      "id": "az300",
+      "tier": "supporting",
+      "label": "AZ300",
+      "url": "",
+      "public_list": false
+    },
+    {
+      "id": "familial_cancer",
+      "tier": "supporting",
+      "label": "Familial Cancer",
+      "url": "",
+      "public_list": false
+    },
+    {
+      "id": "oncokb",
+      "tier": "supporting",
+      "label": "OncoKB annotated",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "public_list": true
+    },
+    {
+      "id": "mskcc_impact",
+      "tier": "supporting",
+      "label": "MSK-IMPACT",
+      "url": "https://www.mskcc.org/msk-impact",
+      "public_list": true
+    },
+    {
+      "id": "mskcc_heme",
+      "tier": "supporting",
+      "label": "MSK-IMPACT Heme",
+      "url": "https://www.mskcc.org/msk-impact",
+      "public_list": true
+    },
+    {
+      "id": "pmcc_ccp",
+      "tier": "supporting",
+      "label": "Peter Mac (pmcc_fcc list)",
+      "url": "https://www.petermac.org/",
+      "public_list": true
+    },
+    {
+      "id": "illumina_ts500",
+      "tier": "supporting",
+      "label": "Illumina TruSight Oncology 500",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "public_list": true
+    },
+    {
+      "id": "tempus",
+      "tier": "supporting",
+      "label": "Tempus xT",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "public_list": false
+    },
+    {
+      "id": "foundation_one",
+      "tier": "supporting",
+      "label": "FoundationOne CDx",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "public_list": true
+    },
+    {
+      "id": "foundation_heme",
+      "tier": "supporting",
+      "label": "FoundationOne Heme",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "public_list": true
+    }
+  ],
   "genes": [
     {
       "gene": "ABCB1",

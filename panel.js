@@ -156,6 +156,12 @@
    * @returns {{genes: Array, extraColumns: Array, issues: Array, header: Array}}
    */
   function parseTsv(text) {
+    /* The third implementation of this format, and necessarily so: the app is
+       dependency-free and runs from a file:// URL, so it cannot import the
+       Python one. scripts/panel_tsv.py is where the format is decided, and
+       this must agree with it -- a repeated '##key=' takes the LAST value,
+       and metadata carried in a column must hold one value down the whole
+       file. Change the format there first, then mirror it here. */
     var issues = [];
     var lines = String(text).replace(/\r\n?/g, '\n').split('\n');
     while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();

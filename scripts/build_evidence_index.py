@@ -22,6 +22,11 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVIDENCE = os.path.join(ROOT, "evidence")
 INDEX = os.path.join(EVIDENCE, "index.json")
+# The sixteen curated resources, with their tier, display label and link-out.
+# The skill's checker and resource_hits.py read the same file; copying it into
+# the index is what keeps the app off a seventeenth copy of the same table.
+RESOURCES_JSON = os.path.join(ROOT, ".claude", "skills", "gene-evidence",
+                              "references", "resources.json")
 
 # The format reference pins this: the last ```json fence in the file is the
 # machine-readable summary. Nothing else in the file may use a json fence.
@@ -120,6 +125,9 @@ def build():
     groups = in_order({g["group"] for e in entries for g in e["groups"] if g["group"]},
                       GROUP_ORDER)
 
+    with open(RESOURCES_JSON, encoding="utf-8") as fh:
+        resources = json.load(fh)
+
     return {
         "schema": "gene-evidence-index/v1",
         "description": "Derived from evidence/*.md by scripts/build_evidence_index.py. "
@@ -128,6 +136,7 @@ def build():
         "count": len(entries),
         "verdicts": verdicts,
         "groups": groups,
+        "resources": resources,
         "genes": entries,
     }, problems
 

@@ -2,9 +2,18 @@
 node_modules/
 __pycache__/
 
-# .claude/skills/ and scripts hold the repository's own tooling -- the gene-evidence
+# .claude/skills/ holds the repository's own tooling -- the gene-evidence
+# review that produces evidence/ -- so it is tracked. A blanket ".claude/"
+# would win over any negation inside it, hence the star. Everything else
+# under .claude/ is local machine state: launch.json carries absolute paths.
 .claude/*
-scripts/
+!.claude/skills/
+
+# scripts/ is NOT ignored. .github/workflows/validate.yml runs every file in
+# it, so ignoring the directory means CI checks out a tree without the tools
+# it is about to invoke -- which is exactly what happened: the validate
+# workflow failed on every push from the day it was written until de31972,
+# with exit 2 and MODULE_NOT_FOUND. Leave it tracked.
 
 # Internal tooling that builds genepanels/ from its upstream sources. Kept out
 # of the public repository on purpose — the panels themselves, and the

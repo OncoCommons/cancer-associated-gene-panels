@@ -1,21 +1,28 @@
 # <GENE> — evidence as a cancer driver
 
-<One paragraph in plain language: what the gene is, what the panels in this
-repository claim about it, and whether the literature holds those claims up.
-Name the single most important caveat here rather than burying it below.>
+<One paragraph in plain language: what the gene is, which curated sources
+carry it, and what the literature says should be reported about it. Name the
+single most important caveat here rather than burying it below.>
 
-**Verdict:** `established` · **Reviewed:** YYYY-MM-DD · **Panels listing it:** N
+**Verdict:** `established` · **Reviewed:** YYYY-MM-DD
 
-## Panel claims
+## Resource coverage
 
-<What `gene_context.py` found, in a sentence, then the table. This is the
-agenda the rest of the file works through.>
+<The table and nothing else — no paragraph introducing it and no reading of
+what the pattern means. Quote each resource; do not interpret it. Run
+`scripts/resource_hits.py <GENE> --json` and paste what it gives you: one row
+per resource, in its order, with the role where the resource makes a call.
+Whatever the coverage implies goes in the summary, not here.>
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| adult_solid | Hartwig_AS #v3.0.0, TSO500_AS #v2.3.0 | TSG, germline | hotspot, missense, truncating, disruption, deletion, germline |
-| paediatric | ITCC_PEAD | TSG, germline | … |
-| haematological | IntOGen haematological | ONCO | hotspot, missense, amplification |
+| CancerMine | listed | ONCO/TSG | Oncogene/Tumor_Suppressor; 7 of 31 entries reach the threshold, best 31 citations |
+| NCG (known) | absent | | not in NCG |
+| CGC tier 1 | listed | TSG | Cancer Gene Census tier 1; role: TSG; somatic: colorectal, breast |
+| CACAO | unchecked | | |
+| OncoKB annotated | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | | on the panel's gene list (via OncoKB list) |
+| … one row per resource, all sixteen … | | | |
 
 ## Gene class by cancer type
 
@@ -33,12 +40,15 @@ never carry the adult call across to fill the gap.>
 
 ## Events
 
-One subsection per event the panels flag. The heading carries the direction so
+One subsection per event under review. The heading carries the direction so
 the file can be skimmed.
 
 ### hotspot — supporting (high)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
+
+<Never name a panel, a vendor or an hmftools column here or anywhere else in
+the file. Write about the event and the class, not about who reports it.>
 
 **Supporting**
 
@@ -50,7 +60,7 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
 
 ### amplification — refuting (moderate)
 
-Flags: `reportAmplification` · Groups: haematological
+Groups: haematological
 
 **Supporting**
 
@@ -59,6 +69,17 @@ Flags: `reportAmplification` · Groups: haematological
 **Refuting**
 
 - <What argues against it.> ([PMID:00000000](https://pubmed.ncbi.nlm.nih.gov/00000000/))
+
+## Aliases searched
+
+<One row per symbol in `aliases`, plus the HGNC symbol itself. An alias that
+returned nothing, or returned another gene or another organism, is a result
+worth recording — it stops the next reader repeating the search.>
+
+| Symbol | Returned |
+| --- | --- |
+| <GENE> | Primary symbol; most usable evidence came from here. |
+| <ALIAS> | Off target. Returns <what> and was discarded. |
 
 ## Sources
 
@@ -116,7 +137,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": ["reportSomaticHotspot"],
       "groups": ["adult_solid"],
       "direction": "supporting",
       "confidence": "high",
@@ -125,7 +145,31 @@ Citation metadata from PubMed.
       "note": "What the evidence shows, and what undercuts it. Three sentences at most."
     }
   ],
-  "panel_claims": {},
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 7 of 31 entries reach the threshold, best 31 citations",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "YYYY-MM-DD"
+    },
+    { "resource": "ncg", "status": "absent", "role": "", "detail": "", "url": "http://network-cancer-genes.org/", "checked_on": "YYYY-MM-DD" },
+    { "resource": "cgc_tier1", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "cacao", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "cpsr", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "cgc_tier2", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "az300", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "familial_cancer", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "oncokb", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "mskcc_impact", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "mskcc_heme", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "pmcc_ccp", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "illumina_ts500", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "tempus", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "foundation_one", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" },
+    { "resource": "foundation_heme", "status": "unchecked", "role": "", "detail": "", "url": "", "checked_on": "" }
+  ],
   "sources": [
     {
       "id": "PMID:00000000",
@@ -146,6 +190,11 @@ Citation metadata from PubMed.
 <!--
 The placeholders above are deliberately invalid: `verified: "not-verified"`
 makes check_evidence.py fail, so a half-filled template cannot be mistaken for
-a finished review. Replace `panel_claims` with the output of
-`gene_context.py <GENE> --json`.
+a finished review. Fill `resources` from
+`scripts/resource_hits.py <GENE> --json`, unedited.
+
+The section order above is normative and check_evidence.py enforces it; see
+`references/format.md`. Nothing in this template may name a panel, a vendor or
+an hmftools column -- the checker rejects that too, so a file copied from here
+must stay clean.
 -->

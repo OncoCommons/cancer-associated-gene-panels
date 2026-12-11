@@ -23,64 +23,74 @@ import os
 import re
 import sys
 
+import panel_tsv
+
+# The column set, the metadata key table, the cancer types, the reference
+# genomes and the spec version all come from schema/columns.json, which
+# scripts/dump-schema.js generates from panel.js. They used to be written out
+# here as well -- 23 columns in the same order, the same 13 metadata keys, the
+# same SPEC_VERSION string -- and nothing kept the two copies honest. CI
+# regenerates the file and fails if it has drifted from panel.js, so this
+# reads it rather than restating it.
+SCHEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                      "schema", "columns.json")
+try:
+    with open(SCHEMA, encoding="utf-8") as _fh:
+        _schema = json.load(_fh)
+except (IOError, OSError) as _e:
+    sys.stderr.write("cannot read %s: %s\nGenerate it with: node scripts/dump-schema.js\n"
+                     % (SCHEMA, _e))
+    raise SystemExit(2)
+
+
+def _kind(column):
+    """The validator's name for a column's value check.
+
+    panel.js says `germline` plus two per-column leniencies; the checks here
+    are named for the combination because each is a different function. The
+    translation lives on this side rather than in the dump so that
+    schema/columns.json stays a faithful copy of panel.js and not a format
+    invented for one consumer.
+    """
+    if column["type"] != "germline":
+        return column["type"]
+    if column.get("allowsBoolean"):
+        return "germline-bool"
+    if column.get("lenientCase"):
+        return "germline-lenient"
+    return "germline-strict"
+
+
 # Column order of DriverGeneFile.Columns.
-COLUMNS = [
-    ("gene", "string", True),
-    ("reportMissense", "bool", True),
-    ("reportNonsense", "bool", True),
-    ("reportSplice", "bool", True),
-    ("reportDeletion", "bool", True),
-    ("reportHetDeletion", "bool", False),
-    ("reportLoh", "bool", False),
-    ("hetDeletionThreshold", "number", False),
-    ("reportDisruption", "bool", True),
-    ("reportAmplification", "bool", True),
-    ("amplificationRatio", "number", False),
-    ("reportSomaticHotspot", "bool", True),
-    ("likelihoodType", "category", True),
-    ("reportGermlineVariant", "germline-lenient", True),
-    ("reportGermlineHotspot", "germline-lenient", True),
-    ("reportGermlineDisruption", "germline-bool", True),
-    ("reportGermlineDeletion", "germline-strict", True),
-    ("reportGermlineAmplification", "bool", False),
-    ("additionalReportedTranscripts", "list", True),
-    ("reportPGX", "bool", True),
-    ("reportHighExpression", "bool", False),
-    ("reportLowExpression", "bool", False),
-    ("reportNovelSpliceJunction", "bool", False),
-]
+COLUMNS = [(c["name"], _kind(c), c["required"]) for c in _schema["columns"]]
 
 KNOWN = {c[0] for c in COLUMNS}
 REQUIRED = [c[0] for c in COLUMNS if c[2]]
-CATEGORIES = {"ONCO", "TSG"}
-GERMLINE = {"NONE", "WILDTYPE_LOST", "VARIANT_NOT_LOST", "ANY"}
+CATEGORIES = set(_schema["categories"])
+GERMLINE = set(_schema["germline"])
 
-# key -> column name. Mirrors META_KEYS in panel.js.
-META = [
-    ("panel.id", "panelId"),
-    # Display name and sidebar block; see panel.js for why they live in
-    # the file rather than in the manifest.
-    ("panel.name", "panelName"),
-    ("panel.series", "panelSeries"),
-    ("panel.version", "panelVersion"),
-    ("panel.creator", "panelCreator"),
-    ("panel.contact", "panelContact"),
-    ("panel.cancerType", "panelCancerType"),
-    ("panel.refGenome", "panelRefGenome"),
-    ("panel.created", "panelCreated"),
-    ("panel.description", "panelDescription"),
-    ("panel.source", "panelSource"),
-    ("panel.derivedFrom", "panelDerivedFrom"),
-    ("panel.oncoanalyser", "panelOncoanalyser"),
-]
+# key -> column name.
+META = [(m["key"], m["column"]) for m in _schema["metaKeys"]]
 
 # The oncoanalyser release whose DriverGenePanel layout this repository
 # targets. The column set drifts between releases, so a panel is only fully
 # interpretable next to the version it was written for.
-SPEC_VERSION = "3.0.0"
+SPEC_VERSION = _schema["specVersion"]
 META_BY_COLUMN = {col: key for key, col in META}
 META_KEYS = {key for key, _col in META}
-FORMAT_KEY = "driver-gene-panel-version"
+FORMAT_KEY = _schema["formatKey"]
+
+CANCER_TYPES = set(_schema["cancerTypes"])
+
+# Reference assemblies use Genome Reference Consortium naming. hmftools'
+# RefGenomeVersion enum uses V37 / V38 (and accepts 37, 38, HG37, HG38), so
+# those are read as legacy aliases. panelRefGenome is metadata of ours; it is
+# NOT the value for hmftools' -ref_genome_version flag, which wants 37 or 38.
+REF_GENOMES = list(_schema["refGenomes"])
+REF_GENOME_ALIASES = {
+    "GRCH37": "GRCh37", "V37": "GRCh37", "HG37": "GRCh37", "37": "GRCh37",
+    "GRCH38": "GRCh38", "V38": "GRCh38", "HG38": "GRCh38", "38": "GRCh38",
+}
 
 # What a panel committed to this repository must declare.
 REQUIRED_META = ["panel.id", "panel.version", "panel.creator", "panel.cancerType"]
@@ -272,25 +282,19 @@ def check_group_folder(rep, path, panels_root, meta):
 
 def validate_file(path, release_tag, allow_comment_header, panels_root=None):
     rep = Report(os.path.basename(path))
-    with open(path, encoding="utf-8") as fh:
-        lines = fh.read().replace("\r\n", "\n").replace("\r", "\n").split("\n")
-    while lines and lines[-1].strip() == "":
-        lines.pop()
+    panel = panel_tsv.read(path)
 
-    if not lines:
+    if panel.blank:
         rep.error("file is empty")
         return rep
 
     # Leading '#' block: '##key=value' is metadata, anything else is a comment.
-    meta = {}
-    consumed = 0
-    while consumed < len(lines) and lines[consumed].startswith("#"):
-        raw = lines[consumed]
-        if raw.startswith("##") and "=" in raw[2:]:
-            key, _, value = raw[2:].partition("=")
-            meta[key.strip()] = value.strip()
-        consumed += 1
+    meta = panel_tsv.directives(panel)
+    for key, where in sorted(panel_tsv.duplicate_directives(panel).items()):
+        rep.error('"##%s=" is given %d times (lines %s) -- the last one wins'
+                  % (key, len(where), ", ".join(str(n) for n in where)))
 
+    consumed = panel.comment_line_count
     if consumed:
         msg = ("%d line(s) of '#' header: DriverGeneFile.fromLines() reads lines.get(0) "
                "as the column header and strips no comments, so this file will not load"
@@ -299,12 +303,12 @@ def validate_file(path, release_tag, allow_comment_header, panels_root=None):
             rep.warn(msg)
         else:
             rep.error(msg)
-        lines = lines[consumed:]
-        if not lines:
-            rep.error("no column header or gene rows after the '#' block")
-            return rep
 
-    header = lines[0].split("\t")
+    if panel.header is None:
+        rep.error("no column header or gene rows after the '#' block")
+        return rep
+
+    header = panel.header
     if len(set(header)) != len(header):
         rep.error("header has duplicate column names")
     for col in REQUIRED:
@@ -317,24 +321,16 @@ def validate_file(path, release_tag, allow_comment_header, panels_root=None):
     if rep.errors:
         return rep
 
-    idx = {c: i for i, c in enumerate(header)}
+    idx = panel_tsv.column_index(panel)
     seen = {}
-    meta_values = {c: set() for c in header if c in META_BY_COLUMN}
 
-    for n, line in enumerate(lines[1:], start=2):
-        if not line.strip():
-            continue
-        values = line.split("\t")
+    for n, values in panel.rows:
         if len(values) != len(header):
             rep.error("line %d: %d fields, header has %d" % (n, len(values), len(header)))
             continue
         for field, kind, _req in COLUMNS:
             if field in idx:
                 check_value(rep, kind, field, values[idx[field]], n)
-        for col in meta_values:
-            value = values[idx[col]].strip()
-            if value:
-                meta_values[col].add(value)
 
         gene = values[idx["gene"]]
         if gene in seen:
@@ -346,13 +342,17 @@ def validate_file(path, release_tag, allow_comment_header, panels_root=None):
 
     rep.flush_bool_case()
 
-    # Metadata carried in columns must be constant down the file.
-    for col, values in meta_values.items():
+    # Metadata carried in columns must be constant down the file. panel_tsv
+    # hands back every distinct value precisely so that this can be checked
+    # rather than assumed -- build_manifest.py reads the same columns through
+    # the same reader and takes values[0], so a file that fails here would
+    # otherwise reach the manifest carrying a value nobody validated.
+    for col, values in sorted(panel_tsv.column_values(panel, set(META_BY_COLUMN)).items()):
         if len(values) > 1:
             rep.error('column "%s" holds file-level metadata but has %d different values: %s'
                       % (col, len(values), ", ".join(sorted(values)[:4])))
         elif values:
-            meta[META_BY_COLUMN[col]] = next(iter(values))
+            meta[META_BY_COLUMN[col]] = values[0]
 
     if not seen:
         rep.error("no gene rows")

@@ -1,202 +1,105 @@
 /* Driver Gene Panel Workbench — styles */
 
 :root {
-  --dim: .5;
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --surface-3: #e6e9ee;
-  --border: #d8dde5;
-  --border-strong: #c0c7d1;
-  --text: #1b2028;
-  --text-dim: #5c6675;
-  --text-faint: #8a93a1;
-  --accent: #2f6fd0;
-  --accent-soft: #e5eefb;
-  --add: #1a7f45;
-  --add-bg: #e4f6ea;
-  --add-border: #a8ddbc;
-  --del: #b4262a;
-  --del-bg: #fdeaea;
-  --del-border: #f0b7b7;
+  /* One declaration per token. light-dark() picks the light or the dark value
+     off color-scheme below, so the dark palette is no longer a second copy of
+     this list that somebody has to keep in step -- it used to be two copies,
+     one under a media query and one under [data-theme="dark"], 56 tokens
+     each, and a colour changed here had to be changed in three places or it
+     quietly went out of step in one theme.
+
+     Only --dim and --shadow are still written twice: light-dark() takes
+     colours, and those two are an opacity and a box-shadow. They are at the
+     bottom of this file's theme blocks. */
+  color-scheme: light dark;
+
+  --bg: light-dark(#f6f7f9, #15181d);
+  --surface: light-dark(#ffffff, #1c2026);
+  --surface-2: light-dark(#f0f2f5, #23282f);
+  --surface-3: light-dark(#e6e9ee, #2c323a);
+  --border: light-dark(#d8dde5, #333a44);
+  --border-strong: light-dark(#c0c7d1, #454e5a);
+  --text: light-dark(#1b2028, #e6e9ee);
+  --text-dim: light-dark(#5c6675, #a2abb8);
+  --text-faint: light-dark(#8a93a1, #767f8c);
+  --accent: light-dark(#2f6fd0, #6ba3f0);
+  --accent-soft: light-dark(#e5eefb, #1e2b3d);
+  --add: light-dark(#1a7f45, #5fd38d);
+  --add-bg: light-dark(#e4f6ea, #15291e);
+  --add-border: light-dark(#a8ddbc, #2c5a3e);
+  --del: light-dark(#b4262a, #f58a8a);
+  --del-bg: light-dark(#fdeaea, #2c1819);
+  --del-border: light-dark(#f0b7b7, #5e2f31);
   /* Panel identity. A, B and C mean the same thing everywhere they appear —
      sidebar selection, diff columns, Venn, patch lines — so a colour always
      names a panel rather than a kind of change. Red and blue are the
      OncoCommons brand pair. */
-  --a: #e2483b;
-  --a-bg: #fdecea;
-  --a-border: #f3b4ae;
-  --b: #1e4fc2;
-  --b-bg: #e9eefb;
-  --b-border: #b3c4ec;
-  --c: #9a6400;
-  --c-bg: #fdf3e0;
-  --c-border: #ecd19a;
+  --a: light-dark(#e2483b, #f0675a);
+  --a-bg: light-dark(#fdecea, #2e1816);
+  --a-border: light-dark(#f3b4ae, #6b2f29);
+  --b: light-dark(#1e4fc2, #6f8edb);
+  --b-bg: light-dark(#e9eefb, #161d33);
+  --b-border: light-dark(#b3c4ec, #2f4480);
+  --c: light-dark(#9a6400, #e8b860);
+  --c-bg: light-dark(#fdf3e0, #2b2317);
+  --c-border: light-dark(#ecd19a, #5c4824);
   /* Venn regions blend their members, so A ∩ B reads as purple rather than
      as a third arbitrary colour. */
-  --ab: #803f80;
-  --ac: #be561d;
-  --bc: #4a7352;
-  --abc: #6e5a52;
+  --ab: light-dark(#803f80, #a97fd0);
+  --ac: light-dark(#be561d, #ec8f55);
+  --bc: light-dark(#4a7352, #8fc49a);
+  --abc: light-dark(#6e5a52, #b3a295);
   /* Asteroid 3, for the four gene categories. The palette value is the
      border and the accent; the text is darkened where it would otherwise
      fail against a light tint. */
   --onco: #5495cf;
-  --onco-fg: #40719d;
-  --onco-bg: #eaf2f9;
+  --onco-fg: light-dark(#40719d, #5495cf);
+  --onco-bg: light-dark(#eaf2f9, #1b242f);
   --tsg: #db4743;
-  --tsg-fg: #bf3e3a;
-  --tsg-bg: #fbe9e8;
+  --tsg-fg: light-dark(#bf3e3a, #df5d5a);
+  --tsg-bg: light-dark(#fbe9e8, #291d21);
   /* Curated sources. Orange, so a source button is never mistaken for an
      ONCO (blue) or TSG (red) class badge sitting beside it. The -strong pair
      marks a resource that qualifies the gene on its own. */
-  --src: #c9761a;
-  --src-fg: #9c5a10;
-  --src-bg: #fdf2e4;
-  --src-strong: #a9550c;
-  --src-strong-bg: #f9e2c6;
+  --src: light-dark(#c9761a, #e2963f);
+  --src-fg: light-dark(#9c5a10, #e8a456);
+  --src-bg: light-dark(#fdf2e4, #2a1e12);
+  --src-strong: light-dark(#a9550c, #f0b164);
+  --src-strong-bg: light-dark(#f9e2c6, #3a2817);
   --pgx: #f5af4d;
-  --pgx-fg: #93692e;
-  --pgx-bg: #fef5ea;
-  --tx: #3aa39a;
-  --tx-fg: #1f7a72;
-  --tx-bg: #e6f5f3;
+  --pgx-fg: light-dark(#93692e, #f5af4d);
+  --pgx-bg: light-dark(#fef5ea, #2b2722);
+  --tx: light-dark(#3aa39a, #4ec9bf);
+  --tx-fg: light-dark(#1f7a72, #6fd8ce);
+  --tx-bg: light-dark(#e6f5f3, #132b29);
   /* "Changed" needs its own identity, clear of A, B and C — it marks a kind
      of difference, not a panel. Warnings keep amber, which is what that
      convention is for; the two used to share one token. */
-  --mod: #6b4f9e;
-  --mod-bg: #f2edf9;
-  --mod-border: #d0c2e6;
-  --warn: #9a6400;
-  --warn-bg: #fdf3e0;
-  --warn-border: #ecd19a;
-  --same: #6b7483;
-  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  --mod: light-dark(#6b4f9e, #b9a3dd);
+  --mod-bg: light-dark(#f2edf9, #231d33);
+  --mod-border: light-dark(#d0c2e6, #453a63);
+  --warn: light-dark(#9a6400, #e8b860);
+  --warn-bg: light-dark(#fdf3e0, #2b2317);
+  --warn-border: light-dark(#ecd19a, #5c4824);
+  --same: light-dark(#6b7483, #8a93a1);
   --radius: 8px;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* The two tokens light-dark() cannot carry: an opacity and a box-shadow. */
+:root { --dim: .5; --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --dim: .36;
-    --bg: #15181d;
-    --surface: #1c2026;
-    --surface-2: #23282f;
-    --surface-3: #2c323a;
-    --border: #333a44;
-    --border-strong: #454e5a;
-    --text: #e6e9ee;
-    --text-dim: #a2abb8;
-    --text-faint: #767f8c;
-    --accent: #6ba3f0;
-    --accent-soft: #1e2b3d;
-    --add: #5fd38d;
-    --add-bg: #15291e;
-    --add-border: #2c5a3e;
-    --del: #f58a8a;
-    --del-bg: #2c1819;
-    --del-border: #5e2f31;
-    /* Same three identities, lifted for contrast on the dark surface. The
-       brand blue is too dark here, so this is the lighter blue from the
-       same palette. */
-    --a: #f0675a;
-    --a-bg: #2e1816;
-    --a-border: #6b2f29;
-    --b: #6f8edb;
-    --b-bg: #161d33;
-    --b-border: #2f4480;
-    --c: #e8b860;
-    --c-bg: #2b2317;
-    --c-border: #5c4824;
-    --ab: #a97fd0;
-    --ac: #ec8f55;
-    --bc: #8fc49a;
-    --abc: #b3a295;
-    --onco: #5495cf;
-    --onco-fg: #5495cf;
-    --onco-bg: #1b242f;
-    --tsg: #db4743;
-    --tsg-fg: #df5d5a;
-    --tsg-bg: #291d21;
-    --src: #e2963f;
-    --src-fg: #e8a456;
-    --src-bg: #2a1e12;
-    --src-strong: #f0b164;
-    --src-strong-bg: #3a2817;
-    --pgx: #f5af4d;
-    --pgx-fg: #f5af4d;
-    --pgx-bg: #2b2722;
-    --tx: #4ec9bf;
-    --tx-fg: #6fd8ce;
-    --tx-bg: #132b29;
-    --mod: #b9a3dd;
-    --mod-bg: #231d33;
-    --mod-border: #453a63;
-    --warn: #e8b860;
-    --warn-bg: #2b2317;
-    --warn-border: #5c4824;
-    --same: #8a93a1;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px rgba(0, 0, 0, .4);
   }
 }
-
 :root[data-theme="dark"] {
   --dim: .36;
-  --bg: #15181d;
-  --surface: #1c2026;
-  --surface-2: #23282f;
-  --surface-3: #2c323a;
-  --border: #333a44;
-  --border-strong: #454e5a;
-  --text: #e6e9ee;
-  --text-dim: #a2abb8;
-  --text-faint: #767f8c;
-  --accent: #6ba3f0;
-  --accent-soft: #1e2b3d;
-  --add: #5fd38d;
-  --add-bg: #15291e;
-  --add-border: #2c5a3e;
-  --del: #f58a8a;
-  --del-bg: #2c1819;
-  --del-border: #5e2f31;
-  --a: #f0675a;
-  --a-bg: #2e1816;
-  --a-border: #6b2f29;
-  --b: #6f8edb;
-  --b-bg: #161d33;
-  --b-border: #2f4480;
-  --c: #e8b860;
-  --c-bg: #2b2317;
-  --c-border: #5c4824;
-  --ab: #a97fd0;
-  --ac: #ec8f55;
-  --bc: #8fc49a;
-  --abc: #b3a295;
-  --onco: #5495cf;
-  --onco-fg: #5495cf;
-  --onco-bg: #1b242f;
-  --tsg: #db4743;
-  --tsg-fg: #df5d5a;
-  --tsg-bg: #291d21;
-  --src: #e2963f;
-  --src-fg: #e8a456;
-  --src-bg: #2a1e12;
-  --src-strong: #f0b164;
-  --src-strong-bg: #3a2817;
-  --pgx: #f5af4d;
-  --pgx-fg: #f5af4d;
-  --pgx-bg: #2b2722;
-  --tx: #4ec9bf;
-  --tx-fg: #6fd8ce;
-  --tx-bg: #132b29;
-  --mod: #b9a3dd;
-  --mod-bg: #231d33;
-  --mod-border: #453a63;
-  --warn: #e8b860;
-  --warn-bg: #2b2317;
-  --warn-border: #5c4824;
-  --same: #8a93a1;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px rgba(0, 0, 0, .4);
 }
 
@@ -918,28 +821,15 @@ details.rules td:first-child { font-family: var(--mono); color: var(--text-dim);
 
        established   likely   emerging | insufficient | mixed-signals
        <------------- green ----------- white ----------- magenta ----->
-*/
-.v-established  { --v: #0b6b36; --v-bg: #d9f2e3; --v-border: #8ccfa8; }
-.v-likely       { --v: #2e7d4f; --v-bg: #e8f6ec; --v-border: #b3dcc4; }
-.v-emerging     { --v: #5f8a6f; --v-bg: #f2f8f4; --v-border: #cfe4d7; }
-.v-insufficient { --v: #6b7483; --v-bg: #ffffff; --v-border: #d8dde5; }
-.v-mixed-signals{ --v: #a81a73; --v-bg: #fcdcec; --v-border: #f0a0cc; }
+   Each stop is written once, light and dark side by side: the dark ramp
+   holds the same hues and flips the lightness, so the tint is a wash over
+   the dark surface rather than a glowing block. */
+.v-established  { --v: light-dark(#0b6b36, #3fd089); --v-bg: light-dark(#d9f2e3, #0d2c1c); --v-border: light-dark(#8ccfa8, #1d5e38); }
+.v-likely       { --v: light-dark(#2e7d4f, #6bc79c); --v-bg: light-dark(#e8f6ec, #14281e); --v-border: light-dark(#b3dcc4, #2a523c); }
+.v-emerging     { --v: light-dark(#5f8a6f, #92b8a6); --v-bg: light-dark(#f2f8f4, #1a2420); --v-border: light-dark(#cfe4d7, #33463c); }
+.v-insufficient { --v: light-dark(#6b7483, #98a1ae); --v-bg: light-dark(#ffffff, #1c2026); --v-border: light-dark(#d8dde5, #454e5a); }
+.v-mixed-signals{ --v: light-dark(#a81a73, #f45fa8); --v-bg: light-dark(#fcdcec, #34142c); --v-border: light-dark(#f0a0cc, #732054); }
 .v-all          { --v: var(--text); --v-bg: var(--surface); --v-border: var(--border); }
-
-/* Same ramp for dark: the hues hold, the lightness flips so the tint is a
-   wash over the dark surface rather than a glowing block. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .v-established  { --v: #3fd089; --v-bg: #0d2c1c; --v-border: #1d5e38; }
-  :root:not([data-theme="light"]) .v-likely       { --v: #6bc79c; --v-bg: #14281e; --v-border: #2a523c; }
-  :root:not([data-theme="light"]) .v-emerging     { --v: #92b8a6; --v-bg: #1a2420; --v-border: #33463c; }
-  :root:not([data-theme="light"]) .v-insufficient { --v: #98a1ae; --v-bg: #1c2026; --v-border: #454e5a; }
-  :root:not([data-theme="light"]) .v-mixed-signals{ --v: #f45fa8; --v-bg: #34142c; --v-border: #732054; }
-}
-:root[data-theme="dark"] .v-established  { --v: #3fd089; --v-bg: #0d2c1c; --v-border: #1d5e38; }
-:root[data-theme="dark"] .v-likely       { --v: #6bc79c; --v-bg: #14281e; --v-border: #2a523c; }
-:root[data-theme="dark"] .v-emerging     { --v: #92b8a6; --v-bg: #1a2420; --v-border: #33463c; }
-:root[data-theme="dark"] .v-insufficient { --v: #98a1ae; --v-bg: #1c2026; --v-border: #454e5a; }
-:root[data-theme="dark"] .v-mixed-signals{ --v: #f45fa8; --v-bg: #34142c; --v-border: #732054; }
 
 /* "Loaded panels only" -- narrows the same set the tiles count, so it sits
    directly under them. */

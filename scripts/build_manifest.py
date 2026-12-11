@@ -32,6 +32,8 @@ import json
 import os
 import sys
 
+import panel_tsv
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PANELS = "genepanels"
 SUFFIX = ".DriverGenePanel.tsv"
@@ -59,42 +61,53 @@ DESCRIPTION = ("Driver gene panels for use with hmftools. Each file carries "
                "from, panelDerivedFrom any panel it was built out of.")
 
 
+# A '##key=value' block may name a key either as it appears in the column
+# header (panelId) or in the dotted form validate_panels.py documents
+# (panel.id). Both are read, because a file written against the validator's
+# vocabulary should not produce a manifest entry with the name missing.
+DOTTED_ALIASES = {
+    "panel.id": "panelId",
+    "panel.name": "panelName",
+    "panel.series": "panelSeries",
+    "panel.version": "panelVersion",
+    "panel.cancerType": "panelCancerType",
+    "panel.refGenome": "panelRefGenome",
+    "panel.description": "panelDescription",
+    "panel.created": "panelCreated",
+}
+META_DIRECTIVES = dict(META_COLUMNS)
+for _dotted, _column in DOTTED_ALIASES.items():
+    META_DIRECTIVES[_dotted] = META_COLUMNS[_column]
+
+
 def read_panel(path):
     """Return (metadata dict, gene count) for one panel file.
 
     Metadata is carried either in columns repeated on every row, or in a
     leading '##key=value' block. Both forms are read; the column form wins
     when a file somehow has both.
+
+    The parsing itself is panel_tsv.read(); this function is only the policy
+    on top of it -- which keys the manifest wants, and what to do when a
+    metadata column does not hold the same value all the way down. It takes
+    the first distinct value in that case; validate_panels.py is what refuses
+    the file, and CI runs it alongside this.
     """
-    meta = {}
-    header = None
-    genes = 0
-
-    with io.open(path, encoding="utf-8") as handle:
-        for line in handle:
-            line = line.rstrip("\n")
-            if not line.strip():
-                continue
-            if header is None and line.startswith("#"):
-                if line.startswith("##") and "=" in line:
-                    key, _, value = line[2:].partition("=")
-                    meta.setdefault(key.strip(), value.strip())
-                continue
-            if header is None:
-                header = line.split("\t")
-                continue
-            genes += 1
-            if genes == 1:
-                values = line.split("\t")
-                for column, index in [(c, i) for i, c in enumerate(header)]:
-                    if column in META_COLUMNS and index < len(values):
-                        value = values[index].strip()
-                        if value:
-                            meta[column] = value
-
-    if header is None:
+    panel = panel_tsv.read(path)
+    if panel.header is None:
         raise ValueError("%s has no header row" % path)
-    return meta, genes
+
+    meta = {}
+    for key, value in panel_tsv.directives(panel).items():
+        column = META_DIRECTIVES.get(key)
+        if column and value:
+            meta[column] = value
+
+    for column, values in panel_tsv.column_values(panel, set(META_COLUMNS)).items():
+        if values:
+            meta[column] = values[0]
+
+    return meta, len(panel.rows)
 
 
 def entry_for(path, root):

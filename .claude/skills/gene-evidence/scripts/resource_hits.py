@@ -77,56 +77,33 @@ SOURCE_TO_RESOURCE = {
     "tso500": "illumina_ts500",
     "pmcc_fcc": "pmcc_ccp",
 }
-LABELS = {
-    "cancermine": "CancerMine",
-    "ncg": "Network of Cancer Genes",
-    "cgc_tier1": "COSMIC Cancer Gene Census, tier 1",
-    "cacao": "CACAO hotspots",
-    "cpsr": "CPSR predisposition superpanel",
-    "cgc_tier2": "COSMIC Cancer Gene Census, tier 2",
-    "az300": "AZ300",
-    "familial_cancer": "Familial Cancer",
-    "oncokb": "OncoKB annotated",
-    "mskcc_impact": "MSK-IMPACT",
-    "mskcc_heme": "MSK-IMPACT Heme",
-    "pmcc_ccp": "Peter Mac (pmcc_fcc list)",
-    "illumina_ts500": "Illumina TruSight Oncology 500",
-    "tempus": "Tempus xT",
-    "foundation_one": "FoundationOne CDx",
-    "foundation_heme": "FoundationOne Heme",
-}
-ORDER = ["cancermine", "ncg", "cgc_tier1", "cacao",
-         "cpsr", "cgc_tier2", "az300", "familial_cancer", "oncokb",
-         "mskcc_impact", "mskcc_heme", "pmcc_ccp", "illumina_ts500",
-         "tempus", "foundation_one", "foundation_heme"]
+# The sixteen curated resources: id, tier, display label, link-out, and
+# whether the resource publishes a per-gene list anybody can fetch.
+#
+# references/resources.json is the single declaration. It used to live here as
+# four parallel literals (labels, order, URLs, the no-public-list set) with a
+# fifth copy in check_evidence.py and a sixth in app.js, and they drifted:
+# six of the sixteen labels differed between this file and the app, including
+# `pmcc_ccp`, where the app asserted "Peter Mac CCP" -- the exact identity
+# references/sources.md warns is unproven. One file, loaded by everything.
+#
+# Order is the file's order and it is meaningful: qualifying resources first,
+# then the quorum, matching the tables in references/sources.md.
+_RESOURCES_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "..", "references", "resources.json")
+with open(_RESOURCES_JSON, encoding="utf-8") as _fh:
+    RESOURCES = json.load(_fh)
+
+ORDER = [r["id"] for r in RESOURCES]
+LABELS = {r["id"]: r["label"] for r in RESOURCES}
+URLS = {r["id"]: r["url"] for r in RESOURCES}
+QUALIFYING = [r["id"] for r in RESOURCES if r["tier"] == "qualifying"]
+SUPPORTING = [r["id"] for r in RESOURCES if r["tier"] == "supporting"]
 # No public per-gene list under a stable URL. Always unchecked from here.
-NO_PUBLIC_LIST = ["az300", "familial_cancer", "tempus"]
+NO_PUBLIC_LIST = [r["id"] for r in RESOURCES if not r["public_list"]]
 # In the UMCCR table but outside the criteria list -- the catalogues a driver
 # claim is usually tested against, worth printing even though they do not
 # count towards anything.
-# The link-out each resource gets in the evidence file's `resources` block.
-# Kept in step with the tables in references/sources.md. Two resources have no
-# standalone public page -- they ship inside UMCCR's gene bundles -- so they
-# carry an empty URL rather than a guessed one.
-URLS = {
-    "cancermine": "http://bionlp.bcgsc.ca/cancermine/",
-    "ncg": "http://network-cancer-genes.org/",
-    "cgc_tier1": "https://cancer.sanger.ac.uk/census",
-    "cacao": "https://github.com/sigven/cacao",
-    "cpsr": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
-    "cgc_tier2": "https://cancer.sanger.ac.uk/census",
-    "az300": "",
-    "familial_cancer": "",
-    "oncokb": "https://www.oncokb.org/cancer-genes",
-    "mskcc_impact": "https://www.mskcc.org/msk-impact",
-    "mskcc_heme": "https://www.mskcc.org/msk-impact",
-    "pmcc_ccp": "https://www.petermac.org/",
-    "illumina_ts500": "https://emea.illumina.com/products/by-type/"
-                      "clinical-research-products/trusight-oncology-500.html",
-    "tempus": "https://www.tempus.com/oncology/genomic-profiling/",
-    "foundation_one": "https://www.foundationmedicine.com/test/foundationone-cdx",
-    "foundation_heme": "https://www.foundationmedicine.com/test/foundationone-heme",
-}
 
 EXTRA_LABELS = {
     "civic": "CIViC", "intogen": "IntOGen", "icgc": "ICGC", "tcga": "TCGA",
@@ -691,13 +668,13 @@ def main():
     mark = {"listed": "yes", "absent": "no ", "unchecked": "?  "}
     print("%s   checked %s" % (gene, today))
     print("\nQualifying on its own")
-    for rid in ORDER[:4]:
+    for rid in QUALIFYING:
         st, detail, _ = res[rid]
         role = role_label(detail) if st == "listed" else ""
         print("  [%s] %-36s %-9s %s"
               % (mark[st], LABELS[rid], role, detail))
     print("\nQuorum of two or more")
-    for rid in ORDER[4:]:
+    for rid in SUPPORTING:
         st, detail, _ = res[rid]
         role = role_label(detail) if st == "listed" else ""
         print("  [%s] %-36s %-9s %s"
