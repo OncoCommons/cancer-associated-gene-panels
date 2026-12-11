@@ -1,21 +1,33 @@
 # FAP — evidence as a cancer driver
 
-FAP is fibroblast activation protein alpha (seprase, 2q24.2), a cell-surface serine protease. Five panels in this repository list it as an oncogene and ask for amplification to be reported; Hartwig_AS 3.0.0 adds high expression. The literature on FAP is large, but almost none of it is about FAP as a somatic driver. What it establishes instead is that FAP is a marker of the *reactive stroma* — it is induced in cancer-associated fibroblasts and is absent from the malignant epithelial cells themselves — which means a high-FAP tumour is reporting on its fibroblasts, not on its cancer genome. No published cohort nominates FAP as a driver gene, no study of FAP amplification in human tumours was found, and the one experiment that put FAP into cancer cells and asked what it did found that it *abrogated* tumorigenicity. That is the caveat to carry into everything below.
+FAP is fibroblast activation protein alpha (seprase, 2q24.2), a cell-surface serine protease. It is called an oncogene with amplification reporting, and in some settings high expression. The literature on FAP is large, but almost none of it is about FAP as a somatic driver. What it establishes instead is that FAP is a marker of the *reactive stroma* — it is induced in cancer-associated fibroblasts and is absent from the malignant epithelial cells themselves — which means a high-FAP tumour is reporting on its fibroblasts, not on its cancer genome. No published cohort nominates FAP as a driver gene, no study of FAP amplification in human tumours was found, and the one experiment that put FAP into cancer cells and asked what it did found that it *abrogated* tumorigenicity. That is the caveat to carry into everything below.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-02 · **Panels listing it:** 5
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-02
 
 A note on the symbol before anything else: in the clinical literature "FAP" far more often means *familial adenomatous polyposis*, the APC-driven syndrome, than this gene. Any search, and any reading of a panel row, has to disambiguate. The searches behind this file used `fibroblast activation protein`, `FAPalpha` and `seprase`, not the bare symbol.
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds FAP in two cancer type groups. Every panel that lists it calls it ONCO, so there is no class disagreement to resolve — the disagreement is between the panels and the literature.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | amplification, expression |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | amplification |
-
-FAP is **absent from Hartwig_AS 5.34** and present from 2.0.0 onwards: it was added, not inherited. `reportHighExpression` appears only in 3.0.0, which is also the first release with the wider column layout, so the expression flag may be a consequence of the schema change rather than a separate evidence decision. TSO500_AS and the IntOGen haematological panel do not list FAP at all.
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -41,7 +53,7 @@ No publication on FAP in paediatric cancer was found: `fibroblast activation pro
 
 ### amplification — mixed (low)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -53,11 +65,11 @@ Flags: `reportAmplification` · Groups: adult_solid, paediatric
 - FAP is absent from malignant epithelial cells; the signal in carcinomas comes from reactive stromal fibroblasts. *PNAS* 1990 — [PMID:2402505](https://pubmed.ncbi.nlm.nih.gov/2402505/)
 - Physiological-level FAP expression abrogated tumorigenicity of melanoma cells; FAP is silenced during malignant transformation of melanocytes. *Oncogene* 2004 — [PMID:15133496](https://pubmed.ncbi.nlm.nih.gov/15133496/)
 
-Both sides here are cell-line overexpression work, which is why the confidence is low and the supporting entries are about FAP dosage rather than about amplification. The direct claim — that *FAP amplification* recurs in human tumours and selects for anything — has no literature at all behind it: `FAP[Title] AND amplification[Title]` returns zero results, and no study of the 2q24.2 region as a recurrent amplicon surfaced. The two landmark references the Hartwig panels are built against do not nominate FAP: it is not among the 299 consensus driver genes discussed in the TCGA PanCancer driver analysis [PMID:29625053](https://pubmed.ncbi.nlm.nih.gov/29625053/) and it is not reported as a driver in the metastatic whole-genome cohort [PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/).
+Both sides here are cell-line overexpression work, which is why the confidence is low and the supporting entries are about FAP dosage rather than about amplification. The direct claim — that *FAP amplification* recurs in human tumours and selects for anything — has no literature at all behind it: `FAP[Title] AND amplification[Title]` returns zero results, and no study of the 2q24.2 region as a recurrent amplicon surfaced. The two landmark references do not nominate FAP: it is not among the 299 consensus driver genes discussed in the TCGA PanCancer driver analysis [PMID:29625053](https://pubmed.ncbi.nlm.nih.gov/29625053/) and it is not reported as a driver in the metastatic whole-genome cohort [PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/).
 
 ### expression — mixed (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -154,9 +166,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -171,13 +180,10 @@ Citation metadata from PubMed.
         "PMID:2402505",
         "PMID:15133496"
       ],
-      "note": "No study of FAP amplification in human tumours exists; both sides are cell-line overexpression work and they disagree. FAP is not among the consensus drivers of the TCGA PanCancer analysis or the metastatic whole-genome cohort the Hartwig panels derive from."
+      "note": "No study of FAP amplification in human tumours exists; both sides are cell-line overexpression work and they disagree. FAP is not among the consensus drivers of the TCGA PanCancer analysis or the metastatic whole-genome cohort."
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -194,158 +200,136 @@ Citation metadata from PubMed.
       "note": "High FAP expression in tumours is real, reproducible and clinically exploited, but it is a readout of cancer-associated fibroblast content rather than a tumour-cell event — FAP-expressing stromal cells were about 2% of cells in an established carcinoma model."
     }
   ],
-  "panel_claims": {
-    "gene": "FAP",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:2402505",

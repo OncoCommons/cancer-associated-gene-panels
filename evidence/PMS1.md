@@ -18,19 +18,32 @@ produce a repair defect ([PMID:24811092](https://pubmed.ncbi.nlm.nih.gov/2481109
 [PMID:10542278](https://pubmed.ncbi.nlm.nih.gov/10542278/)). The panels flag the
 event classes with no support and, in the paediatric panel, omit the one with support.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-04 · **Panels listing it:** 6
+**Verdict:** `mixed-signals` · **Reviewed:** 2026-12-09
 
-## Panel claims
+*Verdict kept at `mixed-signals` on 2026-12-09* after re-testing against the rule that curated sources set the verdict. Six of them carry PMS1 — NCG as a known driver, OncoKB as a TSG, CPSR, both MSK panels and Illumina TSO500 — and that would normally make it `established`. It does not here, because **ClinGen formally classifies the PMS1–Lynch syndrome gene–disease relationship as `Refuted`**, which is exactly the curated conflict `mixed-signals` now exists for. The six listings are very largely downstream of the same 1994 kindred that was later reassigned to an hMSH2 deletion.
 
-Four Hartwig_AS versions plus TSO500_AS carry PMS1 as an adult-solid TSG; ITCC_PEAD
-carries it as a paediatric TSG. Every panel agrees on the class, so there is no
-panel-versus-panel disagreement here — the disagreement is between all six panels and
-the published record.
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| adult_solid | Hartwig_AS #v2.0.0, #v2.2.0, #v2.3.0, #v3.0.0, TSO500_AS #v2.3.0 | TSG | missense, truncating, disruption, deletion, hotspot (TSO500 only) |
-| paediatric | ITCC_PEAD #v1.0.0 | TSG | truncating, disruption, deletion |
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 3 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -60,7 +73,7 @@ No panel in this repository lists PMS1 in the haematological group, so no haemat
 
 ### Paediatric — TSG not supported, low confidence; the claim is also untested in this setting
 
-ITCC_PEAD carries the adult TSG call into paediatric cancers and flags truncating,
+Paediatric reporting carries the adult TSG call into childhood cancers and flags truncating,
 disruption and deletion. No paediatric cohort retrieved in this review implicates PMS1
 in any childhood tumour. Constitutional mismatch repair deficiency, the paediatric
 MMR syndrome, is a biallelic disease of MLH1, MSH2, MSH6 and PMS2; PMS1 is not part of
@@ -75,7 +88,7 @@ No panel lists PMS1 for haematological disease.
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -83,13 +96,13 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid
 
 **Refuting**
 
-- Nothing addresses it directly. Note the flag is set by TSO500_AS #v2.3.0 only; the
-  four Hartwig_AS versions do not set it, which is a within-repository inconsistency
-  on a gene all six call TSG.
+- Nothing addresses it directly. Note the event is reported under one competing adult
+  classification only; the four adult solid revisions do not report it, which is an
+  inconsistency on a gene they all call TSG.
 
 ### missense — mixed (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -121,7 +134,7 @@ tumour report means anything clinically.
 
 ### truncating — refuting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -145,7 +158,7 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
 
 ### disruption — refuting (low)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -161,7 +174,7 @@ Flags: `reportDisruption` · Groups: adult_solid, paediatric
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -209,8 +222,8 @@ Citation metadata from PubMed.
     "HNPCC3"
   ],
   "aliases_source": "NCBI Gene GeneID:5378 (otheraliases), read 2026-12-04; cross-checked against HGNC:9121 (alias_symbol MLH2, prev_symbol PMSL1)",
-  "generated": "2026-12-04",
-  "verdict": "contested",
+  "generated": "2026-12-09",
+  "verdict": "mixed-signals",
   "summary": "ClinGen classifies PMS1-Lynch syndrome as Refuted: the original 1994 HNPCC kindred was shown to carry an hMSH2 deletion, and no PMS1 mutation segregated in 84 further families. The only mechanism with experimental support is a dominant missense roadblock on DNA (PMID:33303966), not loss of function — so the truncating, disruption and deletion flags all six panels set are the wrong event class, and the paediatric panel omits the only class with support.",
   "cancer_types": [
     {
@@ -248,9 +261,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -258,13 +268,10 @@ Citation metadata from PubMed.
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "No recurrent PMS1 codon is published. Set by TSO500_AS v2.3.0 only; the four Hartwig_AS versions leave it off, which is a within-repository inconsistency on a gene all six call TSG."
+      "note": "No recurrent PMS1 codon is published. Reported under one competing adult classification only; the four adult solid revisions leave it off, which is an inconsistency on a gene they all call TSG."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -281,10 +288,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -304,9 +307,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -323,9 +323,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -341,311 +338,136 @@ Citation metadata from PubMed.
       "note": "Deleting the orthologue raised mutation rates only synergistically with loss of Msh6 or reduced Pms1 (the human PMS2 orthologue), not on its own, and hMutLβ is dispensable for repair in vitro. No homozygous PMS1 deletion is reported as a driver in any retrieved paper."
     }
   ],
-  "panel_claims": {
-    "gene": "PMS1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion",
-          "hotspot"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 3 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:8072530",

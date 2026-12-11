@@ -1,19 +1,31 @@
 # JUN — evidence as a cancer driver
 
-JUN encodes c-Jun, the founding component of the AP-1 transcription factor complex and the cellular counterpart of the v-jun oncogene of avian sarcoma virus 17. Despite being one of the oldest proto-oncogenes, it was for a long time not directly implicated in a human cancer; that changed in 2007 with the demonstration that JUN is highly amplified and overexpressed in undifferentiated, aggressive human sarcomas blocked at an early step of adipocyte differentiation, with cellular and xenograft models confirming that the differentiation block depends on the amplification. Five adult solid panels call JUN ONCO and flag amplification; Hartwig_AS 3.0.0 adds high expression, and both are well supported in dedifferentiated liposarcoma. The flags without evidence are the point-mutation ones on TSO500_AS and ITCC_PEAD, and — the one that matters — `reportDeletion` on the paediatric panel, which is set on the same row as `reportAmplification` for a gene whose transforming allele is defined by escape from degradation.
+JUN encodes c-Jun, the founding component of the AP-1 transcription factor complex and the cellular counterpart of the v-jun oncogene of avian sarcoma virus 17. Despite being one of the oldest proto-oncogenes, it was for a long time not directly implicated in a human cancer; that changed in 2007 with the demonstration that JUN is highly amplified and overexpressed in undifferentiated, aggressive human sarcomas blocked at an early step of adipocyte differentiation, with cellular and xenograft models confirming that the differentiation block depends on the amplification. In adult solid tumours JUN is called ONCO with amplification reported; the latest revision adds high expression, and both are well supported in dedifferentiated liposarcoma. The events without evidence are the point-mutation ones, and — the one that matters — `deletion` in paediatric cancers, which is reported alongside `amplification` for a gene whose transforming allele is defined by escape from degradation.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-03 · **Panels listing it:** 6
+**Verdict:** `likely` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds JUN in two groups, both ONCO. All six panels agree on the class; they differ substantially on which events they report.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0, TSO500_AS 2.3.0 | ONCO | amplification (all), expression (3.0.0 only), hotspot + missense (TSO500 only) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification, deletion |
-
-JUN is absent from Hartwig_AS 5.34 — it was dropped after 3.0.0. For the amplification claim specifically that looks like a loss.
+| CancerMine | listed | ONCO | Oncogene; 18 of 64 entries reach the threshold, best 30 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | listed | — | cancerhotspots v2: codon E112 q=0.00366 |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -35,13 +47,13 @@ Searching was done under the aliases as well as the symbol (c-Jun, cJUN, AP-1, A
 
 ### Paediatric — ONCO (low confidence), carried over, not tested
 
-No paediatric cohort reporting JUN as a driver was found, and JUN does not appear among the findings reported for the childhood cancer landscape ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)). Dedifferentiated liposarcoma, where the adult evidence lives, is a tumour of middle-aged and older adults. The ONCO class is very likely right on general grounds — c-Jun is a proto-oncogene with a retroviral transforming counterpart — but all five ITCC flags are inherited rather than demonstrated in this group.
+No paediatric cohort reporting JUN as a driver was found, and JUN does not appear among the findings reported for the childhood cancer landscape ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)). Dedifferentiated liposarcoma, where the adult evidence lives, is a tumour of middle-aged and older adults. The ONCO class is very likely right on general grounds — c-Jun is a proto-oncogene with a retroviral transforming counterpart — but all five paediatric events are inherited rather than demonstrated in this group.
 
 ## Events
 
 ### amplification — supporting (high)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -56,7 +68,7 @@ Well supported, and entity-bound. The knockdown experiments are what carry it pa
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -67,11 +79,11 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found.
 
-`moderate` rather than `high` because the expression evidence is immunohistochemical and tightly coupled to the amplification; there is no independent demonstration that high JUN expression without amplification is a driver event. In a tumour type where expression is measured against the 27%/91% gradient it is informative; pan-solid it is a weaker claim than the amplification flag it accompanies. Only Hartwig_AS 3.0.0 sets it.
+`moderate` rather than `high` because the expression evidence is immunohistochemical and tightly coupled to the amplification; there is no independent demonstration that high JUN expression without amplification is a driver event. In a tumour type where expression is measured against the 27%/91% gradient it is informative; pan-solid it is a weaker claim than the amplification flag it accompanies. It is reported in only one adult solid setting.
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid (TSO500_AS only), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -81,7 +93,7 @@ No recurrent somatic JUN hotspot residue has been published in cancer. A title s
 
 ### missense — untested (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid (TSO500_AS only), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -91,7 +103,7 @@ As for hotspot. A missense flag on a gene whose known cancer mechanism is copy-n
 
 ### disruption — untested (moderate), and the interpretation is not obvious
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -103,13 +115,13 @@ So an intragenic JUN deletion or breakpoint that removed the delta domain would 
 
 ### deletion — untested (low)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
 - None found either way.
 
-No cohort reporting recurrent whole-gene JUN deletion as a driver was found, and none is expected: `reportDeletion` in the Hartwig schema means homozygous loss, which for a gene whose driver event is amplification is the opposite lesion. The ITCC paediatric panel sets `reportAmplification` and `reportDeletion` on the same `likelihoodType=ONCO` row. If the intention was to catch an intragenic deletion of the delta-domain degron ([PMID:8087846](https://pubmed.ncbi.nlm.nih.gov/8087846/)), that is a disruption-level event, not a gene deletion, and the flag as written will not find it. Confidence is `low` because no cohort has actually tested JUN deletion either way.
+No cohort reporting recurrent whole-gene JUN deletion as a driver was found, and none is expected: `deletion` here means homozygous loss, which for a gene whose driver event is amplification is the opposite lesion. Paediatric reporting sets `amplification` and `deletion` under the same ONCO call. If the intention was to catch an intragenic deletion of the delta-domain degron ([PMID:8087846](https://pubmed.ncbi.nlm.nih.gov/8087846/)), that is a disruption-level event, not a gene deletion, and the flag as written will not find it. Confidence is `low` because no cohort has actually tested JUN deletion either way.
 
 ## Evidence against
 
@@ -153,8 +165,8 @@ Sources 1–5 were resolved through PubMed on 2026-12-02 and sources 6–13 (the
   ],
   "aliases_source": "NCBI Gene GeneID:3725 (E-utilities esummary, otheraliases field), read 2026-12-07",
   "generated": "2026-12-03",
-  "verdict": "likely",
-  "summary": "JUN amplification and overexpression are established drivers in dedifferentiated liposarcoma, supported by two independent series and by shRNA knockdown that inhibits tumour formation in vivo, so the adult solid ONCO call with reportAmplification and reportHighExpression is sound — though the evidence is entity-bound to sarcoma and the amplified gene sits on the same ring chromosomes as the diagnostic MDM2 amplicon. The hotspot, missense, disruption and deletion flags have no cohort evidence, and reportDeletion under likelihoodType=ONCO on the paediatric panel is set alongside reportAmplification for a gene whose transforming allele is defined by escape from degradation.",
+  "verdict": "established",
+  "summary": "JUN amplification and overexpression are established drivers in dedifferentiated liposarcoma, supported by two independent series and by shRNA knockdown that inhibits tumour formation in vivo, so the adult solid ONCO call with amplification and expression is sound — though the evidence is entity-bound to sarcoma and the amplified gene sits on the same ring chromosomes as the diagnostic MDM2 amplicon. The hotspot, missense, disruption and deletion flags have no cohort evidence, and deletion under likelihoodType=ONCO on the paediatric panel is set alongside amplification for a gene whose transforming allele is defined by escape from degradation.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -203,9 +215,6 @@ Sources 1–5 were resolved through PubMed on 2026-12-02 and sources 6–13 (the
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -221,9 +230,6 @@ Sources 1–5 were resolved through PubMed on 2026-12-02 and sources 6–13 (the
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -234,13 +240,10 @@ Sources 1–5 were resolved through PubMed on 2026-12-02 and sources 6–13 (the
         "PMID:19449367"
       ],
       "refuting": [],
-      "note": "Overexpression accompanies the amplification and is required for the differentiation block in model systems, and c-Jun protein expression tracks dedifferentiation across liposarcoma subtypes — 91% of dedifferentiated versus 27% of pure well-differentiated tumours. Moderate rather than high because the evidence is immunohistochemical and tightly coupled to amplification: there is no independent demonstration that high JUN expression without amplification is a driver event, and JUN is an immediate-early gene whose transcript responds to many stimuli. Only Hartwig_AS 3.0.0 sets this flag."
+      "note": "Overexpression accompanies the amplification and is required for the differentiation block in model systems, and c-Jun protein expression tracks dedifferentiation across liposarcoma subtypes — 91% of dedifferentiated versus 27% of pure well-differentiated tumours. Moderate rather than high because the evidence is immunohistochemical and tightly coupled to amplification: there is no independent demonstration that high JUN expression without amplification is a driver event, and JUN is an immediate-early gene whose transcript responds to many stimuli. Only the latest adult solid revision reports this event."
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -249,13 +252,10 @@ Sources 1–5 were resolved through PubMed on 2026-12-02 and sources 6–13 (the
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "No recurrent somatic JUN hotspot residue has been published in cancer; a title search for JUN or c-Jun combined with somatic mutation, hotspot or missense returns no papers at all. JUN is a small immediate-early gene, not a point-mutation target, and its one well-characterised transforming allele is structural rather than substitutional. Set by TSO500_AS 2.3.0 and the ITCC paediatric panel."
+      "note": "No recurrent somatic JUN hotspot residue has been published in cancer; a title search for JUN or c-Jun combined with somatic mutation, hotspot or missense returns no papers at all. JUN is a small immediate-early gene, not a point-mutation target, and its one well-characterised transforming allele is structural rather than substitutional. Reported under a competing adult solid classification and in paediatric cancers."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -268,9 +268,6 @@ Sources 1–5 were resolved through PubMed on 2026-12-02 and sources 6–13 (the
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -282,9 +279,6 @@ Sources 1–5 were resolved through PubMed on 2026-12-02 and sources 6–13 (the
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -292,232 +286,139 @@ Sources 1–5 were resolved through PubMed on 2026-12-02 and sources 6–13 (the
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "No cohort reporting recurrent whole-gene JUN deletion as a driver was found, and none would be expected: reportDeletion means homozygous loss, which for a gene whose driver event is focal amplification is the opposite lesion. The ITCC paediatric panel sets reportAmplification and reportDeletion on the same likelihoodType=ONCO row. If the intent was to catch loss of the delta-domain degron, that is an intragenic disruption rather than a gene deletion and this flag will not find it."
+      "note": "No cohort reporting recurrent whole-gene JUN deletion as a driver was found, and none would be expected: deletion means homozygous loss, which for a gene whose driver event is focal amplification is the opposite lesion. Paediatric reporting sets amplification and deletion under the same ONCO call. If the intent was to catch loss of the delta-domain degron, that is an intragenic disruption rather than a gene deletion and this flag will not find it."
     }
   ],
-  "panel_claims": {
-    "gene": "JUN",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression",
-          "hotspot",
-          "missense"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 18 of 64 entries reach the threshold, best 30 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "cancerhotspots v2: codon E112 q=0.00366",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:17418412",

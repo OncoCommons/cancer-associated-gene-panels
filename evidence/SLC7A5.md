@@ -15,16 +15,7 @@ cells. **The single most important caveat: this is a drug target and a
 dependency, and the panel is flagging copy-number events that the field has
 never reported.**
 
-**Verdict:** `emerging` · **Reviewed:** 2026-12-04 · **Panels listing it:** 5
-
-## Panel claims
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| adult_solid | Hartwig_AS #v2.0.0, #v2.2.0, #v2.3.0, #v3.0.0 | ONCO | amplification; expression (3.0.0 only) |
-| paediatric | ITCC_PEAD #v1.0.0 | ONCO | amplification, deletion |
-
-The panels agree on class. They disagree with the literature on event type.
+**Verdict:** `emerging` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -47,6 +38,29 @@ or expression.
 | `SLC7A5 AND (amplification OR copy number) AND cancer` (bare symbol) | 7 hits, **none reporting SLC7A5 amplification as a driver — checked, empty.** |
 | `SLC7A5 AND (autism OR microcephaly) AND brain` (bare) | 11 hits; this is the step that found the human loss-of-function phenotype (PMID:27912058). The bare-symbol search matters here because PubMed maps `slc7a5` through both a supplementary concept and the `large neutral amino acid transporter 1` MeSH term. |
 | `4F2LC`, `D16S469E`, `E16`, `MPE16` | Checked, empty: `D16S469E` and `MPE16` are historical locus/clone names with no cancer literature, `E16` and `4F2LC` are too generic or unused to return distinct results. |
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 2 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -83,7 +97,7 @@ evidence of a SLC7A5 driver lesion.
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting** — none. **Refuting** — none.
 
@@ -98,7 +112,7 @@ different kind of event from the one this flag detects.
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -117,7 +131,7 @@ expression an oncogenic *driver event*.
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting** — none found.
 
@@ -207,9 +221,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -222,9 +233,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -240,9 +248,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -256,166 +261,136 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
       "note": "Wrong sign, and the human evidence is paediatric. Children with deleterious homozygous SLC7A5 mutations have autistic traits and motor delay, and endothelial Slc7a5 deletion in mice gives an abnormal brain amino-acid profile and severe neurological abnormalities (PMID:27912058) — the phenotype of losing this gene in a child is a neurodevelopmental syndrome, not a tumour. Independently, removing LAT1 function pharmacologically kills paediatric medulloblastoma cells (PMID:30784173), so reporting SLC7A5 deletion as a driver event in an ONCO-classed gene would flag the anti-tumour direction."
     }
   ],
-  "panel_claims": {
-    "gene": "SLC7A5",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 2 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:32410110",

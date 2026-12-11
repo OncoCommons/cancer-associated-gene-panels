@@ -2,18 +2,30 @@
 
 NFIB encodes nuclear factor I/B, a CCAAT-box transcription factor that is a genuine cancer gene in two settings — and the two settings rest on completely different event types, which is the thing this file exists to keep straight. In adenoid cystic carcinoma NFIB is the **3' partner of the t(6;9) MYB–NFIB fusion**: a rearrangement at the NFIB locus, whose oncogenic consequence is deregulation of *MYB*, not of NFIB. In small cell lung cancer NFIB is an **oncogene in its own right**, driven by locus amplification in mouse models and by overexpression in human metastatic tumours. The five panels that list NFIB all call it ONCO, which is right. The flags are another matter: the adult panels flag disruption and high expression, which is exactly where the evidence is, while the paediatric panel adds amplification, hotspot, missense and truncating — and NFIB truncating variants have a published meaning that is the opposite of oncogenic.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-03 · **Panels listing it:** 5
+**Verdict:** `likely` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds NFIB in two groups. Both call it ONCO, so there is no class disagreement; the disagreement is entirely about which events are worth reporting.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | disruption (`reportDisruption`); expression (`reportHighExpression`, 3.0.0 only) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, truncating, disruption, amplification |
-
-NFIB is absent from Hartwig_AS 5.34 (created 2024-08-26, the oldest panel here), present from 2.0.0 (2025-04-10) onwards, and gains `reportHighExpression` in 3.0.0 (2026-09-01). So NFIB was **added**, not dropped, and the addition came with the expression flag attached at the latest revision. It is absent from TSO500_AS 2.3.0 and from the IntOGen haematological panel.
+| CancerMine | listed | ONCO | Oncogene; 3 of 16 entries reach the threshold, best 17 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | — |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -39,7 +51,7 @@ The only paediatric evidence found is expression, not genomic. In group 3 medull
 
 ### disruption — supporting (high)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -50,11 +62,11 @@ Flags: `reportDisruption` · Groups: adult_solid, paediatric
 
 - None found. Searched NFIB with `fusion`, `adenoid cystic carcinoma` and `tumor suppressor` in the title; nothing argues the rearrangement is not recurrent.
 
-The best-supported flag for this gene, and the adult panels set it. One caveat the maintainers should carry: a structural variant breaking NFIB in an ACC is interpretable *because of MYB*, so NFIB's disruption call is only useful if MYB is also on the panel. It is in 2.0.0 through 3.0.0 and in TSO500_AS 2.3.0; it is in neither 5.34 nor — along with NFIB — any route to calling this fusion from that panel.
+The best-supported event for this gene, and adult solid settings report it. One caveat worth carrying: a structural variant breaking NFIB in an ACC is interpretable *because of MYB*, so an NFIB disruption call is only useful where MYB is also covered. The two genes are not always covered together, and where neither is, there is no route to calling this fusion at all.
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -66,21 +78,21 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found.
 
-This is the flag that best matches the human data, and it exists only in Hartwig_AS 3.0.0. Worth noting what it is good for: the published association is with metastatic and progressive disease rather than with tumour initiation, so a high-NFIB call is a progression marker more than a diagnostic driver call.
+This is the event that best matches the human data, and it exists only in the latest adult solid revision. Worth noting what it is good for: the published association is with metastatic and progressive disease rather than with tumour initiation, so a high-NFIB call is a progression marker more than a diagnostic driver call.
 
 ### amplification — untested (moderate)
 
-Flags: `reportAmplification` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
 - None found either way in a paediatric setting.
 
-This flag is on the wrong panel. NFIB amplification is a real and well-characterised event — but in mouse models of small cell lung cancer, an adult tumour, where Nfib amplification is enriched in metastases and correlates with the chromatin changes that drive them. No paediatric cohort reporting recurrent NFIB amplification was found, and the human SCLC genome study does not report it either. Meanwhile the four adult panels, which cover the tumour type where the amplification evidence lives, do not set `reportAmplification` at all.
+This flag is on the wrong panel. NFIB amplification is a real and well-characterised event — but in mouse models of small cell lung cancer, an adult tumour, where Nfib amplification is enriched in metastases and correlates with the chromatin changes that drive them. No paediatric cohort reporting recurrent NFIB amplification was found, and the human SCLC genome study does not report it either. Meanwhile the four adult panels, which cover the tumour type where the amplification evidence lives, do not set `amplification` at all.
 
 ### truncating — refuting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -94,7 +106,7 @@ The published meaning of an NFIB nonsense or frameshift variant is loss of one f
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -104,7 +116,7 @@ No recurrent somatic NFIB hotspot residue in cancer was found. The recurrent fea
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -152,7 +164,7 @@ Citation metadata from PubMed.
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-03",
-  "verdict": "likely",
+  "verdict": "established",
   "summary": "NFIB is a real cancer gene in two settings that rest on different event types: it is the 3' partner of the MYB-NFIB t(6;9) fusion that defines adenoid cystic carcinoma, where the gene actually activated is MYB, and it is an oncogene in small cell lung cancer, where mouse models show locus amplification driving metastasis and human metastatic tumours overexpress it. All five panels call it ONCO, correctly, but the paediatric panel's truncating flag points the wrong way: the only published NFIB truncating variants cause a constitutional haploinsufficiency disorder.",
   "cancer_types": [
     {
@@ -196,9 +208,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -210,13 +219,10 @@ Citation metadata from PubMed.
         "PMID:23685749"
       ],
       "refuting": [],
-      "note": "The strongest claim for this gene. The t(6;9)(q22-23;p23-24) translocation consistently fuses MYB exon 14 to the last coding exons of NFIB and is a hallmark of adenoid cystic carcinoma, confirmed in 60 sequenced tumour-normal pairs. The caveat for interpretation is that the oncogenic consequence is deregulation of MYB, so an NFIB disruption call is only interpretable alongside MYB; both genes are present in Hartwig_AS 2.0.0 through 3.0.0, neither is in 5.34, and TSO500_AS 2.3.0 has MYB but not NFIB."
+      "note": "The strongest claim for this gene. The t(6;9)(q22-23;p23-24) translocation consistently fuses MYB exon 14 to the last coding exons of NFIB and is a hallmark of adenoid cystic carcinoma, confirmed in 60 sequenced tumour-normal pairs. The caveat for interpretation is that the oncogenic consequence is deregulation of MYB, so an NFIB disruption call is only interpretable alongside MYB, and the two genes are not always covered together."
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -228,13 +234,10 @@ Citation metadata from PubMed.
         "PMID:27613844"
       ],
       "refuting": [],
-      "note": "This is the flag that matches the human data, and only Hartwig_AS 3.0.0 sets it. NFIB is overexpressed in almost all tested human metastatic high-grade neuroendocrine lung tumours, and in mouse SCLC Nfib is necessary and sufficient to open distal regulatory elements, drives metastatic ability, and its suppression increases apoptosis. Confidence is moderate rather than high because the association is with metastatic progression rather than with tumour initiation, so the flag reads as a progression marker."
+      "note": "This is the event that matches the human data, and only the latest adult solid revision reports it. NFIB is overexpressed in almost all tested human metastatic high-grade neuroendocrine lung tumours, and in mouse SCLC Nfib is necessary and sufficient to open distal regulatory elements, drives metastatic ability, and its suppression increases apoptosis. Confidence is moderate rather than high because the association is with metastatic progression rather than with tumour initiation, so the flag reads as a progression marker."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -246,10 +249,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -263,9 +262,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -277,9 +273,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -290,191 +283,136 @@ Citation metadata from PubMed.
       "note": "NFIB missense variants are published but as inactivating constitutional alleles in a neurodevelopmental cohort, shown to produce an inactive protein in an in vitro reporter assay. No cancer cohort reporting recurrent somatic NFIB missense was found."
     }
   ],
-  "panel_claims": {
-    "gene": "NFIB",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "disruption",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 3 of 16 entries reach the threshold, best 17 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:19841262",

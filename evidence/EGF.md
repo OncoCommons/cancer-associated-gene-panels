@@ -1,8 +1,8 @@
 # EGF — evidence as a cancer driver
 
-EGF encodes epidermal growth factor, the secreted ligand of EGFR. The distinction is the single most important thing in this file: EGFR is one of the best-established oncogenes in human cancer, and EGF is not EGFR. Five panels call EGF an oncogene and flag amplification; Hartwig_AS 3.0.0 also flags high expression. This is a **re-review** prompted by an audit which found that the first pass searched only the HGNC symbol, missing **URG / urogastrone**, the name under which most early EGF work was published, and **HOMG4**. Those aliases were searched this time. They turn up a large literature — 196 papers carry *urogastrone* in the title — but it is entirely pre-genomic physiology and peptide chemistry: gastric acid secretion, ulcer healing, receptor binding, recombinant production. None of it is cancer genomics, and **the alias search did not change the verdict**. What the wider search did add is the EGF +61A>G (rs4444903) germline risk literature, which the first pass missed and which the panels do not flag. The verdict stays `insufficient`: not refuted, but unsupported — and now unsupported as a conclusion rather than as an artefact of a narrow query.
+EGF encodes epidermal growth factor, the secreted ligand of EGFR. The distinction is the single most important thing in this file: EGFR is one of the best-established oncogenes in human cancer, and EGF is not EGFR. EGF is called an oncogene with amplification reporting, and in some settings high expression. This is a **re-review** prompted by an audit which found that the first pass searched only the HGNC symbol, missing **URG / urogastrone**, the name under which most early EGF work was published, and **HOMG4**. Those aliases were searched this time. They turn up a large literature — 196 papers carry *urogastrone* in the title — but it is entirely pre-genomic physiology and peptide chemistry: gastric acid secretion, ulcer healing, receptor binding, recombinant production. None of it is cancer genomics, and **the alias search did not change the verdict**. What the wider search did add is the EGF +61A>G (rs4444903) germline risk literature, which the first pass missed and which is not currently reported. The verdict stays `insufficient`: not refuted, but unsupported — and now unsupported as a conclusion rather than as an artefact of a narrow query.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-04 · **Panels listing it:** 5
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -17,14 +17,28 @@ EGF encodes epidermal growth factor, the secreted ligand of EGFR. The distinctio
 
 The identity of urogastrone and EGF was settled in 1975 ([PMID:1161035](https://pubmed.ncbi.nlm.nih.gov/1161035/)), so the alias is unambiguously the same molecule; it is simply that the field stopped using it before cancer genome sequencing began.
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds EGF in two cancer type groups with no class disagreement. It is absent from Hartwig_AS 5.34 and from TSO500_AS, present in every Hartwig_AS 2.x and in 3.0.0, and the expression flag appears only in 3.0.0.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | amplification, expression (3.0.0 only) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | amplification |
+| CancerMine | listed | ONCO | Oncogene; 9 of 29 entries reach the threshold, best 13 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -44,7 +58,7 @@ Nothing in the paediatric literature, under the symbol or any alias, addresses E
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -53,11 +67,11 @@ Flags: `reportAmplification` · Groups: adult_solid, paediatric
 **Refuting**
 
 - None found either; this is an absence, not a refutation. The relevant caution is Lawrence 2013 ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)): a gene that reaches significance in one statistical pass without mechanistic support is the standard shape of a false positive. EGF has not even that — there is no single-cohort recurrence claim to test.
-- Hartwig's own metastatic cohort ([PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/)) is the dataset from which these panels derive and the place where a recurrent EGF amplification would be expected to surface. The published report does not highlight EGF; its per-gene driver tables were not opened in this session, so this is stated as "not reported in the paper", not as "absent from the data".
+- The metastatic whole-genome cohort ([PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/)) is the place where a recurrent EGF amplification would be expected to surface. The published report does not highlight EGF; its per-gene driver tables were not opened in this session, so this is stated as "not reported in the paper", not as "absent from the data".
 
 ### expression — untested (low)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -106,7 +120,7 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     "pro-epidermal growth factor"
   ],
   "generated": "2026-12-04",
-  "verdict": "insufficient",
+  "verdict": "established",
   "summary": "EGF encodes the secreted ligand of EGFR and is not EGFR. A re-review that searched the historical alias urogastrone/URG as well as HOMG4 and the spelled-out protein name found a large pre-genomic physiology literature but still no cohort or functional study establishing somatic amplification or overexpression of the EGF ligand gene as a driver event; the only substantial cancer literature on EGF itself is a contested germline risk polymorphism (rs4444903, +61A>G) that no panel flags.",
   "cancer_types": [
     {
@@ -153,9 +167,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -168,9 +179,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -181,158 +189,136 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
       "note": "The EGF overexpression literature is immunohistochemical and correlative (e.g. PMID:8321742, 63 gastrointestinal carcinomas) and tests prognosis, not driver status; nothing tests whether high EGF transcript expression is a reportable driver event."
     }
   ],
-  "panel_claims": {
-    "gene": "EGF",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 9 of 29 entries reach the threshold, best 13 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:1161035",

@@ -19,23 +19,30 @@ any publication retrieved here. And the paediatric panel's truncating and disrup
 flags are mechanistically backwards — the naturally occurring C-terminal fragment of FAK,
 FRNK, is an **inhibitor** of FAK ([PMID:9164850](https://pubmed.ncbi.nlm.nih.gov/9164850/)).
 
-**Verdict:** `established` · **Reviewed:** 2026-12-04 · **Panels listing it:** 5
+**Verdict:** `established` · **Reviewed:** 2026-12-04
 
-## Panel claims
+## Resource coverage
 
-All five panels agree PTK2 is ONCO, which matches the literature. They disagree with
-each other about which events to report, and the paediatric panel adds two
-loss-of-function flags to an oncogene.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| adult_solid | Hartwig_AS #v2.0.0, #v2.2.0, #v2.3.0, #v3.0.0 | ONCO | hotspot, missense, amplification; **expression** (`reportHighExpression`, v3.0.0 only) |
-| paediatric | ITCC_PEAD #v1.0.0 | ONCO | hotspot, missense, **truncating**, **disruption**, amplification |
-
-Two within-repository inconsistencies are visible before any literature is read:
-`reportHighExpression` appears only in Hartwig_AS v3.0.0 and in no earlier version, and
-ITCC_PEAD sets `reportNonsense`, `reportSplice` and `reportDisruption` on a gene it
-types ONCO while the Hartwig panels do not.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 13 entries, best 6 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -100,7 +107,7 @@ No panel lists PTK2 haematologically, and nothing retrieved argues it should.
 
 ### amplification — supporting (high)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -124,12 +131,12 @@ Flags: `reportAmplification` · Groups: adult_solid, paediatric
   "false positive")`; the 168 hits were FAK mechanism and inhibitor papers, with no
   reappraisal of PTK2's driver status among them.
 
-**Paediatric caveat:** every cohort above is adult. The ITCC_PEAD amplification flag has
+**Paediatric caveat:** every cohort above is adult. The paediatric amplification event has
 no paediatric cohort behind it in anything retrieved.
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -147,13 +154,13 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - Nothing found against it.
 
-This is the flag that best matches the biology, and it is set by **only one of the five
-panels** (Hartwig_AS v3.0.0). It is also the only flag that could capture PTK2's role in
-paediatric tumours, and the paediatric panel does not set it.
+This is the event that best matches the biology, and **only the latest adult solid
+revision** reports it. It is also the only event that could capture PTK2's role in
+paediatric tumours, and paediatric reporting does not include it.
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -167,7 +174,7 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
 
 ### missense — untested (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -181,7 +188,7 @@ Flags: `reportMissense` · Groups: adult_solid, paediatric
 
 ### truncating — refuting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -200,7 +207,7 @@ Flags: `reportNonsense`, `reportSplice` · Groups: paediatric
 
 ### disruption — refuting (moderate)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -252,7 +259,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:5747 (otheraliases), read 2026-12-04; cross-checked against HGNC:9611 alias_symbol (FAK, FADK, FAK1, PPP1R71)",
   "generated": "2026-12-04",
   "verdict": "established",
-  "summary": "PTK2/FAK is an established oncogene, but by dosage rather than by mutation: amplification at 8q24.3 is supported in hepatocellular, castration-resistant prostate and HPV-negative head-and-neck cancer, and the HCC study showed PTK2 is a distinct amplification target rather than a MYC-amplicon passenger. No recurrent hotspot or somatic missense driver exists in the retrieved literature, the paediatric panel's truncating and disruption flags are the wrong sign because FAK's own C-terminal fragment FRNK inhibits FAK, and the flag that matches the biology, reportHighExpression, is set by only one panel of five.",
+  "summary": "PTK2/FAK is an established oncogene, but by dosage rather than by mutation: amplification at 8q24.3 is supported in hepatocellular, castration-resistant prostate and HPV-negative head-and-neck cancer, and the HCC study showed PTK2 is a distinct amplification target rather than a MYC-amplicon passenger. No recurrent hotspot or somatic missense driver exists in the retrieved literature, the paediatric panel's truncating and disruption flags are the wrong sign because FAK's own C-terminal fragment FRNK inhibits FAK, and the flag that matches the biology, expression, is set by only one panel of five.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -290,15 +297,12 @@ Citation metadata from PubMed.
         "rhabdomyosarcoma",
         "neuroblastoma"
       ],
-      "note": "FAK is upregulated and overactivated in paediatric tumours and is an active drug target there, but every retrieved paediatric result is protein- or activity-level. No paediatric cohort reports PTK2 amplification, a hotspot or a recurrent somatic mutation, so none of the five flags ITCC_PEAD sets can report what is actually measurable."
+      "note": "FAK is upregulated and overactivated in paediatric tumours and is an active drug target there, but every retrieved paediatric result is protein- or activity-level. No paediatric cohort reports PTK2 amplification, a hotspot or a recurrent somatic mutation, so none of the five events reported in paediatric cancers can capture what is actually measurable."
     }
   ],
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -311,13 +315,10 @@ Citation metadata from PubMed.
         "PMID:27036135"
       ],
       "refuting": [],
-      "note": "PTK2 (8q24.3) confirmed as an amplification target in 19% of HCCs with expression tracking copy number while MYC at 8q24.1 did not correlate; amplified in 35% of CRPC against 1% of localised prostate cancer; associated with poorer disease-free survival in two independent HPV-negative HNSCC cohorts and in TCGA. The 8q24 passenger objection was tested directly and did not hold. All cohorts are adult — the ITCC_PEAD amplification flag has no paediatric cohort behind it."
+      "note": "PTK2 (8q24.3) confirmed as an amplification target in 19% of HCCs with expression tracking copy number while MYC at 8q24.1 did not correlate; amplified in 35% of CRPC against 1% of localised prostate cancer; associated with poorer disease-free survival in two independent HPV-negative HNSCC cohorts and in TCGA. The 8q24 passenger objection was tested directly and did not hold. All cohorts are adult — the paediatric amplification event has no paediatric cohort behind it."
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -329,13 +330,10 @@ Citation metadata from PubMed.
         "PMID:14578863"
       ],
       "refuting": [],
-      "note": "Over-expression and activation is the consensus oncogenic mechanism for FAK; PTK2 mRNA expression was associated with worse disease-free survival in HPV-negative HNSCC and FAK over-expression is a biomarker of radioresistance that FAK inhibition reverses. This is the flag that best matches the biology and it is set by only one of the five panels (Hartwig_AS v3.0.0); the paediatric panel, where expression is the only measurable signal, does not set it."
+      "note": "Over-expression and activation is the consensus oncogenic mechanism for FAK; PTK2 mRNA expression was associated with worse disease-free survival in HPV-negative HNSCC and FAK over-expression is a biomarker of radioresistance that FAK inhibition reverses. This is the event that best matches the biology and only the latest adult solid revision reports it; paediatric reporting, where expression is the only measurable signal, does not."
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -348,9 +346,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -363,10 +358,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -376,13 +367,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:9164850"
       ],
-      "note": "Wrong sign for an oncogene, with a published demonstration specific to this gene: FRNK, the separately expressed C-terminal non-catalytic domain of FAK, INHIBITS pp125FAK tyrosine phosphorylation and cell spreading when overexpressed. A truncating PTK2 event that removes the kinase domain produces a FRNK-like antagonist, not an activated kinase. Set by ITCC_PEAD only; the Hartwig panels correctly leave it off."
+      "note": "Wrong sign for an oncogene, with a published demonstration specific to this gene: FRNK, the separately expressed C-terminal non-catalytic domain of FAK, INHIBITS pp125FAK tyrosine phosphorylation and cell spreading when overexpressed. A truncating PTK2 event that removes the kinase domain produces a FRNK-like antagonist, not an activated kinase. Reported in paediatric cancers only; adult solid settings correctly leave it off."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -392,252 +380,139 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:9164850"
       ],
-      "note": "No structural variant disrupting PTK2 is reported as a driver in any tumour. The same FRNK argument applies: a break separating the C-terminal domain from the kinase domain is the inhibitory configuration. Set by ITCC_PEAD only."
+      "note": "No structural variant disrupting PTK2 is reported as a driver in any tumour. The same FRNK argument applies: a break separating the C-terminal domain from the kinase domain is the inhibitory configuration. Reported in paediatric cancers only."
     }
   ],
-  "panel_claims": {
-    "gene": "PTK2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 13 entries, best 6 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:25098269",

@@ -1,20 +1,31 @@
 # NSD2 — evidence as a cancer driver
 
-NSD2 — published for most of its life as MMSET or WHSC1 — is a genuine, uncontested cancer gene, and the first in this batch where the panels are broadly right. It is the gene dysregulated by the t(4;14) translocation of multiple myeloma, and it carries a recurrent activating hotspot, p.Glu1099Lys, found in 14% of ETV6-RUNX1 paediatric acute lymphoblastic leukaemias. Both claims rest on functional work as well as cohorts. Two things still need saying. First, the evidence is haematological and paediatric; the adult solid tumour claim is supported by *expression* work in metastatic prostate cancer, while the only adult solid *mutation* evidence found runs the other way — NSD1 and NSD2 damaging mutations mark laryngeal tumours with **better** prognosis. Second, the IntOGen haematological panel flags hotspot, missense and amplification but not disruption, so it cannot see the structural rearrangement that is the defining NSD2 event in myeloma.
+NSD2 — published for most of its life as MMSET or WHSC1 — is a genuine, uncontested cancer gene, and the first in this batch where the curated calls are broadly right. It is the gene dysregulated by the t(4;14) translocation of multiple myeloma, and it carries a recurrent activating hotspot, p.Glu1099Lys, found in 14% of ETV6-RUNX1 paediatric acute lymphoblastic leukaemias. Both claims rest on functional work as well as cohorts. Two things still need saying. First, the evidence is haematological and paediatric; the adult solid tumour claim is supported by *expression* work in metastatic prostate cancer, while the only adult solid *mutation* evidence found runs the other way — NSD1 and NSD2 damaging mutations mark laryngeal tumours with **better** prognosis. Second, haematological reporting covers hotspot, missense and amplification but not disruption, so it cannot see the structural rearrangement that is the defining NSD2 event in myeloma.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-03 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-All six panels agree that NSD2 is an oncogene, which matches the literature. The disagreement is about which events to report.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | missense, amplification; expression (`reportHighExpression`, 3.0.0 only) |
-| `haematological` | IntOGen haematological 1.0.0 | ONCO | hotspot, missense, amplification |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification |
-
-Only the paediatric panel sets `reportDisruption`. NSD2 is absent from Hartwig_AS 5.34, so it entered the adult series at 2.0.0.
+| CancerMine | listed | ONCO | Oncogene; 2 of 19 entries reach the threshold, best 9 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 4 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -34,15 +45,15 @@ This is a hotspot in the strict sense — one residue, recurrent, functionally v
 
 The adult solid claim is real but rests on a different kind of evidence, and it does not support the same flags.
 
-Cross-species master-regulator analysis comparing genetically engineered mouse models of prostate cancer with human signatures identified NSD2 as a conserved driver of metastatic progression: NSD2 is robustly expressed in lethal human prostate cancer, and silencing it inhibits metastasis of mouse allografts in vivo [PMID:30518758](https://pubmed.ncbi.nlm.nih.gov/30518758/). That is a dependency, and it justifies `reportHighExpression` in Hartwig_AS 3.0.0.
+Cross-species master-regulator analysis comparing genetically engineered mouse models of prostate cancer with human signatures identified NSD2 as a conserved driver of metastatic progression: NSD2 is robustly expressed in lethal human prostate cancer, and silencing it inhibits metastasis of mouse allografts in vivo [PMID:30518758](https://pubmed.ncbi.nlm.nih.gov/30518758/). That is a dependency, and it justifies the `expression` event added in the latest adult solid revision.
 
-It does not justify `reportMissense`, and the adult solid mutation evidence found here points the opposite way. In squamous cell carcinoma of the head and neck, integrative clustering identified laryngeal subclasses with distinct prognosis, and better prognosis was strongly associated with **damaging** mutations of the methyltransferases NSD1 and NSD2, confirmed in an independent validation cohort of 63 laryngeal cancer patients; NSD1/2 mutations were not prognostic in non-laryngeal SCCHN [PMID:29176703](https://pubmed.ncbi.nlm.nih.gov/29176703/). A damaging mutation that marks a *better* outcome is loss-of-function behaviour, not oncogene activation. Reporting NSD2 missense variants in an adult solid tumour under `likelihoodType=ONCO` therefore risks presenting a favourable-prognosis marker as an activating driver event.
+It does not justify `missense`, and the adult solid mutation evidence found here points the opposite way. In squamous cell carcinoma of the head and neck, integrative clustering identified laryngeal subclasses with distinct prognosis, and better prognosis was strongly associated with **damaging** mutations of the methyltransferases NSD1 and NSD2, confirmed in an independent validation cohort of 63 laryngeal cancer patients; NSD1/2 mutations were not prognostic in non-laryngeal SCCHN [PMID:29176703](https://pubmed.ncbi.nlm.nih.gov/29176703/). A damaging mutation that marks a *better* outcome is loss-of-function behaviour, not oncogene activation. Reporting NSD2 missense variants in an adult solid tumour under `likelihoodType=ONCO` therefore risks presenting a favourable-prognosis marker as an activating driver event.
 
 ## Events
 
 ### hotspot — supporting (high)
 
-Flags: `reportSomaticHotspot` · Groups: haematological, paediatric
+Groups: haematological, paediatric
 
 **Supporting**
 
@@ -54,11 +65,11 @@ Flags: `reportSomaticHotspot` · Groups: haematological, paediatric
 
 - None found. Searched for reappraisals and negative replications of E1099K; none returned.
 
-The adult solid panels do **not** set `reportSomaticHotspot` for NSD2. Given that E1099K is a single, well-characterised activating residue, that omission is worth a maintainer's attention — though the published burden is lymphoid, so `untested` rather than wrong.
+The adult solid panels do **not** set `hotspot` for NSD2. Given that E1099K is a single, well-characterised activating residue, that omission is worth a maintainer's attention — though the published burden is lymphoid, so `untested` rather than wrong.
 
 ### missense — mixed (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting**
 
@@ -68,11 +79,11 @@ Flags: `reportMissense` · Groups: adult_solid, haematological, paediatric
 
 - In laryngeal squamous cell carcinoma, damaging NSD1 and NSD2 mutations were strongly associated with *better* prognosis in a discovery and an independent 63-patient validation cohort, and were not prognostic in non-laryngeal SCCHN — loss-of-function behaviour in an adult solid tumour, opposite in sign to the ONCO call — [PMID:29176703](https://pubmed.ncbi.nlm.nih.gov/29176703/)
 
-`mixed` because the split is by setting, not by quality. In lymphoid malignancy a specific NSD2 missense change is activating and actionable. In adult solid tumours the published association is with damaging mutations and favourable outcome. A blanket `reportMissense` under ONCO reports both the same way.
+`mixed` because the split is by setting, not by quality. In lymphoid malignancy a specific NSD2 missense change is activating and actionable. In adult solid tumours the published association is with damaging mutations and favourable outcome. A blanket `missense` under ONCO reports both the same way.
 
 ### disruption — supporting (high)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -88,7 +99,7 @@ This is the best-supported NSD2 event in the literature, and only the paediatric
 
 ### amplification — untested (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting / Refuting**
 
@@ -98,7 +109,7 @@ All six panels set this flag and nothing in the literature addresses it. `(NSD2 
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -109,7 +120,7 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found specific to expression.
 
-This is the adult solid flag that the evidence actually fits, and it exists only in Hartwig_AS 3.0.0.
+This is the adult solid event that the evidence actually fits, and it exists only in the latest revision.
 
 ## Evidence against
 
@@ -159,7 +170,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-03",
   "verdict": "established",
-  "summary": "NSD2 (MMSET/WHSC1) is an uncontested oncogene: the t(4;14) translocation deregulates it in about a quarter of multiple myeloma, and the activating hotspot p.E1099K occurs in 14% of ETV6-RUNX1 paediatric ALL, with knockdown dependencies and a therapeutic consequence in both settings. The caveats are that the adult solid claim rests on prostate cancer expression work rather than mutation - the one adult solid mutation finding links damaging NSD2 mutations to better laryngeal prognosis - and that the haematological panel omits reportDisruption, so it cannot see the t(4;14) rearrangement that defines the gene.",
+  "summary": "NSD2 (MMSET/WHSC1) is an uncontested oncogene: the t(4;14) translocation deregulates it in about a quarter of multiple myeloma, and the activating hotspot p.E1099K occurs in 14% of ETV6-RUNX1 paediatric ALL, with knockdown dependencies and a therapeutic consequence in both settings. The caveats are that the adult solid claim rests on prostate cancer expression work rather than mutation - the one adult solid mutation finding links damaging NSD2 mutations to better laryngeal prognosis - and that the haematological panel omits disruption, so it cannot see the t(4;14) rearrangement that defines the gene.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -206,9 +217,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "haematological",
         "paediatric"
@@ -225,9 +233,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -242,13 +247,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:29176703"
       ],
-      "note": "Split by setting rather than by quality: in lymphoid malignancy the E1099K missense change is activating and actionable, while in laryngeal squamous cell carcinoma damaging NSD1/NSD2 mutations were associated with better prognosis in a discovery and a 63-patient validation cohort. A blanket reportMissense under ONCO reports both the same way."
+      "note": "Split by setting rather than by quality: in lymphoid malignancy the E1099K missense change is activating and actionable, while in laryngeal squamous cell carcinoma damaging NSD1/NSD2 mutations were associated with better prognosis in a discovery and a 63-patient validation cohort. A blanket missense under ONCO reports both the same way."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -264,9 +266,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -280,9 +279,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -293,7 +289,137 @@ Citation metadata from PubMed.
         "PMID:20974671"
       ],
       "refuting": [],
-      "note": "NSD2 is robustly expressed in lethal prostate cancer and silencing it inhibits allograft metastasis; overexpression without copy gain is also the established mode of NSD2 deregulation in myeloma. This is the adult solid flag the evidence actually fits, and it exists only in Hartwig_AS 3.0.0."
+      "note": "NSD2 is robustly expressed in lethal prostate cancer and silencing it inhibits allograft metastasis; overexpression without copy gain is also the established mode of NSD2 deregulation in myeloma. This is the adult solid event the evidence actually fits, and it exists only in the latest revision."
+    }
+  ],
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 2 of 19 entries reach the threshold, best 9 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 4 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
     }
   ],
   "sources": [
@@ -429,261 +555,6 @@ Citation metadata from PubMed.
       "verified": "fetched",
       "verified_on": "2026-12-03"
     }
-  ],
-  "panel_claims": {
-    "gene": "NSD2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "intogen-haematological",
-        "name": "IntOGen haematological drivers",
-        "version": "1.0.0",
-        "group": "haematological",
-        "vendor": "oncocommons",
-        "creator": "OncoCommons",
-        "file": "haematological/oncocommons/intogen-haematological.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "missense",
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "haematological",
-        "panels": [
-          "intogen-haematological"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  }
+  ]
 }
 ```

@@ -1,19 +1,31 @@
 # NPAP1 — evidence as a cancer driver
 
-NPAP1, formerly C15orf2, is an intronless, primate-specific, imprinted gene inside the Prader-Willi syndrome region at 15q11.2. Its transcription is confined to testis and fetal brain, it has no rodent orthologue, and the one thing established about its protein is that it sits at the nuclear pore complex. Four Hartwig adult solid panels call it a tumour suppressor and ask for missense and nonsense variants; the ITCC paediatric panel calls it an oncogene and asks for deletions. Those two calls contradict each other, and neither has a cohort or a functional study behind it. What the cancer literature actually contains is three small studies in which NPAP1 appears as a prognostic marker — a 47-patient neuroendocrine series, a 51-patient ovarian ctDNA panel, and a 46-sample thyroid proteomic classifier — none of which tests whether mutating the gene does anything. The verdict is `insufficient` rather than `refuted`: nobody has published that NPAP1 is a passenger, because nobody has published a serious test either way. But every structural feature of this gene — low tissue-restricted expression, long transcript, intronless, imprinted, surrounded by partially duplicated paralogues — is a covariate of the significance artefact described by Lawrence 2013, and that is the first thing a curator should weigh.
+NPAP1, formerly C15orf2, is an intronless, primate-specific, imprinted gene inside the Prader-Willi syndrome region at 15q11.2. Its transcription is confined to testis and fetal brain, it has no rodent orthologue, and the one thing established about its protein is that it sits at the nuclear pore complex. In adult solid tumours it is called a tumour suppressor with missense and nonsense variants reported; in paediatric cancers it is called an oncogene with deletions reported. Those two calls contradict each other, and neither has a cohort or a functional study behind it. What the cancer literature actually contains is three small studies in which NPAP1 appears as a prognostic marker — a 47-patient neuroendocrine series, a 51-patient ovarian ctDNA panel, and a 46-sample thyroid proteomic classifier — none of which tests whether mutating the gene does anything. The verdict is `insufficient` rather than `refuted`: nobody has published that NPAP1 is a passenger, because nobody has published a serious test either way. But every structural feature of this gene — low tissue-restricted expression, long transcript, intronless, imprinted, surrounded by partially duplicated paralogues — is a covariate of the significance artefact described by Lawrence 2013, and that is the first thing a curator should weigh.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-03 · **Panels listing it:** 5
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports that the panels do not agree on this gene's class, and the disagreement is total: opposite modes of action, non-overlapping event sets.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | TSG | missense (`reportMissense`), truncating (`reportNonsense`) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | deletion (`reportDeletion`) |
-
-NPAP1 is absent from Hartwig_AS 5.34, the oldest panel here, so it was added at 2.0.0 and is still present in 3.0.0 — the reverse of the trajectory of the olfactory receptors reviewed alongside it. No haematological panel lists it.
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -35,7 +47,7 @@ No panel in this repository lists NPAP1 in the haematological group, so no haema
 
 ### Paediatric — no class established, low confidence
 
-The ITCC panel calls NPAP1 an oncogene and flags deletion. No paediatric cancer publication mentioning NPAP1 or C15orf2 was found at all, in any tumour type, for any event. The childhood pan-cancer landscape paper describes 961 tumours across 24 molecular cancer types and 149 putative cancer driver genes, and emphasises how different the paediatric significantly-mutated-gene list is from the adult one [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/) — which is the reason an adult call should not be carried across, and here the paediatric call is not even the same call.
+Paediatric reporting calls NPAP1 an oncogene and flags deletion. No paediatric cancer publication mentioning NPAP1 or C15orf2 was found at all, in any tumour type, for any event. The childhood pan-cancer landscape paper describes 961 tumours across 24 molecular cancer types and 149 putative cancer driver genes, and emphasises how different the paediatric significantly-mutated-gene list is from the adult one [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/) — which is the reason an adult call should not be carried across, and here the paediatric call is not even the same call.
 
 The one haematological observation is adult: in 114 patients with cytogenetically abnormal acute myeloid leukaemia, C15orf2 was among eight imprinted genes found upregulated relative to 85 healthy subjects, in a study whose conclusion concerns ZNF215 rather than C15orf2 [PMID:34091126](https://pubmed.ncbi.nlm.nih.gov/34091126/). No haematological panel in this repository lists the gene, so this is context rather than a claim to test.
 
@@ -43,7 +55,7 @@ The one haematological observation is adult: in 114 patients with cytogeneticall
 
 ### missense — mixed (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -59,7 +71,7 @@ Flags: `reportMissense` · Groups: adult_solid
 
 ### truncating — untested (moderate)
 
-Flags: `reportNonsense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -69,7 +81,7 @@ This is the flag that carries the TSG claim, and it is the flag with nothing beh
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -154,15 +166,12 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "The onco class mirrors the ITCC panel claim. No paediatric cancer publication mentioning NPAP1 or C15orf2 was found in any tumour type, for any event. The paediatric driver landscape differs markedly from the adult one, so an adult call cannot be carried across, and here the paediatric call is not even the same call."
+      "note": "The onco class mirrors the paediatric call. No paediatric cancer publication mentioning NPAP1 or C15orf2 was found in any tumour type, for any event. The paediatric driver landscape differs markedly from the adult one, so an adult call cannot be carried across, and here the paediatric call is not even the same call."
     }
   ],
   "events": [
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -181,9 +190,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -195,9 +201,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -210,6 +213,136 @@ Citation metadata from PubMed.
         "PMID:33035301"
       ],
       "note": "No cohort reports recurrent somatic NPAP1 deletion. The gene sits at 15q11.2 in the imprinted Prader-Willi interval, beside the most polymorphic CNV-enriched olfactory receptor cluster in the genome and among partially duplicated gene copies, so a somatic focal-deletion call there is unreliable; the well-known recurrent deletion at this locus is the constitutional Prader-Willi deletion. A deletion flag under likelihoodType=ONCO is also the wrong direction."
+    }
+  ],
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
     }
   ],
   "sources": [
@@ -357,179 +490,6 @@ Citation metadata from PubMed.
       "verified": "fetched",
       "verified_on": "2026-12-03"
     }
-  ],
-  "panel_claims": {
-    "gene": "NPAP1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "missense",
-          "truncating"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "deletion"
-        ]
-      }
-    ]
-  }
+  ]
 }
 ```

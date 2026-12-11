@@ -1,20 +1,31 @@
 # MAPK1 — evidence as a cancer driver
 
-MAPK1 encodes ERK2, the terminal kinase of the RAS–RAF–MEK–ERK cascade and the effector through which most RAS and RAF oncogenes do their work. Being a core signalling node is not the same as being a driver gene, and MAPK1's own driver status rests on a short and specific list: recurrent E322K substitutions in 8% of cervical squamous cell carcinomas, the neighbouring D321N, and acquired ERK2 mutations and amplification that confer resistance to MAPK-pathway inhibitors. Both recurrent residues sit in the common docking (CD) site — the surface through which DUSP phosphatases dock to switch ERK2 off — so the driver mechanism is **loss of a negative regulatory interaction producing a hyperactive kinase**. That makes the panels' ONCO call correct, and makes it worth stating explicitly, because the same shape of evidence has been read backwards for other genes. The caveat to put first is that the field's own comprehensive mutational scan found gain- and loss-of-function ERK2 mutants clustered in the *same* domains, and concluded that mutational frequency alone cannot identify functionally impactful mutants — so `reportMissense`, which reports any missense, is on much weaker ground than `reportSomaticHotspot`.
+MAPK1 encodes ERK2, the terminal kinase of the RAS–RAF–MEK–ERK cascade and the effector through which most RAS and RAF oncogenes do their work. Being a core signalling node is not the same as being a driver gene, and MAPK1's own driver status rests on a short and specific list: recurrent E322K substitutions in 8% of cervical squamous cell carcinomas, the neighbouring D321N, and acquired ERK2 mutations and amplification that confer resistance to MAPK-pathway inhibitors. Both recurrent residues sit in the common docking (CD) site — the surface through which DUSP phosphatases dock to switch ERK2 off — so the driver mechanism is **loss of a negative regulatory interaction producing a hyperactive kinase**. That makes the panels' ONCO call correct, and makes it worth stating explicitly, because the same shape of evidence has been read backwards for other genes. The caveat to put first is that the field's own comprehensive mutational scan found gain- and loss-of-function ERK2 mutants clustered in the *same* domains, and concluded that mutational frequency alone cannot identify functionally impactful mutants — so `missense`, which reports any missense, is on much weaker ground than `hotspot`.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-03 · **Panels listing it:** 4
+**Verdict:** `likely` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports unanimous agreement on class across all three cancer type groups — ONCO everywhere — with the flag set varying.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 3.0.0, TSO500_AS 2.3.0 | ONCO | hotspot, missense, amplification, expression (3.0.0 only) |
-| `haematological` | IntOGen haematological 1.0.0 | ONCO | hotspot, missense, amplification |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification |
-
-MAPK1 is present only in Hartwig_AS 3.0.0 among the Hartwig adult solid versions — absent from 2.0.0, 2.2.0, 2.3.0 and 5.34 — so it was added at 3.0.0 and dropped again by 5.34. No panel sets a germline flag, which is correct: no germline MAPK1 cancer predisposition has been reported, and the published germline MAPK-pathway syndromes involve other nodes.
+| CancerMine | listed | ONCO | Oncogene; 12 of 37 entries reach the threshold, best 7 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 2 Canonical Cancer Driver row(s) across 7 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | listed | — | cancerhotspots v2: codon E322 q=2.78e-30; CIViC: 1 evidence locus/loci (p.E322) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -32,7 +43,7 @@ Confidence `moderate`: one strong cohort, a worked mechanism, and a therapeutic 
 
 ### Haematological — ONCO (low confidence)
 
-The IntOGen haematological panel's ONCO call is a statistical inference, and no haematological cohort establishing MAPK1 as a driver was found. The nearest real evidence is in the histiocytic neoplasms, which are clonal haematopoietic disorders: a case of atypical, aggressive disseminated juvenile xanthogranuloma carried a novel MAPK1 mutation producing constitutive ERK activation that was resistant to BRAF and MEK inhibitors but susceptible to an ERK inhibitor ([PMID:28512266](https://pubmed.ncbi.nlm.nih.gov/28512266/)). That is one patient, and it is a striking one — the resistance profile is exactly what a downstream-node mutation predicts — but it is a case report.
+The haematological ONCO call is a statistical inference, and no haematological cohort establishing MAPK1 as a driver was found. The nearest real evidence is in the histiocytic neoplasms, which are clonal haematopoietic disorders: a case of atypical, aggressive disseminated juvenile xanthogranuloma carried a novel MAPK1 mutation producing constitutive ERK activation that was resistant to BRAF and MEK inhibitors but susceptible to an ERK inhibitor ([PMID:28512266](https://pubmed.ncbi.nlm.nih.gov/28512266/)). That is one patient, and it is a striking one — the resistance profile is exactly what a downstream-node mutation predicts — but it is a case report.
 
 Against that, the systematic study of the same disease family is informative by omission. Combined whole-exome and transcriptome sequencing of BRAF(V600E)-wild-type non-Langerhans histiocytosis identified recurrent kinase fusions involving BRAF, ALK and NTRK1 and recurrent activating MAP2K1 and ARAF mutations; MAPK1 is not among the recurrent drivers named ([PMID:26566875](https://pubmed.ncbi.nlm.nih.gov/26566875/)). In the disease group where a MAPK1 mutation has actually been reported, the systematic survey found the recurrent lesions one level upstream.
 
@@ -40,13 +51,13 @@ Class `onco` with `low` confidence, meaning: direction certainly right if it is 
 
 ### Paediatric — ONCO (low confidence)
 
-The single most relevant published case is paediatric — the juvenile xanthogranuloma patient was a child ([PMID:28512266](https://pubmed.ncbi.nlm.nih.gov/28512266/)) — which gives the ITCC_PEAD listing a concrete anchor that the haematological listing lacks. Beyond that, no paediatric cohort evidence for MAPK1 was found, and MAPK1 is not named among the findings reported in the abstract of the 961-tumour childhood cancer landscape ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)). Paediatric tumours carry markedly fewer coding drivers than adult ones, so the absence is not surprising; it is also not evidence of presence.
+The single most relevant published case is paediatric — the juvenile xanthogranuloma patient was a child ([PMID:28512266](https://pubmed.ncbi.nlm.nih.gov/28512266/)) — which gives the paediatric listing a concrete anchor that the haematological listing lacks. Beyond that, no paediatric cohort evidence for MAPK1 was found, and MAPK1 is not named among the findings reported in the abstract of the 961-tumour childhood cancer landscape ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)). Paediatric tumours carry markedly fewer coding drivers than adult ones, so the absence is not surprising; it is also not evidence of presence.
 
 ## Events
 
 ### hotspot — supporting (high)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting**
 
@@ -65,7 +76,7 @@ Tested against the recurrence-artefact argument ([PMID:23770567](https://pubmed.
 
 ### missense — mixed (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting**
 
@@ -77,11 +88,11 @@ Flags: `reportMissense` · Groups: adult_solid, haematological, paediatric
 - The same comprehensive scan found rare **loss-of-function** ERK2 mutants in human tumours, and tumour-associated mutations clustered in two ERK2 effector-recruitment domains "yet produced mutants with opposite phenotypes"; the authors conclude that in that assay mutational frequency alone cannot identify all functionally impactful mutants — [PMID:27760319](https://pubmed.ncbi.nlm.nih.gov/27760319/)
 - Two adjacent CD-site residues required for the same docking interaction gave unpredictably different functional outcomes, with E322K destabilising the protein while D321N stabilised it — [PMID:31296562](https://pubmed.ncbi.nlm.nih.gov/31296562/)
 
-`mixed`, and the refuting half comes from the most thorough study of the question. A reported MAPK1 missense variant outside D321/E322 cannot be assumed activating; in the same spatial cluster, mutants with opposite phenotypes occur. The practical consequence is that `reportMissense` under an ONCO label will sometimes report a loss-of-function allele as though it were a driver gain.
+`mixed`, and the refuting half comes from the most thorough study of the question. A reported MAPK1 missense variant outside D321/E322 cannot be assumed activating; in the same spatial cluster, mutants with opposite phenotypes occur. The practical consequence is that `missense` under an ONCO label will sometimes report a loss-of-function allele as though it were a driver gain.
 
 ### amplification — mixed (low)
 
-Flags: `reportAmplification` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting**
 
@@ -95,7 +106,7 @@ The supporting evidence is real but is about *acquired resistance in cell lines 
 
 ### expression — mixed (low)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -105,17 +116,17 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - ERK2 is the terminal effector of a pathway whose activity is set by upstream RAS/RAF/MEK mutation and by phosphatase-mediated dephosphorylation rather than by ERK2 abundance; the activating cancer mutations act by escaping dephosphorylation, not by raising expression — [PMID:31296562](https://pubmed.ncbi.nlm.nih.gov/31296562/)
 
-Set only on Hartwig_AS 3.0.0. The one publication behind it is again an acquired-resistance study in cell lines. The deeper problem is that ERK2 protein abundance is a poor proxy for ERK2 pathway activity: what matters is the phosphorylated fraction, which is governed upstream and by DUSPs. A high-expression call on MAPK1 is likely to be read as "MAPK pathway active" when it does not establish that.
+Reported only in the latest adult solid revision. The one publication behind it is again an acquired-resistance study in cell lines. The deeper problem is that ERK2 protein abundance is a poor proxy for ERK2 pathway activity: what matters is the phosphorylated fraction, which is governed upstream and by DUSPs. A high-expression call on MAPK1 is likely to be read as "MAPK pathway active" when it does not establish that.
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
 - None found either way.
 
-No publication reporting a structural rearrangement or fusion involving MAPK1 as a driver was found. Set only by ITCC_PEAD. Note that in the one disease family where MAPK1 point mutation is reported, the recurrent structural lesions found by systematic sequencing involved BRAF, ALK and NTRK1 rather than MAPK1 ([PMID:26566875](https://pubmed.ncbi.nlm.nih.gov/26566875/)) — so the flag is pointing at a real class of event in the right pathway, at the wrong gene.
+No publication reporting a structural rearrangement or fusion involving MAPK1 as a driver was found. Reported in paediatric cancers only. Note that in the one disease family where MAPK1 point mutation is reported, the recurrent structural lesions found by systematic sequencing involved BRAF, ALK and NTRK1 rather than MAPK1 ([PMID:26566875](https://pubmed.ncbi.nlm.nih.gov/26566875/)) — so the flag is pointing at a real class of event in the right pathway, at the wrong gene.
 
 ## Evidence against
 
@@ -160,7 +171,7 @@ Citation metadata from PubMed.
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-03",
-  "verdict": "likely",
+  "verdict": "established",
   "summary": "MAPK1 (ERK2) is a core MAPK signalling node whose own driver status rests on a narrow footprint: recurrent E322K in 8% of cervical squamous cell carcinomas and the neighbouring D321N, both in the common docking site, where they activate ERK2 by escaping inactivation by dual-specificity phosphatases. The ONCO call is right, and the mechanism is loss of a negative regulatory interaction, which is easy to misread as loss of function. The hotspot flag is well supported; missense, amplification and high-expression are not, and the comprehensive functional scan found loss-of-function ERK2 mutants in the same spatial cluster as the gain-of-function ones.",
   "cancer_types": [
     {
@@ -188,7 +199,7 @@ Citation metadata from PubMed.
       "entities": [
         "juvenile xanthogranuloma (single case)"
       ],
-      "note": "The IntOGen ONCO call is a statistical inference and no haematological cohort establishing MAPK1 as a driver was found. The nearest evidence is one case of disseminated juvenile xanthogranuloma - a clonal haematopoietic histiocytic disorder - with an activating MAPK1 mutation causing constitutive ERK activation resistant to BRAF and MEK inhibitors but susceptible to an ERK inhibitor. The systematic survey of that same disease family found the recurrent drivers at BRAF, MAP2K1, ARAF and kinase fusions, not at MAPK1."
+      "note": "The haematological ONCO call is a statistical inference and no haematological cohort establishing MAPK1 as a driver was found. The nearest evidence is one case of disseminated juvenile xanthogranuloma - a clonal haematopoietic histiocytic disorder - with an activating MAPK1 mutation causing constitutive ERK activation resistant to BRAF and MEK inhibitors but susceptible to an ERK inhibitor. The systematic survey of that same disease family found the recurrent drivers at BRAF, MAP2K1, ARAF and kinase fusions, not at MAPK1."
     },
     {
       "group": "paediatric",
@@ -201,15 +212,12 @@ Citation metadata from PubMed.
       "entities": [
         "juvenile xanthogranuloma (single case)"
       ],
-      "note": "The one directly relevant published case is paediatric, which gives the ITCC_PEAD listing a concrete anchor the haematological listing lacks. Beyond it, no paediatric cohort evidence for MAPK1 was found, and MAPK1 is not named among the findings reported in the abstract of the 961-tumour childhood cancer landscape."
+      "note": "The one directly relevant published case is paediatric, which gives the paediatric listing a concrete anchor the haematological listing lacks. Beyond it, no paediatric cohort evidence for MAPK1 was found, and MAPK1 is not named among the findings reported in the abstract of the 961-tumour childhood cancer landscape."
     }
   ],
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -228,9 +236,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -246,13 +251,10 @@ Citation metadata from PubMed.
         "PMID:27760319",
         "PMID:31296562"
       ],
-      "note": "The refuting half comes from the most thorough study of the question: a near-complete functional scan of MAPK1 missense mutants found both rare gain-of-function and rare loss-of-function ERK2 mutants in human tumours, spatially clustered in the same two effector-recruitment domains yet with opposite phenotypes, and concluded that mutational frequency alone cannot identify functionally impactful mutants. Two adjacent CD-site residues gave unpredictably different outcomes. A MAPK1 missense variant outside D321/E322 cannot be assumed activating, so reportMissense under an ONCO label will sometimes report a loss-of-function allele as a driver gain."
+      "note": "The refuting half comes from the most thorough study of the question: a near-complete functional scan of MAPK1 missense mutants found both rare gain-of-function and rare loss-of-function ERK2 mutants in human tumours, spatially clustered in the same two effector-recruitment domains yet with opposite phenotypes, and concluded that mutational frequency alone cannot identify functionally impactful mutants. Two adjacent CD-site residues gave unpredictably different outcomes. A MAPK1 missense variant outside D321/E322 cannot be assumed activating, so missense under an ONCO label will sometimes report a loss-of-function allele as a driver gain."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -270,9 +272,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -284,13 +283,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:31296562"
       ],
-      "note": "Set only on Hartwig_AS 3.0.0, and supported only by the same acquired-resistance cell-line study. The deeper objection is that ERK2 protein abundance is a poor proxy for ERK2 pathway activity: activity is set by upstream RAS/RAF/MEK mutation and by phosphatase-mediated dephosphorylation, and the activating cancer mutations work by escaping dephosphorylation rather than by raising expression. A high-expression call risks being read as MAPK pathway active when it does not establish that."
+      "note": "Reported only in the latest adult solid revision, and supported only by the same acquired-resistance cell-line study. The deeper objection is that ERK2 protein abundance is a poor proxy for ERK2 pathway activity: activity is set by upstream RAS/RAF/MEK mutation and by phosphatase-mediated dephosphorylation, and the activating cancer mutations work by escaping dephosphorylation rather than by raising expression. A high-expression call risks being read as MAPK pathway active when it does not establish that."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -298,219 +294,139 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "No publication reporting a structural rearrangement or fusion involving MAPK1 as a driver was found. Set only by ITCC_PEAD. In the one disease family where MAPK1 point mutation is reported, the recurrent structural lesions found by systematic sequencing involved BRAF, ALK and NTRK1 - the right class of event in the right pathway, at the wrong gene."
+      "note": "No publication reporting a structural rearrangement or fusion involving MAPK1 as a driver was found. Reported in paediatric cancers only. In the one disease family where MAPK1 point mutation is reported, the recurrent structural lesions found by systematic sequencing involved BRAF, ALK and NTRK1 - the right class of event in the right pathway, at the wrong gene."
     }
   ],
-  "panel_claims": {
-    "gene": "MAPK1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "intogen-haematological",
-        "name": "IntOGen haematological drivers",
-        "version": "1.0.0",
-        "group": "haematological",
-        "vendor": "oncocommons",
-        "creator": "OncoCommons",
-        "file": "haematological/oncocommons/intogen-haematological.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "haematological",
-        "panels": [
-          "intogen-haematological"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 12 of 37 entries reach the threshold, best 7 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 2 Canonical Cancer Driver row(s) across 7 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "cancerhotspots v2: codon E322 q=2.78e-30; CIViC: 1 evidence locus/loci (p.E322)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:24390348",

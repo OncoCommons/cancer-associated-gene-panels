@@ -1,23 +1,33 @@
 # MYB — evidence as a cancer driver
 
-MYB (MYB proto-oncogene, transcription factor; c-myb) is a genuine, uncontested cancer driver. What is contested — or rather, simply mismatched — is how the panels in this repository propose to detect it. MYB's driver mechanism is **structural**: the t(6;9) MYB–NFIB fusion is the hallmark of adenoid cystic carcinoma of the salivary gland and breast, MYB–QKI rearrangement is the single candidate driver of angiocentric glioma, and MYB duplication activates it in T-ALL. All six panels listing MYB call it ONCO, which is right. But **only the paediatric panel flags `reportDisruption`** — the one flag that can see the event that defines this gene — while the five adult panels flag amplification, expression, hotspot and missense. Adenoid cystic carcinoma is an adult solid tumour.
+MYB (MYB proto-oncogene, transcription factor; c-myb) is a genuine, uncontested cancer driver. What is contested — or rather, simply mismatched — is how the panels in this repository propose to detect it. MYB's driver mechanism is **structural**: the t(6;9) MYB–NFIB fusion is the hallmark of adenoid cystic carcinoma of the salivary gland and breast, MYB–QKI rearrangement is the single candidate driver of angiocentric glioma, and MYB duplication activates it in T-ALL. All six panels listing MYB call it ONCO, which is right. But **only the paediatric panel flags `disruption`** — the one flag that can see the event that defines this gene — while the five adult panels flag amplification, expression, hotspot and missense. Adenoid cystic carcinoma is an adult solid tumour.
 
 There is a second point the maintainers should have in front of them, because it is the exact failure mode flagged in earlier batches, running in the opposite direction. The MYB–NFIB fusion works by **deleting the 3' end of MYB**: the minimal common part lost is exon 15 and the 3'UTR, which carries conserved target sites for miR-15a/16 and miR-150, microRNAs that repress MYB. The fusion is a truncation that removes a negative regulatory element, and it is strongly activating. A breakpoint caller or mode-of-action classifier that sees "MYB 3' exons deleted" and infers loss of function has the sign backwards.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-03, haematological group reviewed and added 2026-12-07 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-03, haematological group reviewed and added 2026-12-07
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds MYB in two cancer type groups. There is no class disagreement — every panel says ONCO — but the flag sets diverge sharply.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 | ONCO | amplification |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO | amplification, **expression** |
-| `adult_solid` | TSO500_AS 2.3.0 | ONCO | hotspot, missense, amplification |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, **disruption**, amplification |
-
-**MYB is absent from Hartwig_AS 5.34**, the most recent Hartwig panel here, and from the IntOGen haematological panel — the latter an omission worth noting given MYB duplication in T-ALL. No panel in this repository sets `reportDeletion` for MYB, which is correct and slightly lucky; see the note on the deletion sign below.
+| CancerMine | listed | ONCO | Oncogene; 19 of 58 entries reach the threshold, best 53 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 5 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -47,7 +57,7 @@ In leukaemia, a duplication of MYB was found in 8.4% of individuals with T-ALL a
 
 ### disruption — supporting (high)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -59,7 +69,7 @@ Flags: `reportDisruption` · Groups: paediatric
 
 - None found.
 
-This is the best-supported flag for MYB anywhere, and **only one panel sets it — the paediatric one.** The event it detects is the defining lesion of an adult solid tumour. A Hartwig or TSO500 report on a salivary or breast adenoid cystic carcinoma, as currently configured, cannot flag the MYB–NFIB fusion through this gene's entry.
+This is the best-supported event for MYB anywhere, and **it is reported only in paediatric cancers.** The lesion it detects defines an adult solid tumour. As currently configured, an adult solid report on a salivary or breast adenoid cystic carcinoma cannot surface the MYB–NFIB fusion through this gene's entry.
 
 Two mechanistic points for whoever acts on this:
 
@@ -68,7 +78,7 @@ Two mechanistic points for whoever acts on this:
 
 ### expression — supporting (high)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -80,13 +90,13 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found.
 
-Strongly supported — and set by exactly one panel version, Hartwig_AS 3.0.0. Expression is arguably the *better* readout for this gene than any structural call, because it is the point on which fusion, MYBL1 rearrangement, amplification and intragenic 3' deletion all converge [PMID:29149504](https://pubmed.ncbi.nlm.nih.gov/29149504/).
+Strongly supported — and reported in exactly one revision, the latest adult solid one. Expression is arguably the *better* readout for this gene than any structural call, because it is the point on which fusion, MYBL1 rearrangement, amplification and intragenic 3' deletion all converge [PMID:29149504](https://pubmed.ncbi.nlm.nih.gov/29149504/).
 
 One specificity caveat to carry: in the same series that found zero MYB-positive pleomorphic adenomas, MYB nuclear staining was positive in 29% of basal cell adenoma cell blocks and 55% of resections — and basal cell adenoma is benign [PMID:27491495](https://pubmed.ncbi.nlm.nih.gov/27491495/). High MYB separates ACC from pleomorphic adenoma cleanly; it does not by itself separate malignant from benign basaloid salivary tumours.
 
 ### amplification — mixed (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -104,7 +114,7 @@ Five of six panels set this flag. It is defensible, but it is the *least* inform
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid (TSO500_AS 2.3.0), paediatric (ITCC_PEAD)
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -114,7 +124,7 @@ No recurrent somatic MYB hotspot residue in cancer was found. What recurs in MYB
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid (TSO500_AS 2.3.0), paediatric (ITCC_PEAD)
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -174,7 +184,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:4602 (otheraliases), read 2026-12-07",
   "generated": "2026-12-03",
   "verdict": "established",
-  "summary": "MYB is an uncontested driver, but its driver lesion is structural: the t(6;9) MYB-NFIB fusion is the hallmark of adenoid cystic carcinoma, MYB-QKI is the single candidate driver of angiocentric glioma, and MYB duplication activates it in T-ALL. Only the paediatric panel flags reportDisruption, the one flag that can see that event, while the five adult panels flag amplification, expression, hotspot and missense — and adenoid cystic carcinoma is an adult solid tumour. Note also the sign: the fusion deletes MYB exon 15 and the 3'UTR miR-15a/16 and miR-150 sites, so MYB truncation is activating, not loss of function.",
+  "summary": "MYB is an uncontested driver, but its driver lesion is structural: the t(6;9) MYB-NFIB fusion is the hallmark of adenoid cystic carcinoma, MYB-QKI is the single candidate driver of angiocentric glioma, and MYB duplication activates it in T-ALL. Only the paediatric panel flags disruption, the one flag that can see that event, while the five adult panels flag amplification, expression, hotspot and missense — and adenoid cystic carcinoma is an adult solid tumour. Note also the sign: the fusion deletes MYB exon 15 and the 3'UTR miR-15a/16 and miR-150 sites, so MYB truncation is activating, not loss of function.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -226,9 +236,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -244,9 +251,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -258,13 +262,10 @@ Citation metadata from PubMed.
         "PMID:27491495"
       ],
       "refuting": [],
-      "note": "Strongly supported and set by exactly one panel version, Hartwig_AS 3.0.0. Expression is arguably the better readout for this gene than any structural call, because fusion, MYBL1 rearrangement, amplification and intragenic 3' deletion all converge on MYB or MYBL1 over-expression. One specificity caveat: in the series that found MYB nuclear staining in 0 of 74 pleomorphic adenomas, it was also positive in 29 percent of basal cell adenoma cell blocks and 55 percent of resections, and basal cell adenoma is benign, so high MYB separates adenoid cystic carcinoma from pleomorphic adenoma cleanly but does not by itself separate malignant from benign basaloid salivary tumours."
+      "note": "Strongly supported and reported in exactly one revision, the latest adult solid one. Expression is arguably the better readout for this gene than any structural call, because fusion, MYBL1 rearrangement, amplification and intragenic 3' deletion all converge on MYB or MYBL1 over-expression. One specificity caveat: in the series that found MYB nuclear staining in 0 of 74 pleomorphic adenomas, it was also positive in 29 percent of basal cell adenoma cell blocks and 55 percent of resections, and basal cell adenoma is benign, so high MYB separates adenoid cystic carcinoma from pleomorphic adenoma cleanly but does not by itself separate malignant from benign basaloid salivary tumours."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -283,9 +284,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -294,13 +292,10 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "No recurrent somatic MYB hotspot residue in cancer was found. What recurs in MYB is a breakpoint region at the 3' end around exon 14/15, reached by translocation or intragenic deletion rather than by nucleotide substitution, and a hotspot flag cannot see that. Set by TSO500_AS 2.3.0 and ITCC_PEAD."
+      "note": "No recurrent somatic MYB hotspot residue in cancer was found. What recurs in MYB is a breakpoint region at the 3' end around exon 14/15, reached by translocation or intragenic deletion rather than by nucleotide substitution, and a hotspot flag cannot see that. Reported under a competing adult solid classification and in paediatric cancers."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -312,221 +307,136 @@ Citation metadata from PubMed.
       "note": "Nothing found either way in a cancer cohort. Searches under the current symbol and the c-myb alias paired with missense, point mutation and hotspot terms returned transcription-factor biochemistry and a large volume of plant MYB-family literature, but no cohort reporting recurrent somatic MYB missense as a driver in human cancer. MYB is activated by dosage and by 3'-end loss, not by substitution."
     }
   ],
-  "panel_claims": {
-    "gene": "MYB",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression",
-          "hotspot",
-          "missense"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 19 of 58 entries reach the threshold, best 53 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 5 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:19841262",

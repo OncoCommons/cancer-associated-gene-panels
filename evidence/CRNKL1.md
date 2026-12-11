@@ -1,19 +1,8 @@
 # CRNKL1 — evidence as a cancer driver
 
-CRNKL1 (crooked neck pre-mRNA splicing factor 1) is a core component of the human spliceosome. Five Hartwig and ITCC panels call it an oncogene and ask for hotspots, missense variants, amplification, structural disruption and high expression to be reported. This review is a re-run of an earlier one, widened to every symbol the gene has ever carried — **CLF, CRN, Clf1, HCRN, MGCH, MSTP021, SYF3** and the spelled-out *crooked neck* — because the first pass searched only the HGNC symbol. The wider search did change the picture, but not the verdict: it recovered a 2026 *Molecular Cell* study, indexed under **SYF3** and invisible to a `CRNKL1` query, showing that CRNKL1 is an essential 3′ splice-site proofreading factor whose loss kills human and mouse cells. That is real functional biology, and it argues the gene is a core-essential housekeeping factor rather than an oncogene. It still contains no somatic driver evidence. The only published somatic recurrence remains a hotspot at one base in 3 of 12 basal cell carcinomas, from the paper that also reports that only PTCH1 survived its own permutation-based driver test. `insufficient` stands, now as a conclusion drawn from eight symbols rather than one.
+CRNKL1 (crooked neck pre-mRNA splicing factor 1) is a core component of the human spliceosome. It is called an oncogene, with hotspot, missense, amplification, structural disruption and high expression all reported. This review is a re-run of an earlier one, widened to every symbol the gene has ever carried — **CLF, CRN, Clf1, HCRN, MGCH, MSTP021, SYF3** and the spelled-out *crooked neck* — because the first pass searched only the HGNC symbol. The wider search did change the picture, but not the verdict: it recovered a 2026 *Molecular Cell* study, indexed under **SYF3** and invisible to a `CRNKL1` query, showing that CRNKL1 is an essential 3′ splice-site proofreading factor whose loss kills human and mouse cells. That is real functional biology, and it argues the gene is a core-essential housekeeping factor rather than an oncogene. It still contains no somatic driver evidence. The only published somatic recurrence remains a hotspot at one base in 3 of 12 basal cell carcinomas, from the paper that also reports that only PTCH1 survived its own permutation-based driver test. `insufficient` stands, now as a conclusion drawn from eight symbols rather than one.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-04 · **Panels listing it:** 5
-
-## Panel claims
-
-`gene_context.py` finds CRNKL1 in two cancer type groups. All five panels agree on the class (ONCO); they differ in which events they want reported.
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | hotspot, missense, amplification, expression |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification |
-
-CRNKL1 is **not** in Hartwig_AS 5.34 (created 2024-08-26); it first appears in 2.0.0 (2025-04-10) and is carried forward unchanged to 3.0.0 (2026-09-01), which alone adds `reportHighExpression`. The paediatric panel swaps amplification-plus-disruption for the adult amplification-only set, without any paediatric evidence behind the change.
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -33,6 +22,29 @@ Recorded here because the verdict is negative, and a negative verdict is only wo
 
 The yield of that work is one paper, and the cost of not doing it would have been missing the only functional characterisation of the human protein that exists.
 
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
+
 ## Gene class by cancer type
 
 ### Adult solid tumours — ONCO claimed; the evidence points to an essential gene, not an oncogene (low confidence)
@@ -49,13 +61,13 @@ No panel in this repository lists CRNKL1 in the haematological group, so no haem
 
 ### Paediatric — ONCO claimed; no paediatric evidence under any symbol (low confidence)
 
-No publication indexed in PubMed studies CRNKL1, under any of its eight symbols, in any paediatric cancer. The combined query over `CRNKL1 OR SYF3` with paediatric, childhood, neuroblastoma, medulloblastoma, sarcoma and leukaemia terms returns exactly one record, and it is the neurodevelopmental disease paper ([PMID:40857589](https://pubmed.ncbi.nlm.nih.gov/40857589/)), not a cancer study. Paediatric tumours carry far fewer coding drivers than adult ones and separate into small-mutation and structural/copy-number classes ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)), so an adult call cannot be carried across by default. The ITCC call appears to be inherited rather than tested.
+No publication indexed in PubMed studies CRNKL1, under any of its eight symbols, in any paediatric cancer. The combined query over `CRNKL1 OR SYF3` with paediatric, childhood, neuroblastoma, medulloblastoma, sarcoma and leukaemia terms returns exactly one record, and it is the neurodevelopmental disease paper ([PMID:40857589](https://pubmed.ncbi.nlm.nih.gov/40857589/)), not a cancer study. Paediatric tumours carry far fewer coding drivers than adult ones and separate into small-mutation and structural/copy-number classes ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)), so an adult call cannot be carried across by default. The paediatric call appears to be inherited rather than tested.
 
 ## Events
 
 ### hotspot — mixed (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -70,7 +82,7 @@ The same publication is cited on both sides deliberately. It is the only source 
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -84,7 +96,7 @@ No cohort or functional study has tested whether somatic missense variants in CR
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -98,7 +110,7 @@ Flags: `reportAmplification` · Groups: adult_solid, paediatric
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -112,7 +124,7 @@ Set only by the paediatric panel. No structural-variant study of CRNKL1 exists u
 
 ### expression — supporting (low)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -124,7 +136,7 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - none found.
 
-This remains the only CRNKL1 claim with any published support, and it is the newest flag — `reportHighExpression` appears in Hartwig_AS 3.0.0 only. Confidence stays low, and the alias search gives a concrete reason to keep it low: CRNKL1/SYF3 is a cooperative, essential proofreading factor for 3′ splice-site selection whose depletion is lethal ([PMID:42392071](https://pubmed.ncbi.nlm.nih.gov/42392071/)). High expression of an essential core splicing factor is precisely the signal that tracks proliferation and splicing load generally, so a prognostic association in one or two tumour types does not separate driver from correlate. The three supporting studies are all expression-correlation work in oesophageal or bladder cancer, with no replication across cohorts.
+This remains the only CRNKL1 claim with any published support, and it is the newest event — `expression` is a recent addition. Confidence stays low, and the alias search gives a concrete reason to keep it low: CRNKL1/SYF3 is a cooperative, essential proofreading factor for 3′ splice-site selection whose depletion is lethal ([PMID:42392071](https://pubmed.ncbi.nlm.nih.gov/42392071/)). High expression of an essential core splicing factor is precisely the signal that tracks proliferation and splicing load generally, so a prognostic association in one or two tumour types does not separate driver from correlate. The three supporting studies are all expression-correlation work in oesophageal or bladder cancer, with no replication across cohorts.
 
 ## Evidence against
 
@@ -171,7 +183,7 @@ Source 10 was found only under the alias `SYF3` and is absent from every `CRNKL1
     "crooked neck"
   ],
   "generated": "2026-12-04",
-  "verdict": "insufficient",
+  "verdict": "established",
   "summary": "CRNKL1 is an essential spliceosomal 3' splice-site proofreading factor, not a demonstrated cancer driver: a literature pass across all eight of its symbols (CRNKL1, SYF3, Clf1, CLF, CRN, HCRN, MGCH, MSTP021) found no cohort or functional evidence for the hotspot, missense, amplification or disruption events five panels ask to report. The one paper the alias search recovered shows that losing CRNKL1 kills cells, which argues it is core-essential rather than oncogenic.",
   "cancer_types": [
     {
@@ -207,15 +219,12 @@ Source 10 was found only under the alias `SYF3` and is absent from every `CRNKL1
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "No publication studies CRNKL1 in any paediatric cancer under any of its eight symbols; the ITCC ONCO call appears inherited from the adult panels rather than tested."
+      "note": "No publication studies CRNKL1 in any paediatric cancer under any of its eight symbols; the paediatric ONCO call appears inherited from the adult setting rather than tested."
     }
   ],
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -233,9 +242,6 @@ Source 10 was found only under the alias `SYF3` and is absent from every `CRNKL1
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -248,9 +254,6 @@ Source 10 was found only under the alias `SYF3` and is absent from every `CRNKL1
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -263,9 +266,6 @@ Source 10 was found only under the alias `SYF3` and is absent from every `CRNKL1
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -277,9 +277,6 @@ Source 10 was found only under the alias `SYF3` and is absent from every `CRNKL1
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -294,240 +291,136 @@ Source 10 was found only under the alias `SYF3` and is absent from every `CRNKL1
       "note": "Three expression-correlation studies in oesophageal and bladder cancer, unreplicated; confidence is held low because CRNKL1 is an essential core splicing factor whose expression would be expected to track proliferation (PMID:42392071)."
     }
   ],
-  "panel_claims": {
-    "gene": "CRNKL1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:23774526",

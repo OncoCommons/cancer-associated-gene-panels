@@ -1,19 +1,8 @@
 # RHBDF2 — evidence as a cancer driver
 
-RHBDF2 (rhomboid 5 homolog 2, universally published as **iRhom2**) is a catalytically inactive rhomboid pseudoprotease that chaperones and activates the sheddase ADAM17/TACE. Its human cancer evidence is almost entirely **germline**, and it is strong: heterozygous missense variants clustered at codons 186–189 cause **tylosis with oesophageal cancer (TOC)**, an autosomal-dominant syndrome of palmoplantar keratoderma, oral precursor lesions and a high lifetime risk of oesophageal squamous cell carcinoma. Crucially, the mechanism is **gain of function** — TOC mutations increase ADAM17 maturation and substrate shedding, and removing part of the N-terminal cytoplasmic domain increases ADAM17 activity further. That last point is the recurring trap in this repository in its purest form: a truncation of iRhom2 deletes an inhibitory region and *activates* the pathway. The two panels listing RHBDF2 split on exactly this. Hartwig_AS 3.0.0 calls it **ONCO + germline** and is right. ITCC_PEAD calls it **TSG + germline** with `reportDeletion` on, and is wrong-sign.
+RHBDF2 (rhomboid 5 homolog 2, universally published as **iRhom2**) is a catalytically inactive rhomboid pseudoprotease that chaperones and activates the sheddase ADAM17/TACE. Its human cancer evidence is almost entirely **germline**, and it is strong: heterozygous missense variants clustered at codons 186–189 cause **tylosis with oesophageal cancer (TOC)**, an autosomal-dominant syndrome of palmoplantar keratoderma, oral precursor lesions and a high lifetime risk of oesophageal squamous cell carcinoma. Crucially, the mechanism is **gain of function** — TOC mutations increase ADAM17 maturation and substrate shedding, and removing part of the N-terminal cytoplasmic domain increases ADAM17 activity further. That last point is the recurring trap in this repository in its purest form: a truncation of iRhom2 deletes an inhibitory region and *activates* the pathway. The two curated calls split on exactly this. The adult solid call is **ONCO + germline** and is right. The paediatric call is **TSG + germline** with `deletion` on, and is wrong-sign.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-04 · **Panels listing it:** 2
-
-## Panel claims
-
-`gene_context.py` flags the disagreement explicitly: the panels do not agree on this gene's class.
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 3.0.0 | **ONCO** + germline | hotspot, missense, truncating, amplification, germline (`VARIANT_NOT_LOST`), expression |
-| `paediatric` | ITCC_PEAD 1.0.0 | **TSG** + germline | deletion, germline (`ANY` on variant, hotspot, disruption and deletion) |
-
-RHBDF2 is absent from Hartwig 2.0.0, 2.2.0, 2.3.0 and 5.34; 3.0.0 is where it appears.
+**Verdict:** `established` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -32,6 +21,29 @@ Aliases were read from NCBI Gene **GeneID:79651** on 2026-12-04 via E-utilities 
 
 OncoKB does not carry RHBDF2 (1155-gene curated list read on 2026-12-04).
 
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | listed | — | ClinVar pathogenic: 2 locus/loci (p.P189, p.I186) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
+
 ## Gene class by cancer type
 
 ### Adult solid tumours — germline predisposition, gain-of-function; ONCO is the right sign
@@ -44,7 +56,7 @@ Three independent lines, in order of weight:
 
 Point 3 is the one to carry away. **Losing part of iRhom2 makes it more active, not less.** Any classifier that maps "truncation" to "loss of function" will mis-call this gene.
 
-The somatic side is much thinner. One series of 83 cervical cancers found iRhom2 higher in tumour than adjacent normal tissue by immunohistochemistry, with expression associated with stage, size and parametrium invasion, cancer stage and iRhom2 expression as independent prognostic indicators, and knockdown in HeLa inhibiting proliferation and inducing apoptosis ([PMID:31661139](https://pubmed.ncbi.nlm.nih.gov/31661139/)). That supports an oncogene *direction* and supports `reportHighExpression` weakly; it does not make RHBDF2 a somatic driver.
+The somatic side is much thinner. One series of 83 cervical cancers found iRhom2 higher in tumour than adjacent normal tissue by immunohistochemistry, with expression associated with stage, size and parametrium invasion, cancer stage and iRhom2 expression as independent prognostic indicators, and knockdown in HeLa inhibiting proliferation and inducing apoptosis ([PMID:31661139](https://pubmed.ncbi.nlm.nih.gov/31661139/)). That supports an oncogene *direction* and supports `expression` weakly; it does not make RHBDF2 a somatic driver.
 
 ### Haematological — not reviewed
 
@@ -52,13 +64,13 @@ No panel in this repository lists RHBDF2 in the haematological group, so no haem
 
 ### Paediatric — germline only, low confidence; the TSG call is unsupported
 
-TOC is inherited and the skin phenotype presents early, but the malignancy is adult-onset oesophageal squamous carcinoma. No publication found reports RHBDF2 as a driver in any paediatric tumour. Searching the symbol, the iRhom2 alias and the TOC alias with paediatric terms returned three records, none of them about RHBDF2 in childhood cancer. The germline part of the ITCC entry is defensible as predisposition screening; the TSG class and the loss-of-function event types are not.
+TOC is inherited and the skin phenotype presents early, but the malignancy is adult-onset oesophageal squamous carcinoma. No publication found reports RHBDF2 as a driver in any paediatric tumour. Searching the symbol, the iRhom2 alias and the TOC alias with paediatric terms returned three records, none of them about RHBDF2 in childhood cancer. The germline part of the paediatric entry is defensible as predisposition screening; the TSG class and the loss-of-function event types are not.
 
 ## Events
 
 ### germline — mixed (moderate)
 
-Flags: `reportGermlineVariant`, `reportGermlineHotspot` (Hartwig 3.0.0, `VARIANT_NOT_LOST`); `reportGermlineVariant`, `reportGermlineHotspot`, `reportGermlineDisruption`, `reportGermlineDeletion` (ITCC_PEAD, all `ANY`) · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -71,11 +83,11 @@ Flags: `reportGermlineVariant`, `reportGermlineHotspot` (Hartwig 3.0.0, `VARIANT
 - Against the loss-of-function germline event types specifically: removing part of the N-terminal cytoplasmic domain *increases* ADAM17 activity and TNF receptor shedding, and TOC keratinocytes show increased TNFR1 shedding. *Science signaling* 2015 — [PMID:26535007](https://pubmed.ncbi.nlm.nih.gov/26535007/)
 - The only published iRhom2 deletion phenotype is metabolic, in mice. *Molecular metabolism* 2020 — [PMID:31918923](https://pubmed.ncbi.nlm.nih.gov/31918923/)
 
-The germline claim itself is the strongest thing in this file — three populations, three variants, one four-codon window, mechanism worked out. The direction is `mixed` because the two panels ask for different things. Hartwig 3.0.0's `VARIANT_NOT_LOST` on variant and hotspot is exactly right for a dominant gain-of-function allele: report it when retained. ITCC_PEAD additionally sets `reportGermlineDisruption` and `reportGermlineDeletion` to `ANY`, which asks for loss of a gene whose pathogenic mechanism is gain.
+The germline claim itself is the strongest thing in this file — three populations, three variants, one four-codon window, mechanism worked out. The direction is `mixed` because the two calls ask for different things. The adult solid setting, which reports a germline variant or hotspot only when the variant is retained, is exactly right for a dominant gain-of-function allele. Paediatric reporting additionally switches on germline disruption and deletion, which asks for loss of a gene whose pathogenic mechanism is gain.
 
 ### truncating — supporting (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -85,11 +97,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
 
 - None found.
 
-Read this one carefully. The flag is supportable, but **not** because truncation inactivates the gene — because it activates it. This is the negative-regulatory-element pattern that has already caught TP53, CSF1, EPOR, JUN and PDGFB in this repository. Hartwig 3.0.0's ONCO class means a truncating call would be interpreted correctly; under ITCC's TSG class the same variant would be read backwards. Confidence is low because no truncating RHBDF2 variant has actually been reported in a patient tumour.
+Read this one carefully. The flag is supportable, but **not** because truncation inactivates the gene — because it activates it. This is the negative-regulatory-element pattern that has already caught TP53, CSF1, EPOR, JUN and PDGFB in this repository. The adult solid ONCO class means a truncating call would be interpreted correctly; under the paediatric TSG class the same variant would be read backwards. Confidence is low because no truncating RHBDF2 variant has actually been reported in a patient tumour.
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -99,11 +111,11 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid
 
 - none
 
-RHBDF2 has as tight a hotspot as any gene in this repository — codons 186, 188 and 189 — but every variant reported there is **germline**. No somatic hotspot has been described in sporadic tumours. The germline hotspot flag, which Hartwig 3.0.0 also sets, is where this finding belongs.
+RHBDF2 has as tight a hotspot as any gene in this repository — codons 186, 188 and 189 — but every variant reported there is **germline**. No somatic hotspot has been described in sporadic tumours. The germline hotspot event, which adult solid reporting also carries, is where this finding belongs.
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -117,7 +129,7 @@ Same split as hotspot. Checked, empty for somatic missense recurrence.
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -131,7 +143,7 @@ No publication found reports amplification or somatic copy gain of RHBDF2 in any
 
 ### expression — supporting (low)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -146,7 +158,7 @@ Single cohort, immunohistochemistry, one tumour type — hence low confidence. I
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -193,7 +205,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:79651, read 2026-12-04 (otheraliases via E-utilities esummary); cross-checked against HGNC:20788 via rest.genenames.org on 2026-12-04",
   "generated": "2026-12-04",
   "verdict": "established",
-  "summary": "RHBDF2 (iRhom2) is an established autosomal-dominant cancer predisposition gene: germline missense variants clustered at codons 186-189 cause tylosis with oesophageal cancer, and they act by gain of function through increased ADAM17 maturation and shedding. Hartwig 3.0.0's ONCO + germline call is right; the ITCC paediatric panel's TSG class with reportDeletion is the wrong sign for a gene where even N-terminal truncation is activating.",
+  "summary": "RHBDF2 (iRhom2) is an established autosomal-dominant cancer predisposition gene: germline missense variants clustered at codons 186-189 cause tylosis with oesophageal cancer, and they act by gain of function through increased ADAM17 maturation and shedding. The adult solid ONCO + germline call is right; the paediatric TSG class with deletion is the wrong sign for a gene where even N-terminal truncation is activating.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -228,15 +240,12 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "TOC is inherited and the keratoderma presents early, but the cancer risk it confers is adult-onset oesophageal carcinoma; no publication found reports RHBDF2 as a driver in any paediatric malignancy, and the TSG class the ITCC panel assigns contradicts the gain-of-function mechanism."
+      "note": "TOC is inherited and the keratoderma presents early, but the cancer risk it confers is adult-onset oesophageal carcinoma; no publication found reports RHBDF2 as a driver in any paediatric malignancy, and the paediatric TSG class contradicts the gain-of-function mechanism."
     }
   ],
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -244,13 +253,10 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "RHBDF2 does have a tight mutational hotspot \u2014 codons 186 to 189 \u2014 but every reported variant there is germline, not somatic. No series reports recurrent somatic hotspot mutation of RHBDF2 in sporadic tumours, so a reportSomaticHotspot flag is untested in its own right while the germline flag covers the real finding."
+      "note": "RHBDF2 does have a tight mutational hotspot — codons 186 to 189 — but every reported variant there is germline, not somatic. No series reports recurrent somatic hotspot mutation of RHBDF2 in sporadic tumours, so a hotspot flag is untested in its own right while the germline flag covers the real finding."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -262,10 +268,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -275,13 +277,10 @@ Citation metadata from PubMed.
         "PMID:26535007"
       ],
       "refuting": [],
-      "note": "The negative-regulatory-element trap in its clearest form: deleting part of the extended N-terminal cytoplasmic domain of iRhom2 INCREASES ADAM17 activity and TNF receptor shedding, so truncation here is activating, not inactivating. The flag is defensible only because Hartwig 3.0.0 classes the gene ONCO and the call would be read with the right sign; under ITCC's TSG class the same variant would be read backwards. Low confidence because no truncating RHBDF2 variant has been reported in a patient tumour."
+      "note": "The negative-regulatory-element trap in its clearest form: deleting part of the extended N-terminal cytoplasmic domain of iRhom2 INCREASES ADAM17 activity and TNF receptor shedding, so truncation here is activating, not inactivating. The event is defensible only because adult solid curation classes the gene ONCO and the call would be read with the right sign; under the paediatric TSG class the same variant would be read backwards. Low confidence because no truncating RHBDF2 variant has been reported in a patient tumour."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -293,12 +292,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "germline",
-      "panel_columns": [
-        "reportGermlineVariant",
-        "reportGermlineHotspot",
-        "reportGermlineDisruption",
-        "reportGermlineDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -314,13 +307,10 @@ Citation metadata from PubMed.
         "PMID:26535007",
         "PMID:31918923"
       ],
-      "note": "Reporting germline RHBDF2 variation is well supported: heterozygous missense variants at codons 186-189 segregate with tylosis with oesophageal cancer in independent UK/US, German and Finnish families, acting through increased ADAM17 maturation and shedding. Hartwig 3.0.0's VARIANT_NOT_LOST on variant and hotspot matches a dominant gain-of-function allele exactly, which is why the direction here is mixed rather than supporting. ITCC_PEAD additionally sets reportGermlineDisruption and reportGermlineDeletion to ANY, and loss of the gene is not the mechanism \u2014 N-terminal loss increases activity, and the only published deletion phenotype is a mouse metabolic knockout."
+      "note": "Reporting germline RHBDF2 variation is well supported: heterozygous missense variants at codons 186-189 segregate with tylosis with oesophageal cancer in independent UK/US, German and Finnish families, acting through increased ADAM17 maturation and shedding. The adult solid setting, which reports a germline variant or hotspot only when the variant is retained, matches a dominant gain-of-function allele exactly, which is why the direction here is mixed rather than supporting. Paediatric reporting additionally switches on germline disruption and deletion, and loss of the gene is not the mechanism — N-terminal loss increases activity, and the only published deletion phenotype is a mouse metabolic knockout."
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -335,9 +325,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -352,138 +339,136 @@ Citation metadata from PubMed.
       "note": "Wrong sign. The disease mechanism is gain of function, N-terminal truncation increases rather than decreases activity, and the only published iRhom2 deletion phenotype is a mouse metabolic knockout that protects against diet-induced obesity. No cancer deletion of RHBDF2 has been reported."
     }
   ],
-  "panel_claims": {
-    "gene": "RHBDF2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "germline",
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "VARIANT_NOT_LOST",
-              "reportGermlineHotspot": "VARIANT_NOT_LOST"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          },
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "ANY",
-              "reportGermlineHotspot": "ANY",
-              "reportGermlineDisruption": "ANY",
-              "reportGermlineDeletion": "ANY"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "germline",
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "amplification",
-          "germline",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          "deletion",
-          "germline"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "ClinVar pathogenic: 2 locus/loci (p.P189, p.I186)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:22265016",
@@ -560,7 +545,7 @@ Citation metadata from PubMed.
     {
       "id": "DB:oncokb-RHBDF2",
       "type": "database",
-      "title": "OncoKB \u2014 RHBDF2 is absent from the curated gene list (1155 genes retrieved from allCuratedGenes on 2026-12-04); OncoKB makes no oncogene or TSG annotation for this gene.",
+      "title": "OncoKB — RHBDF2 is absent from the curated gene list (1155 genes retrieved from allCuratedGenes on 2026-12-04); OncoKB makes no oncogene or TSG annotation for this gene.",
       "journal": "",
       "year": 2026,
       "pmid": "",

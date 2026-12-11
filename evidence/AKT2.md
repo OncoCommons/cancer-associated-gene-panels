@@ -1,19 +1,31 @@
 # AKT2 — evidence as a cancer driver
 
-AKT2 encodes one of the three AKT serine/threonine kinases, the central downstream effectors of PI3K signalling. Its credentials as an oncogene are old and solid, but they are credentials of one specific kind: AKT2 was discovered *because* it is amplified and overexpressed in ovarian and pancreatic carcinoma, and that is what thirty years of work supports. Every panel here calls it ONCO, which is right. What is much weaker is the mutation side. TSO500_AS 2.3.0 and the ITCC paediatric panel both set `reportSomaticHotspot`, and no AKT2 somatic hotspot is established: a purified-tumour study found no somatic kinase-domain AKT2 mutations in 65 ovarian tumours, a gastric series found low-frequency point mutations with explicitly no hotspot, and the one AKT2 variant that has been proved constitutively activating — E17K — is published in children with hypoinsulinaemic hypoglycaemia, not in cancer patients. The important caveat is therefore the split: amplification is well evidenced, hotspot reporting is not.
+AKT2 encodes one of the three AKT serine/threonine kinases, the central downstream effectors of PI3K signalling. Its credentials as an oncogene are old and solid, but they are credentials of one specific kind: AKT2 was discovered *because* it is amplified and overexpressed in ovarian and pancreatic carcinoma, and that is what thirty years of work supports. The oncogene call is right. What is much weaker is the mutation side. No AKT2 somatic hotspot is established: a purified-tumour study found no somatic kinase-domain AKT2 mutations in 65 ovarian tumours, a gastric series found low-frequency point mutations with explicitly no hotspot, and the one AKT2 variant that has been proved constitutively activating — E17K — is published in children with hypoinsulinaemic hypoglycaemia, not in cancer patients. The important caveat is therefore the split: amplification is well evidenced, hotspot reporting is not.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-02 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds AKT2 in two cancer type groups, with all six panels agreeing on ONCO and differing only in which events they turn on.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0, TSO500_AS 2.3.0 | ONCO | missense, amplification, expression, splice_junction, hotspot |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification |
-
-AKT2 is absent from Hartwig_AS 5.34. Within `adult_solid` the panels are not identical: `reportSomaticHotspot` is set only by TSO500_AS 2.3.0, and `reportHighExpression` and `reportNovelSpliceJunction` only by Hartwig_AS 3.0.0. The paediatric panel is the only one that sets `reportDisruption`.
+| CancerMine | listed | ONCO | Oncogene; 6 of 27 entries reach the threshold, best 8 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 2 Canonical Cancer Driver row(s) across 7 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -29,13 +41,13 @@ No panel in this repository lists AKT2 in the haematological group, so no haemat
 
 ### Paediatric — ONCO (low confidence)
 
-No paediatric tumour study of AKT2 was found. The ITCC panel's ONCO call is a carry-over from the adult literature, and the relevant warning is quantitative: of 142 driver genes identified across 1,699 paediatric leukaemias and solid tumours, only 45% match those found in adult pan-cancer studies [PMID:29489755](https://pubmed.ncbi.nlm.nih.gov/29489755/). The paediatric AKT2 literature that does exist is developmental rather than oncological — de novo heterozygous and mosaic *AKT2* p.Glu17Lys in children with severe fasting hypoglycaemia and asymmetrical growth [PMID:21979934](https://pubmed.ncbi.nlm.nih.gov/21979934/), a second such case [PMID:24285683](https://pubmed.ncbi.nlm.nih.gov/24285683/), and a third presenting as MORFAN syndrome [PMID:26003998](https://pubmed.ncbi.nlm.nih.gov/26003998/). None of these children is reported to have developed a tumour. The class is recorded as `onco` to match the panel, but the confidence is low and the basis is adult.
+No paediatric tumour study of AKT2 was found. An oncogene call in this group is a carry-over from the adult literature, and the relevant warning is quantitative: of 142 driver genes identified across 1,699 paediatric leukaemias and solid tumours, only 45% match those found in adult pan-cancer studies [PMID:29489755](https://pubmed.ncbi.nlm.nih.gov/29489755/). The paediatric AKT2 literature that does exist is developmental rather than oncological — de novo heterozygous and mosaic *AKT2* p.Glu17Lys in children with severe fasting hypoglycaemia and asymmetrical growth [PMID:21979934](https://pubmed.ncbi.nlm.nih.gov/21979934/), a second such case [PMID:24285683](https://pubmed.ncbi.nlm.nih.gov/24285683/), and a third presenting as MORFAN syndrome [PMID:26003998](https://pubmed.ncbi.nlm.nih.gov/26003998/). None of these children is reported to have developed a tumour. The class is recorded as `onco`, but the confidence is low and the basis is adult.
 
 ## Events
 
 ### amplification — supporting (high)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -53,7 +65,7 @@ Four independent groups across two tumour types, with copy number, transcript, p
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -68,7 +80,7 @@ AKT2 protein overexpression by immunohistochemistry paralleled genomic amplifica
 
 ### missense — mixed (low)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -84,7 +96,7 @@ Genuinely two-sided, and the frequencies are what divide it. The same kinase-dom
 
 ### hotspot — mixed (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -95,11 +107,11 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
 - Sequence mutations and amplification of PIK3CA and AKT2 genes in purified ovarian serous neoplasms *Cancer Biology & Therapy* 2006 — [PMID:16721043](https://pubmed.ncbi.nlm.nih.gov/16721043/)
 - Occurrence of low frequency PIK3CA and AKT2 mutations in gastric cancer *Mutation Research* 2014 — [PMID:25771729](https://pubmed.ncbi.nlm.nih.gov/25771729/)
 
-This is the flag worth arguing about, and the citation is listed on the supporting side for a precise and limited reason. AKT2 p.Glu17Lys is unambiguously activating: in heterologous cells the mutant was constitutively recruited to the plasma membrane and drove insulin-independent activation of downstream signalling. So the residue is real and the mechanism is real. But the three published human carriers of it are unrelated children with recurrent severe fasting hypoglycaemia and asymmetrical growth, carrying the variant de novo in heterozygous or mosaic form — a systemic metabolic disease, not a tumour. On the cancer side, the two cohorts that looked for recurrent somatic AKT2 mutations found none in ovary and no hotspot in stomach. A `reportSomaticHotspot=TRUE` flag for AKT2 is asserting something the cancer literature has not shown, and the one place the analogous AKT E17K hotspot *is* established is AKT1, not AKT2.
+This is the flag worth arguing about, and the citation is listed on the supporting side for a precise and limited reason. AKT2 p.Glu17Lys is unambiguously activating: in heterologous cells the mutant was constitutively recruited to the plasma membrane and drove insulin-independent activation of downstream signalling. So the residue is real and the mechanism is real. But the three published human carriers of it are unrelated children with recurrent severe fasting hypoglycaemia and asymmetrical growth, carrying the variant de novo in heterozygous or mosaic form — a systemic metabolic disease, not a tumour. On the cancer side, the two cohorts that looked for recurrent somatic AKT2 mutations found none in ovary and no hotspot in stomach. A `hotspot` flag for AKT2 is asserting something the cancer literature has not shown, and the one place the analogous AKT E17K hotspot *is* established is AKT1, not AKT2.
 
 ### splice_junction — untested (low)
 
-Flags: `reportNovelSpliceJunction` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -109,11 +121,11 @@ Flags: `reportNovelSpliceJunction` · Groups: adult_solid
 
 - None. Searched PubMed for AKT2 with `splicing`, `splice` and `isoform` in the title; the hits concern isoform-selective signalling and isoform-selective inhibitors, not novel splice junctions in tumours.
 
-The flag appears only in Hartwig_AS 3.0.0 and the literature does not address it. Note that the equivalent claim for AKT3 *does* have a publication behind it (see `evidence/AKT3.md`), so this is a gap specific to AKT2 rather than to the flag.
+The literature does not address this event. Note that the equivalent claim for AKT3 *does* have a publication behind it (see `evidence/AKT3.md`), so this is a gap specific to AKT2 rather than to the flag.
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -170,7 +182,7 @@ Citation metadata from PubMed.
   ],
   "generated": "2026-12-02",
   "verdict": "established",
-  "summary": "AKT2 is an established oncogene in adult solid tumours, but specifically as an amplified and overexpressed gene in ovarian and pancreatic carcinoma, supported by four independent groups with copy-number, protein and functional knockdown data. The hotspot flag set by TSO500 and the ITCC paediatric panel is not supported: no somatic AKT2 hotspot has been found in cancer, and the one proven activating variant, E17K, is published in children with hypoinsulinaemic hypoglycaemia rather than in tumours.",
+  "summary": "AKT2 is an established oncogene in adult solid tumours, but specifically as an amplified and overexpressed gene in ovarian and pancreatic carcinoma, supported by four independent groups with copy-number, protein and functional knockdown data. Hotspot reporting is not supported: no somatic AKT2 hotspot has been found in cancer, and the one proven activating variant, E17K, is published in children with hypoinsulinaemic hypoglycaemia rather than in tumours.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -211,9 +223,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -232,9 +241,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -249,9 +255,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -270,9 +273,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -290,9 +290,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "splice_junction",
-      "panel_columns": [
-        "reportNovelSpliceJunction"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -304,9 +301,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -317,257 +311,136 @@ Citation metadata from PubMed.
       "note": "No study of structural disruption of AKT2 in any tumour was found, and no AKT2 fusion has been described. For an oncogene, intragenic disruption would usually be inactivating unless it produced a fusion."
     }
   ],
-  "panel_claims": {
-    "gene": "AKT2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          },
-          {
-            "event": "splice_junction",
-            "label": "Novel splice junction",
-            "columns": {
-              "reportNovelSpliceJunction": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "missense",
-          "amplification",
-          "expression",
-          "splice_junction",
-          "hotspot"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 6 of 27 entries reach the threshold, best 8 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 2 Canonical Cancer Driver row(s) across 7 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:1409633",

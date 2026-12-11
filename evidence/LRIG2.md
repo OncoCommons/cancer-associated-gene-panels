@@ -1,19 +1,31 @@
 # LRIG2 — evidence as a cancer driver
 
-LRIG2 encodes a transmembrane glycoprotein with 15 leucine-rich repeats and three immunoglobulin-like domains, 47% identical to LRIG1 and encoded at 1p13. LRIG1 is a negative regulator of EGFR and behaves as a tumour suppressor; LRIG2 does not, and the clearest finding in its small literature is that the two paralogues work in opposite directions. Knocking LRIG2 down in glioma cells reduces proliferation, induces apoptosis and suppresses angiogenesis through EGFR and VEGF-A, and LRIG2 expression rises with cervical intraepithelial neoplasia grade. On that basis `likelihoodType=ONCO` is the right sign, and the `reportHighExpression` flag that Hartwig_AS 3.0.0 adds is the best-supported claim any panel makes about this gene. Two other claims are not supported. There is no published LRIG2 hotspot, and the ITCC paediatric panel sets `reportDeletion` under `likelihoodType=ONCO` — a deletion flag on an oncogene, pointing the wrong way against evidence that LRIG2 loss is anti-tumorigenic and that biallelic germline LRIG2 loss in children causes a urological developmental disease rather than cancer.
+LRIG2 encodes a transmembrane glycoprotein with 15 leucine-rich repeats and three immunoglobulin-like domains, 47% identical to LRIG1 and encoded at 1p13. LRIG1 is a negative regulator of EGFR and behaves as a tumour suppressor; LRIG2 does not, and the clearest finding in its small literature is that the two paralogues work in opposite directions. Knocking LRIG2 down in glioma cells reduces proliferation, induces apoptosis and suppresses angiogenesis through EGFR and VEGF-A, and LRIG2 expression rises with cervical intraepithelial neoplasia grade. On that basis `likelihoodType=ONCO` is the right sign, and the `expression` event added in the latest adult solid revision is the best-supported claim made about this gene. Two other claims are not supported. There is no published LRIG2 hotspot, and paediatric reporting sets `deletion` under `likelihoodType=ONCO` — a deletion event on an oncogene, pointing the wrong way against evidence that LRIG2 loss is anti-tumorigenic and that biallelic germline LRIG2 loss in children causes a urological developmental disease rather than cancer.
 
-**Verdict:** `emerging` · **Reviewed:** 2026-12-03 · **Panels listing it:** 5
+**Verdict:** `emerging` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | hotspot; **expression** (3.0.0 only) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | deletion |
-
-Like LATS1, LRIG2 is **absent from Hartwig_AS 5.34** (created 2024-08-26) and present from 2.0.0 (2025-04-10) onwards, so it was added rather than dropped, and it survives into the newest release, 3.0.0 (2026-09-01). 3.0.0 also adds `reportHighExpression=TRUE`, which is the single change across these five genes that this review endorses without qualification: it is the only flag in the whole batch that matches the mechanism the literature actually describes.
-
-LRIG2 is absent from TSO500_AS 2.3.0 and from the IntOGen haematological panel.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 5 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -25,7 +37,7 @@ Human tissue series point the same way. Across 171 cervical biopsies spanning no
 
 Two caveats keep this at `moderate` rather than `high`. The NSCLC study found LRIG2 *mRNA* decreased in tumour tissue while high cytoplasmic *protein* predicted poor survival [PMID:25013483](https://pubmed.ncbi.nlm.nih.gov/25013483/), which is not a clean dose-response story. And the first glioma knockdown paper reported that LRIG2 depletion simultaneously decreased proliferation and *enhanced* adhesion and invasion [PMID:19421009](https://pubmed.ncbi.nlm.nih.gov/19421009/) — the growth and invasion axes came apart. The gene is also, from its original characterisation, broadly expressed across tissues rather than restricted [PMID:15145052](https://pubmed.ncbi.nlm.nih.gov/15145052/).
 
-Crucially, all of this is expression-level evidence. None of it establishes a somatic mutational driver event, which is what `reportSomaticHotspot` asserts.
+Crucially, all of this is expression-level evidence. None of it establishes a somatic mutational driver event, which is what `hotspot` asserts.
 
 ### Haematological — not reviewed
 
@@ -43,19 +55,19 @@ That is directly relevant to the one flag the paediatric panel sets. Complete lo
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
 - None found either way. No recurrent somatic LRIG2 residue has been published in any tumour type.
 
-Four Hartwig releases set this flag and no paper supports it. A free-text search combining LRIG2 with somatic mutation, hotspot or driver returns a single result, a CellMiner pharmacogenomic mining study of NCI-60 cell lines in which LRIG2 appears among variants correlating with 5-FU and oxaliplatin response — a drug-sensitivity correlation in cell lines, not a cancer hotspot, and not cited here.
+Four adult solid revisions report this event and no paper supports it. A free-text search combining LRIG2 with somatic mutation, hotspot or driver returns a single result, a CellMiner pharmacogenomic mining study of NCI-60 cell lines in which LRIG2 appears among variants correlating with 5-FU and oxaliplatin response — a drug-sensitivity correlation in cell lines, not a cancer hotspot, and not cited here.
 
-The mechanistic objection is the same one that applies to a hotspot in any gene whose cancer relevance is dosage: everything published about LRIG2 in cancer is about how much of it there is, not about which residue it carries. If the panel's intent is to capture LRIG2 as an oncogene, `reportHighExpression` does that and `reportSomaticHotspot` does not. Marked `untested` rather than `refuting` because no one has looked and reported a negative; this is an absence, not a disproof. The expression-driven significance artefact described by Lawrence 2013 is the obvious candidate explanation for how a gene with no published hotspot acquired a hotspot flag [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/).
+The mechanistic objection is the same one that applies to a hotspot in any gene whose cancer relevance is dosage: everything published about LRIG2 in cancer is about how much of it there is, not about which residue it carries. If the panel's intent is to capture LRIG2 as an oncogene, `expression` does that and `hotspot` does not. Marked `untested` rather than `refuting` because no one has looked and reported a negative; this is an absence, not a disproof. The expression-driven significance artefact described by Lawrence 2013 is the obvious candidate explanation for how a gene with no published hotspot acquired a hotspot flag [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/).
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -69,11 +81,11 @@ Flags: `reportHighExpression` · Groups: adult_solid
 - In the same NSCLC series, LRIG2 mRNA was *decreased* in tumour tissue relative to normal, so the mRNA and protein readouts disagree [PMID:25013483](https://pubmed.ncbi.nlm.nih.gov/25013483/)
 - LRIG2 knockdown in GL15 cells enhanced cell adhesion and *increased* invasion even as it reduced proliferation, so the direction of effect is not uniform across malignant phenotypes [PMID:19421009](https://pubmed.ncbi.nlm.nih.gov/19421009/)
 
-This is the best-evidenced flag for LRIG2 and the only one in this batch of five genes where a panel's choice matches the published mechanism. Hartwig_AS 3.0.0 added it; the earlier releases did not have it. `moderate` rather than `high` because the supporting series are small, two of the four come from the same group working on glioma, and the two refuting observations are real.
+This is the best-evidenced event for LRIG2 and the only one in this batch of five genes where a curated choice matches the published mechanism. The latest adult solid revision added it; the earlier ones did not have it. `moderate` rather than `high` because the supporting series are small, two of the four come from the same group working on glioma, and the two refuting observations are real.
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -86,7 +98,7 @@ Flags: `reportDeletion` · Groups: paediatric
 - Homozygous Lrig2-mutant mice have bladder nerve patterning defects and urinary dysfunction, and homozygous pathogenic LRIG2 missense variants were found in two children with non-syndromic bladder outlet obstruction; again, no tumours [PMID:30885509](https://pubmed.ncbi.nlm.nih.gov/30885509/)
 - No LRIG2 driver event of any kind is reported in the 961-tumour childhood cancer landscape [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)
 
-This is the sign error on this gene, and it is internal to a single panel row: `likelihoodType=ONCO` with `reportDeletion=TRUE`. A deletion is loss, an oncogene acts by gain, and the two cannot both be right. The literature resolves it against the deletion flag — LRIG2 loss is the therapeutic direction people are pursuing in glioma, not the oncogenic one.
+This is the sign error on this gene, and it is internal to a single panel row: `likelihoodType=ONCO` with `deletion`. A deletion is loss, an oncogene acts by gain, and the two cannot both be right. The literature resolves it against the deletion flag — LRIG2 loss is the therapeutic direction people are pursuing in glioma, not the oncogenic one.
 
 ## Evidence against
 
@@ -127,7 +139,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-03",
   "verdict": "emerging",
-  "summary": "LRIG2 behaves as a tumour promoter and the ONCO call is the right sign: knocking it down in glioma cells reduces proliferation and suppresses EGFR/VEGF-A-driven angiogenesis, and its expression rises with cervical neoplasia grade. The reportHighExpression flag added in Hartwig_AS 3.0.0 matches that mechanism and is the best-supported claim in this batch. Two claims do not hold \u2014 there is no published LRIG2 hotspot, and the ITCC paediatric panel sets reportDeletion on a gene it calls an oncogene, against evidence that LRIG2 loss is anti-tumorigenic and that biallelic germline loss causes urofacial syndrome rather than cancer.",
+  "summary": "LRIG2 behaves as a tumour promoter and the ONCO call is the right sign: knocking it down in glioma cells reduces proliferation and suppresses EGFR/VEGF-A-driven angiogenesis, and its expression rises with cervical neoplasia grade. The expression event added in the latest adult solid revision matches that mechanism and is the best-supported claim in this batch. Two claims do not hold — there is no published LRIG2 hotspot, and paediatric reporting sets deletion on a gene it calls an oncogene, against evidence that LRIG2 loss is anti-tumorigenic and that biallelic germline loss causes urofacial syndrome rather than cancer.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -168,9 +180,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -178,13 +187,10 @@ Citation metadata from PubMed.
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "No recurrent somatic LRIG2 residue has been published in any tumour type, yet four Hartwig releases set this flag. Everything known about LRIG2 in cancer concerns how much protein is present, not which residue it carries, so reportHighExpression captures the published mechanism and reportSomaticHotspot does not. Marked untested rather than refuting because nobody has looked and reported a negative; the expression-driven significance artefact described by Lawrence 2013 is the obvious candidate explanation."
+      "note": "No recurrent somatic LRIG2 residue has been published in any tumour type, yet four adult solid revisions report this event. Everything known about LRIG2 in cancer concerns how much protein is present, not which residue it carries, so expression captures the published mechanism and hotspot does not. Marked untested rather than refuting because nobody has looked and reported a negative; the expression-driven significance artefact described by Lawrence 2013 is the obvious candidate explanation."
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -204,9 +210,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -220,161 +223,139 @@ Citation metadata from PubMed.
         "PMID:30885509",
         "PMID:29489754"
       ],
-      "note": "The sign error on this gene, and it is internal to one panel row: likelihoodType=ONCO with reportDeletion=TRUE. Deletion is loss, an oncogene acts by gain, and the literature breaks the tie against the deletion flag \u2014 reducing LRIG2 is anti-proliferative and anti-angiogenic in the only functional system tested, biallelic human LRIG2 loss causes urofacial syndrome rather than cancer, Lrig2-null mice have urinary rather than neoplastic phenotypes, and no LRIG2 event appears in the childhood cancer driver landscape. No cohort reporting recurrent LRIG2 deletion in any cancer was found."
+      "note": "The sign error on this gene, and it is internal to one panel row: likelihoodType=ONCO with deletion. Deletion is loss, an oncogene acts by gain, and the literature breaks the tie against the deletion flag — reducing LRIG2 is anti-proliferative and anti-angiogenic in the only functional system tested, biallelic human LRIG2 loss causes urofacial syndrome rather than cancer, Lrig2-null mice have urinary rather than neoplastic phenotypes, and no LRIG2 event appears in the childhood cancer driver landscape. No cohort reporting recurrent LRIG2 deletion in any cancer was found."
     }
   ],
-  "panel_claims": {
-    "gene": "LRIG2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 5 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:15145052",

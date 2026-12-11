@@ -2,16 +2,30 @@
 
 GPNMB (glycoprotein NMB, osteoactivin, DC-HIL, 7p15.3) is a transmembrane glycoprotein of melanosomes, osteoclasts and macrophages, and an MITF target. In oncology it is a well-known name for one reason: it is overexpressed in melanoma and in roughly 40% of triple-negative breast cancers, which made it the target of an antibody-drug conjugate. It is not a well-known name as a driver gene. This review found no publication of any kind on GPNMB amplification or homozygous deletion in human tumours — the entire title-level literature for GPNMB with "amplification", "copy number", "driver" or "mutation" consists of two case reports of a recessive pigmentary skin disorder and one case report of a PEComa. The five panels here flag GPNMB as an oncogene whose amplification (and, in the paediatric panel, whose deletion) should be reported. The honest finding is that nobody has tested either event. What *is* well documented is high expression, and the literature on where that expression comes from is the part the panel maintainers should read: GPNMB is induced by lysosomal stress in macrophages through MITF, and its strong staining in PEComa is used as a surrogate marker for a lesion in a *different* gene, TSC1/TSC2.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-02 · **Panels listing it:** 5
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | amplification, expression (3.0.0 only) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | amplification, deletion |
-
-Two things stand out before any literature is read. GPNMB is **absent from Hartwig_AS 5.34** and present from 2.0.0 onward, so it was added rather than inherited. And ITCC_PEAD sets `reportAmplification=TRUE` **and** `reportDeletion=TRUE` on a gene it classifies as ONCO — asking for gain and loss of the same oncogene to be reported as driver events. That is internally inconsistent regardless of what the literature says.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 8 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -19,7 +33,7 @@ Two things stand out before any literature is read. GPNMB is **absent from Hartw
 
 There is genuine functional support for GPNMB behaving like an oncogene when it is overexpressed. In mammary tumour models GPNMB promotes primary tumour growth through increased neuropilin-1 expression and potentiated VEGF signalling, and promotes metastasis through its RGD motif binding integrin α5β1 and activating Src and FAK; mutating the RGD motif impaired lung metastasis specifically [PMID:25772243](https://pubmed.ncbi.nlm.nih.gov/25772243/). Clinically, GPNMB overexpression occurs in about 40% of triple-negative breast cancers and is associated with poor prognosis [PMID:34016993](https://pubmed.ncbi.nlm.nih.gov/34016993/).
 
-What is missing is the genomic step. An ONCO classification with `reportAmplification` asserts that GPNMB copy-number gain is a selected driver event. No study of GPNMB copy number in human tumours was found, in any cancer type, supporting or refuting. The functional work above used ectopic overexpression, not amplified tumours.
+What is missing is the genomic step. An ONCO classification with `amplification` asserts that GPNMB copy-number gain is a selected driver event. No study of GPNMB copy number in human tumours was found, in any cancer type, supporting or refuting. The functional work above used ectopic overexpression, not amplified tumours.
 
 It is also worth knowing how GPNMB expression is normally produced, because it is not usually a cell-autonomous oncogenic programme. Gpnmb is induced by lysosomal stress — palmitate, chloroquine, or mTORC1 inhibition — through nuclear translocation of MITF, and is a marker of macrophage infiltration in obese adipose tissue [PMID:24789918](https://pubmed.ncbi.nlm.nih.gov/24789918/). It is upregulated 15-fold after ischaemic kidney injury, more than 10-fold in macrophages, and is required for phagosome-lysosome fusion and tissue repair [PMID:20709912](https://pubmed.ncbi.nlm.nih.gov/20709912/). A bulk tumour with high GPNMB may be a tumour with many stressed macrophages.
 
@@ -35,7 +49,7 @@ No paediatric cohort study of GPNMB was found. The one paediatric-relevant publi
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -45,7 +59,7 @@ This is the central finding of the file. GPNMB is a heavily studied gene — hun
 
 ### deletion — refuting (low)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -60,7 +74,7 @@ Two problems with this flag, and they compound. First, the panel classifies GPNM
 
 ### expression — mixed (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -154,9 +168,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -169,9 +180,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -186,9 +194,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -206,166 +211,136 @@ Citation metadata from PubMed.
       "note": "High GPNMB expression is real, frequent and prognostic, and promotes growth and metastasis when forced in models; it is also an MITF-driven lysosomal-stress response in macrophages, a tissue-repair gene, and a diagnostic surrogate for TSC1/TSC2/mTOR activation. The METRIC trial selected for overexpression and missed its primary endpoint."
     }
   ],
-  "panel_claims": {
-    "gene": "GPNMB",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 8 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:20709912",

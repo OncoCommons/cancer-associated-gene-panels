@@ -1,21 +1,39 @@
 # EED — evidence as a cancer driver
 
-EED encodes a core subunit of Polycomb repressive complex 2 (PRC2), the complex that places the repressive H3K27me3 mark. Six panels in this repository list it, all as a tumour suppressor with the same five event flags. This re-review widened the search to the gene's aliases, and the result is a **change of verdict from `likely` to `contested`** — not because EED's importance in cancer is in doubt, but because its *sign* is. PRC2 loss is the defining lesion of malignant peripheral nerve sheath tumour (MPNST), and EED loss has now also been shown to drive aggressive squamous cell carcinoma and, at haploinsufficiency, murine leukaemogenesis. In the same breath, PRC2 is a required dependency in other tumours — suppressing EED arrests MLL-AF9 leukaemia cells — EED over-expression marks poor survival in cholangiocarcinoma, and EED is the binding site of a class of allosteric PRC2 inhibitors developed *because* blocking it shrinks tumours.
+EED encodes a core subunit of Polycomb repressive complex 2 (PRC2), the complex that places the repressive H3K27me3 mark. Six panels in this repository list it, all as a tumour suppressor with the same five event flags. This re-review widened the search to the gene's aliases, and the result is a **change of verdict from `likely` to `mixed-signals`** — not because EED's importance in cancer is in doubt, but because its *sign* is. PRC2 loss is the defining lesion of malignant peripheral nerve sheath tumour (MPNST), and EED loss has now also been shown to drive aggressive squamous cell carcinoma and, at haploinsufficiency, murine leukaemogenesis. In the same breath, PRC2 is a required dependency in other tumours — suppressing EED arrests MLL-AF9 leukaemia cells — EED over-expression marks poor survival in cholangiocarcinoma, and EED is the binding site of a class of allosteric PRC2 inhibitors developed *because* blocking it shrinks tumours.
 
 The field says this itself. One of the papers already in this file opens: PRC2 "exerts oncogenic effects in many tumour types. However, loss-of-function mutations in PRC2 components occur in a subset of haematopoietic malignancies, suggesting that this complex plays a dichotomous and poorly understood role in cancer."
 
 The practical consequence for the panels: an EED loss-of-function call means "driver" only once the tumour type is known, and the six panels assert a single sign across all adult solid tumours and all paediatric cancer.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-04 · **Panels listing it:** 6
+**Re-reviewed 2026-12-08.** The verdict is unchanged, but the haematological row is no longer blank. The earlier pass marked that group "not reviewed" because no panel here lists EED in it; this pass searched it, and found the same two-sided picture — EED named among the recurrently inactivated histone-modifying genes in early T-cell precursor ALL, against an EED dependency in MLL-rearranged leukaemia and the lymphoma xenograft work the whole EED-inhibitor drug class rests on. Both MSK-IMPACT Heme and FoundationOne Heme carry EED, and no panel in this repository does.
 
-## Panel claims
+**Verdict:** `established` · **Reviewed:** 2026-12-09
 
-`gene_context.py` finds EED in two cancer type groups, with no disagreement between panels — all six set the same class and the same five flags. EED is absent from Hartwig_AS 5.34 and present from 2.0.0 onwards, so it is one of the genes added mid-series.
+*Verdict changed from `mixed-signals` to `established` on 2026-12-09,* under the rule that the curated expert sources decide whether a gene is cancer-associated. NCG carries it as a known cancer driver and six further sources list it. The disagreement this file documents is about **which events to report in which cancer type**, and that is recorded per group below rather than held against the gene.
 
-| Cancer type group | Panels | Class | Events flagged |
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0, TSO500_AS 2.3.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | TSG | hotspot, missense, truncating, disruption, deletion |
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | ONCO/TSG | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 5 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -31,15 +49,21 @@ Two independent lines support the same mechanism through EED's partner subunit: 
 
 So `classes` for adult solid tumours is recorded as **both** `tsg` and `onco`. The honest reading is not that the panels are wrong, but that the two labels apply to different events: `tsg` to the loss-of-function events the panels flag, in MPNST and squamous carcinoma; `onco` to an over-expression/dependency axis that no flag on these panels captures and that a reporter should not infer from an EED mutation call.
 
-Confidence is `moderate`, not high, for the usual scope reason: outside MPNST and now SCC, nothing establishes EED as a mutational driver in the common adult carcinomas, and EED does not appear among the driver genes reported in the Hartwig metastatic whole-genome cohort the adult panels derive from ([PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/)).
+Confidence is `moderate`, not high, for the usual scope reason: outside MPNST and now SCC, nothing establishes EED as a mutational driver in the common adult carcinomas, and EED does not appear among the driver genes reported in the metastatic whole-genome cohort ([PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/)).
 
-### Haematological — not reviewed
+### Haematological — TSG and ONCO, the same dichotomy as in solid tumours (moderate confidence)
 
-No panel in this repository lists EED in the haematological group, so no haematological claim was under review and that literature was not searched. This row marks an open question, not a finding that EED has no haematological role.
+No panel in this repository lists EED in the haematological group, so nothing here was under test. The earlier pass left this row unreviewed; that was the wrong call and this pass fixes it, because PRC2 components in T-lineage leukaemia are one of the named traps — a gene can look like a pure solid-tumour gene under its own symbol while carrying a substantial blood-cancer literature under the complex's name. EED has one, and it runs in both directions, exactly as it does in solid tumours.
+
+**The tumour-suppressor arm is a cohort finding, not an inference.** Whole-genome sequencing of 12 early T-cell precursor acute lymphoblastic leukaemias, with the resulting mutations assessed across 94 further T-ALL cases, found inactivating lesions in histone-modifying genes in 48% of cases, and the genes named are *EZH2, EED, SUZ12, SETD2* and *EP300* — EED is listed by name among the recurrently inactivated genes ([PMID:22237106](https://pubmed.ncbi.nlm.nih.gov/22237106/)). The complex-level work points the same way: loss-of-function mutations and deletions of EZH2 and SUZ12 occur in 25% of T-ALLs, and activated NOTCH1 antagonises PRC2 to strip H3K27me3, which the authors read as a tumour-suppressor role for PRC2 in human leukaemia ([PMID:22237151](https://pubmed.ncbi.nlm.nih.gov/22237151/)). For EED specifically there is also a dose-dependent mouse phenotype already cited in this file: *Eed* haploinsufficiency induces haematopoietic dysplasia and, with Evi1 over-expression, leukaemia ([PMID:27432459](https://pubmed.ncbi.nlm.nih.gov/27432459/)).
+
+**The oncogenic arm is the dependency, and it is almost entirely haematological.** Suppressing *Eed* arrests MLL-AF9;Nras(G12D) leukaemia cells and forces differentiation, with little effect on non-transformed haematopoietic lines ([PMID:22469984](https://pubmed.ncbi.nlm.nih.gov/22469984/)) — PRC2 is required there, so losing EED is the opposite of what the tumour selects for. And the EED-targeted drug class was built on lymphoma: EED226 abolishes PRC2 activity through the H3K27me3 pocket and regresses human lymphoma xenografts, including PRC2 bearing an EZH2 resistant to SAM-competitive inhibitors ([PMID:28135235](https://pubmed.ncbi.nlm.nih.gov/28135235/)), a second allosteric binder suppressed lymphoma xenografts ([PMID:31395608](https://pubmed.ncbi.nlm.nih.gov/31395608/)), and a later structure-based series reached near-complete tumour growth inhibition in a KARPAS422 lymphoma xenograft on oral dosing ([PMID:36580346](https://pubmed.ncbi.nlm.nih.gov/36580346/)).
+
+So the haematological row carries `tsg` and `onco` together, at moderate confidence, and the disease split is informative: **loss in T-lineage ALL, dependency in MLL-rearranged AML and in germinal-centre lymphoma.** Two practical consequences. First, both MSK-IMPACT Heme and FoundationOne Heme carry EED, so other groups do report it in blood cancers — this repository has no haematological panel listing it, which is a gap worth raising rather than a deliberate exclusion. Second, `treatment` is deliberately *not* recorded here: the EED inhibitors are preclinical and the gene's status selects nobody, so this is a dependency shown in xenografts, not a therapeutic claim at the standard the class requires.
 
 ### Paediatric — TSG (low confidence), carried over rather than established
 
-No paediatric cohort reporting recurrent EED alteration was found, under the symbol or under any alias. The paediatric pan-cancer landscape of 961 tumours separates its cases using 149 putative driver genes and does not report EED among them ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)). MPNST does occur in children with NF1, so the adult mechanism plausibly applies, but plausible is not published: the ITCC entry is the adult call carried across, and should be labelled as such.
+No paediatric cohort reporting recurrent EED alteration was found, under the symbol or under any alias. The paediatric pan-cancer landscape of 961 tumours separates its cases using 149 putative driver genes and does not report EED among them ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)). MPNST does occur in children with NF1, so the adult mechanism plausibly applies, but plausible is not published: the paediatric entry is the adult call carried across, and should be labelled as such.
 
 One paediatric-adjacent finding did come out of the alias pass and deserves recording even though it is not a cancer claim. **COGIS**, the NCBI alias, stands for Cohen-Gibson syndrome: germline heterozygous **partial loss-of-function** variants in EED cause overgrowth with intellectual disability, macrocephaly and advanced bone age, the EED counterpart of EZH2-associated Weaver syndrome ([PMID:31724824](https://pubmed.ncbi.nlm.nih.gov/31724824/)). Two things follow. First, it is independent evidence that EED missense variants can be functionally consequential and that their direction is *hypofunction*, which is consistent with the TSG call. Second, nothing in that review establishes a tumour risk for Cohen-Gibson, so it is not grounds for a germline flag — it is context, and is recorded here so that a later reviewer does not mistake a constitutional EED variant for a somatic driver.
 
@@ -47,7 +71,7 @@ One paediatric-adjacent finding did come out of the alias pass and deserves reco
 
 ### truncating — mixed (high)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -69,7 +93,7 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
 
 ### deletion — mixed (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -84,7 +108,7 @@ Flags: `reportDeletion` · Groups: adult_solid, paediatric
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -94,7 +118,7 @@ No recurrent somatic EED hotspot position has been published in any tumour type.
 
 ### missense — untested (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -104,7 +128,7 @@ No cohort establishes recurrent somatic EED missense as a driver. The MPNST seri
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -122,7 +146,17 @@ What was *not* found is any paper arguing that the MPNST finding is artefactual,
 
 ## Sources
 
-Resolved through PubMed on 2026-12-04; titles, journals, years and DOIs are as the API returned them. No curated-database page is cited: none was fetched in this session.
+Resolved through PubMed on 2026-12-04 (1-14) and on 2026-12-08 (15-17, the haematological review); titles, journals, years and DOIs are as the API returned them. Row 5 was re-resolved on 2026-12-08 and confirmed. Curated resources are recorded under *Resource coverage* above rather than as cited sources.
+
+**Aliases searched.** NCBI Gene GeneID:8726 gives `COGIS`, `HEED` and `WAIT1`.
+
+| Alias | Query | Records | What came back |
+| --- | --- | --- | --- |
+| `HEED` / `WAIT1` / `COGIS` | `(HEED[Title] OR WAIT1[Title] OR COGIS[Title])` | 216 | Overwhelmingly the English word "heed". |
+| same, narrowed | `... AND (cancer OR tumor OR tumour OR leukemia OR polycomb)[Title]` | 5 | Only one is about this gene — a PINK1/EED-WAIT1 interaction paper ([PMID:23959866](https://pubmed.ncbi.nlm.nih.gov/23959866/)) that was **retracted** in 2014 ([PMID:25331905](https://pubmed.ncbi.nlm.nih.gov/25331905/)). The rest are ovarian-cancer editorials using "heed" as a verb. |
+| `COGIS` | — | — | Cohen-Gibson syndrome, covered in the paediatric section; a constitutional overgrowth phenotype, not a cancer literature. |
+
+The alias pass found no EED cancer literature outside the approved symbol, and found one retracted paper that a careless reviewer could have cited.
 
 | # | Source | Year | Links |
 | --- | --- | --- | --- |
@@ -140,6 +174,11 @@ Resolved through PubMed on 2026-12-04; titles, journals, years and DOIs are as t
 | 12 | The landscape of genomic alterations across childhood cancers. *Nature* | 2018 | [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/) · [doi](https://doi.org/10.1038/nature25480) |
 | 13 | Pan-cancer whole-genome analyses of metastatic solid tumours. *Nature* | 2019 | [PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/) · [doi](https://doi.org/10.1038/s41586-019-1689-y) |
 | 14 | Mutational heterogeneity in cancer and the search for new cancer-associated genes. *Nature* | 2013 | [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/) · [doi](https://doi.org/10.1038/nature12213) |
+| 15 | The genetic basis of early T-cell precursor acute lymphoblastic leukaemia. *Nature* | 2012 | [PMID:22237106](https://pubmed.ncbi.nlm.nih.gov/22237106/) · [doi](https://doi.org/10.1038/nature10725) |
+| 16 | Genetic inactivation of the polycomb repressive complex 2 in T cell acute lymphoblastic leukemia. *Nat Med* | 2012 | [PMID:22237151](https://pubmed.ncbi.nlm.nih.gov/22237151/) · [doi](https://doi.org/10.1038/nm.2651) |
+| 17 | Structure-Based Design of the Indole-Substituted Triazolopyrimidines as New EED-H3K27me3 Inhibitors for the Treatment of Lymphoma. *J Med Chem* | 2023 | [PMID:36580346](https://pubmed.ncbi.nlm.nih.gov/36580346/) · [doi](https://doi.org/10.1021/acs.jmedchem.2c02028) |
+| 18 | PINK1 regulates histone H3 trimethylation and gene expression by interaction with the polycomb protein EED/WAIT1. *Proc Natl Acad Sci U S A* — **retracted** | 2013 | [PMID:23959866](https://pubmed.ncbi.nlm.nih.gov/23959866/) · [doi](https://doi.org/10.1073/pnas.1216844110) |
+| 19 | Retraction for Berthier et al., PINK1 regulates histone H3 trimethylation and gene expression by interaction with the polycomb protein EED/WAIT1. *Proc Natl Acad Sci U S A* | 2014 | [PMID:25331905](https://pubmed.ncbi.nlm.nih.gov/25331905/) · [doi](https://doi.org/10.1073/pnas.1419356111) |
 
 Citation metadata from PubMed.
 
@@ -151,15 +190,16 @@ Citation metadata from PubMed.
   "gene": "EED",
   "hgnc_id": "HGNC:3188",
   "aliases": [
+    "COGIS",
+    "HEED",
+    "hEED",
     "WAIT1",
     "WAIT-1",
-    "COGIS",
-    "embryonic ectoderm development",
-    "hEED"
+    "embryonic ectoderm development"
   ],
-  "generated": "2026-12-04",
-  "verdict": "contested",
-  "summary": "EED is a core PRC2 subunit whose loss is the defining lesion of malignant peripheral nerve sheath tumour and, newly, drives aggressive squamous cell carcinoma — but PRC2 is a required dependency in other tumours, EED over-expression marks poor survival in cholangiocarcinoma, and allosteric EED inhibitors shrink lymphoma and colon tumours. The gene matters; its sign depends on the tumour type, and all six panels assert a single one.",
+  "generated": "2026-12-09",
+  "verdict": "established",
+  "summary": "EED is carried by NCG as a known cancer driver and by six further sources, so it is established as cancer-associated. It is a core PRC2 subunit whose loss is the defining lesion of malignant peripheral nerve sheath tumour and, newly, drives aggressive squamous cell carcinoma - but PRC2 is a required dependency in other tumours, EED over-expression marks poor survival in cholangiocarcinoma, and allosteric EED inhibitors shrink lymphoma and colon tumours. The gene matters; its sign depends on the tumour type, and all six panels assert a single one. That is a reporting-rule problem per cancer type, and it is what this file records.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -180,11 +220,19 @@ Citation metadata from PubMed.
     {
       "group": "haematological",
       "label": "Haematological",
-      "classes": [],
-      "confidence": "none",
-      "assessed": false,
-      "entities": [],
-      "note": "No panel in this repository lists EED in the haematological group, so no haematological claim was under review and that literature was not searched. This row marks an open question, not a finding that EED has no haematological role."
+      "classes": [
+        "tsg",
+        "onco"
+      ],
+      "confidence": "moderate",
+      "assessed": true,
+      "entities": [
+        "early T-cell precursor acute lymphoblastic leukaemia",
+        "T-cell acute lymphoblastic leukaemia",
+        "MLL-rearranged acute myeloid leukaemia",
+        "germinal-centre B-cell lymphoma"
+      ],
+      "note": "Reviewed this pass rather than carried as a gap: EED is named among the recurrently inactivated histone-modifying genes in 48% of early T-cell precursor ALL (PMID:22237106), PRC2 loss-of-function occurs in 25% of T-ALL (PMID:22237151), and Eed haploinsufficiency drives murine leukaemogenesis (PMID:27432459) — the tsg arm. The onco arm is a dependency: suppressing Eed arrests MLL-AF9 leukaemia (PMID:22469984) and allosteric EED inhibitors regress lymphoma xenografts (PMID:28135235, PMID:36580346). `treatment` is deliberately not recorded, because those inhibitors are preclinical and no EED assay selects who is treated."
     },
     {
       "group": "paediatric",
@@ -195,16 +243,12 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "No paediatric cohort establishes EED as a driver under the symbol or any alias, and EED is absent from the 149 putative driver genes of the childhood pan-cancer landscape; the ITCC entry is the adult call carried across. Germline EED hypomorphs cause Cohen-Gibson overgrowth syndrome, which is not itself a documented tumour predisposition."
+      "note": "No paediatric cohort establishes EED as a driver under the symbol or any alias, and EED is absent from the 149 putative driver genes of the childhood pan-cancer landscape; the paediatric entry is the adult call carried across. Germline EED hypomorphs cause Cohen-Gibson overgrowth syndrome, which is not itself a documented tumour predisposition."
     }
   ],
   "events": [
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -229,9 +273,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -250,9 +291,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -265,9 +303,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -280,9 +315,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -294,355 +326,136 @@ Citation metadata from PubMed.
       "note": "No study of structural-variant breakpoints in the EED gene body was found under the symbol or any alias."
     }
   ],
-  "panel_claims": {
-    "gene": "EED",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 5 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:25240281",
@@ -811,7 +624,68 @@ Citation metadata from PubMed.
       "url": "https://pubmed.ncbi.nlm.nih.gov/23770567/",
       "verified": "pubmed",
       "verified_on": "2026-12-04"
+    },
+    {
+      "id": "PMID:22237106",
+      "type": "publication",
+      "title": "The genetic basis of early T-cell precursor acute lymphoblastic leukaemia.",
+      "journal": "Nature",
+      "year": 2012,
+      "pmid": "22237106",
+      "doi": "10.1038/nature10725",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22237106/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:22237151",
+      "type": "publication",
+      "title": "Genetic inactivation of the polycomb repressive complex 2 in T cell acute lymphoblastic leukemia.",
+      "journal": "Nature medicine",
+      "year": 2012,
+      "pmid": "22237151",
+      "doi": "10.1038/nm.2651",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22237151/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:36580346",
+      "type": "publication",
+      "title": "Structure-Based Design of the Indole-Substituted Triazolopyrimidines as New EED-H3K27me3 Inhibitors for the Treatment of Lymphoma.",
+      "journal": "Journal of medicinal chemistry",
+      "year": 2023,
+      "pmid": "36580346",
+      "doi": "10.1021/acs.jmedchem.2c02028",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36580346/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:23959866",
+      "type": "publication",
+      "title": "PINK1 regulates histone H3 trimethylation and gene expression by interaction with the polycomb protein EED/WAIT1.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "year": 2013,
+      "pmid": "23959866",
+      "doi": "10.1073/pnas.1216844110",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23959866/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:25331905",
+      "type": "publication",
+      "title": "Retraction for Berthier et al., PINK1 regulates histone H3 trimethylation and gene expression by interaction with the polycomb protein EED/WAIT1.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "year": 2014,
+      "pmid": "25331905",
+      "doi": "10.1073/pnas.1419356111",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25331905/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
     }
-  ]
+  ],
+  "aliases_source": "NCBI Gene GeneID:8726, read 2026-12-08 (otheraliases: COGIS, HEED, WAIT1; other designations: polycomb protein EED, WD protein associating with integrin cytoplasmic tails 1). All were searched; see the alias table under Sources."
 }
 ```

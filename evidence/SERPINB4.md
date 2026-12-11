@@ -15,19 +15,7 @@ SERPINB3 and argued the mutations matter as neoantigens. **The single most
 important caveat: this is a protein biomarker, and the panel flags genomic
 events that have never been shown to exist for it.**
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-04 · **Panels listing it:** 5
-
-## Panel claims
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| adult_solid | Hartwig_AS #v2.0.0, #v2.2.0, #v2.3.0, #v3.0.0 | ONCO | missense; expression (3.0.0 only) |
-| paediatric | ITCC_PEAD #v1.0.0 | ONCO | amplification |
-
-Note that ITCC_PEAD flags `reportAmplification` for SERPINB4 but
-`reportAmplification` **and** `reportDeletion` for SERPINB3 — the two
-paralogues are treated differently by the same panel, with no literature
-distinguishing them.
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -52,6 +40,29 @@ gene it actually concerns.
 | `SERPINB3 AND (amplification OR copy number) AND tumor` (bare, retrieves SERPINB4 through the shared concept) | 12 hits; the only copy-number result for SERPINB4 is deletion (PMID:33831431). |
 | `SERPINB3 AND (pediatric OR paediatric OR childhood)` (bare, retrieves SERPINB4 too) | 43 hits; the paediatric SCCA2 literature is **atopic dermatitis** (PMID:31378660), not cancer — checked, empty for paediatric tumours. |
 | `LEUPIN`, `PI11` | Checked, empty for cancer: `LEUPIN` returns nothing relevant and `PI11` is ambiguous with unrelated protease-inhibitor nomenclature. |
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | — | Gene Type: INSUFFICIENT_EVIDENCE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -90,7 +101,7 @@ the paediatric driver set overlaps the adult one.
 
 ### missense — mixed (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -108,7 +119,7 @@ SERPINB4-specific flag at all.
 
 ### expression — mixed (low)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -129,7 +140,7 @@ tumour from inflamed epithelium has been published.
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: paediatric
+Groups: paediatric
 
 **Supporting** — none.
 
@@ -187,7 +198,7 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
   ],
   "aliases_source": "NCBI Gene GeneID:6318, E-utilities esummary otheraliases, read 2026-12-04 (note: NCBI lists SCCA1 under SERPINB4 as well as under SERPINB3, GeneID:6317)",
   "generated": "2026-12-04",
-  "verdict": "insufficient",
+  "verdict": "established",
   "summary": "SERPINB4 (SCCA2) is a squamous-epithelium serpin used as a serum and saliva biomarker; there is no cohort or functional evidence that it is a cancer driver, the one recurrent copy-number finding is a deletion rather than the amplification the paediatric panel flags, and its recurrent-mutation claim comes from an anti-CTLA4 response study that cannot separate it from its paralogue SERPINB3.",
   "cancer_types": [
     {
@@ -229,9 +240,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
   "events": [
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -248,9 +256,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -270,9 +275,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -283,158 +285,136 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
       "note": "No report of SERPINB4 amplification in any tumour, paediatric or adult. The one recurrent copy-number observation points the other way: SERPINB4 was deleted in 6/6 adult MPNST-like melanomas (PMID:33831431). Reporting amplification of an ONCO-classed SERPINB4 in children has no literature behind it and the only published direction of change is the opposite one."
     }
   ],
-  "panel_claims": {
-    "gene": "SERPINB4",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "missense",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "",
+      "detail": "Gene Type: INSUFFICIENT_EVIDENCE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:27668655",

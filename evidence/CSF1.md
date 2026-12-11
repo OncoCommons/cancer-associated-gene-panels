@@ -1,20 +1,31 @@
 # CSF1 — evidence as a cancer driver
 
-CSF1 (colony stimulating factor 1, M-CSF) is a real driver in one adult solid tumour type, and it drives it by gain of function. In tenosynovial giant cell tumour and pigmented villonodular synovitis, a translocation at 1p13 puts CSF1 under a foreign promoter — most often COL6A3 — and removes the 3' sequence that normally restrains its expression; the resulting CSF1 overexpression recruits the non-neoplastic cells that make up the bulk of the lesion. CSF1R inhibition produces objective responses in a randomised phase 3 trial. This is the gene in the repository whose `likelihoodType` was actually reclassified between Hartwig panel versions, and the reclassification went the right way: Hartwig_AS 5.34 called CSF1 a **TSG** with the full loss-of-function flag set, and Hartwig_AS 3.0.0 calls it **ONCO** with `reportDisruption` alone. The literature supports 3.0.0 and contradicts 5.34. No publication supports CSF1 as a tumour suppressor.
+CSF1 (colony stimulating factor 1, M-CSF) is a real driver in one adult solid tumour type, and it drives it by gain of function. In tenosynovial giant cell tumour and pigmented villonodular synovitis, a translocation at 1p13 puts CSF1 under a foreign promoter — most often COL6A3 — and removes the 3' sequence that normally restrains its expression; the resulting CSF1 overexpression recruits the non-neoplastic cells that make up the bulk of the lesion. CSF1R inhibition produces objective responses in a randomised phase 3 trial. This gene was reclassified at some point, and the reclassification went the right way: an older **TSG** call with the full loss-of-function set gave way to **ONCO** with `disruption` alone. The literature supports the later call and contradicts the earlier one. No publication supports CSF1 as a tumour suppressor.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-02 · **Panels listing it:** 3
+**Verdict:** `established` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports the disagreement explicitly: the panels do not agree on this gene's class.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 5.34 | **TSG** | hotspot, missense, truncating, disruption, deletion |
-| `adult_solid` | Hartwig_AS 3.0.0 | **ONCO** | disruption |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | amplification |
-
-The version history matters, so it is worth laying out by creation date: CSF1 is TSG in **5.34** (2024-08-26), **absent entirely** from 2.0.0 (2025-04-10), 2.2.0 (2025-08-02) and 2.3.0 (2025-12-11), and returns as ONCO with a single flag in **3.0.0** (2026-09-01). It is also absent from the TSO500 panel. So the reclassification was not a quiet edit of one column: the gene was dropped for three releases and re-added under the opposite class and a much narrower event set.
+| CancerMine | listed | ONCO | Oncogene; 2 of 10 entries reach the threshold, best 4 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | — |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -38,13 +49,13 @@ What the haematological literature does show is CSF1 behaving as a secreted liga
 
 ### Paediatric — ONCO claimed, untested (low confidence)
 
-No publication indexed in PubMed studies CSF1 in paediatric cancer (`CSF1[Title] AND (pediatric OR paediatric OR childhood)[Title]` returns zero records). TGCT is overwhelmingly a disease of adults. The ITCC panel's ONCO class points in the right direction mechanistically, but its single flag — `reportAmplification` — is not the event the literature describes, and nothing has tested CSF1 amplification in children.
+No publication indexed in PubMed studies CSF1 in paediatric cancer (`CSF1[Title] AND (pediatric OR paediatric OR childhood)[Title]` returns zero records). TGCT is overwhelmingly a disease of adults. The paediatric ONCO class points in the right direction mechanistically, but its single event — `amplification` — is not the one the literature describes, and nothing has tested CSF1 amplification in children.
 
 ## Events
 
 ### disruption — supporting (high)
 
-Flags: `reportDisruption` · Groups: adult_solid (Hartwig 5.34 and 3.0.0)
+Groups: adult_solid
 
 **Supporting**
 
@@ -58,11 +69,11 @@ Flags: `reportDisruption` · Groups: adult_solid (Hartwig 5.34 and 3.0.0)
 
 - None found.
 
-This is the one CSF1 event the literature settles. Structural disruption of the CSF1 gene body is the defining lesion of TGCT/PVNS, it is present in the majority of cases across four independent series, the mechanism (loss of the exon 9 / 3'UTR negative regulatory element, promoter capture) is explicit, and pathway blockade works in a randomised trial. Hartwig_AS 3.0.0 setting `reportDisruption` and nothing else is the flag set that matches the published biology exactly.
+This is the one CSF1 event the literature settles. Structural disruption of the CSF1 gene body is the defining lesion of TGCT/PVNS, it is present in the majority of cases across four independent series, the mechanism (loss of the exon 9 / 3'UTR negative regulatory element, promoter capture) is explicit, and pathway blockade works in a randomised trial. Reporting `disruption` and nothing else is the event set that matches the published biology exactly.
 
 ### hotspot — refuting (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid (Hartwig 5.34 only)
+Groups: adult_solid
 
 **Supporting**
 
@@ -76,7 +87,7 @@ Whole-exome sequencing with targeted validation across 34 TGCTs — the tumour t
 
 ### missense — refuting (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid (Hartwig 5.34 only)
+Groups: adult_solid
 
 **Supporting**
 
@@ -90,7 +101,7 @@ Same argument. The comprehensive genomic characterisation of the CSF1-driven tum
 
 ### truncating — mixed (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid (Hartwig 5.34 only)
+Groups: adult_solid
 
 **Supporting**
 
@@ -105,7 +116,7 @@ This is the interesting one, and it is probably where the TSG call came from. Lo
 
 ### deletion — untested
 
-Flags: `reportDeletion` · Groups: adult_solid (Hartwig 5.34 only)
+Groups: adult_solid
 
 **Supporting**
 
@@ -119,7 +130,7 @@ No study reports recurrent homozygous deletion of CSF1 in any cancer. Searched `
 
 ### amplification — untested
 
-Flags: `reportAmplification` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -129,7 +140,7 @@ Flags: `reportAmplification` · Groups: paediatric
 
 - none found.
 
-Set only by the ITCC paediatric panel. No publication reports CSF1 amplification as a recurrent or functional event, in children or adults. The published route to CSF1 overexpression is rearrangement, not copy gain.
+Reported only in paediatric disease. No publication reports CSF1 amplification as a recurrent or functional event, in children or adults. The published route to CSF1 overexpression is rearrangement, not copy gain.
 
 ## Evidence against
 
@@ -185,7 +196,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:1435 (CSF-1, MCSF, PG-M-CSF), read 2026-12-07; M-CSF and the spelled-out \"macrophage colony-stimulating factor\" added from the titles PubMed returned, which is how the pre-1995 haematology literature names the gene.",
   "generated": "2026-12-02",
   "verdict": "established",
-  "summary": "CSF1 is an established oncogene in tenosynovial giant cell tumour and pigmented villonodular synovitis, where a 1p13 rearrangement (most often to COL6A3) captures a foreign promoter and deletes the exon 9 negative regulator, raising CSF1 expression; CSF1R inhibition gave a 39% response rate versus 0% on placebo in a randomised phase 3 trial. The Hartwig_AS 5.34 TSG call with hotspot, missense, truncating and deletion flags is not supported by any publication; Hartwig_AS 3.0.0's ONCO call with reportDisruption alone matches the published mechanism exactly.",
+  "summary": "CSF1 is an established oncogene in tenosynovial giant cell tumour and pigmented villonodular synovitis, where a 1p13 rearrangement (most often to COL6A3) captures a foreign promoter and deletes the exon 9 negative regulator, raising CSF1 expression; CSF1R inhibition gave a 39% response rate versus 0% on placebo in a randomised phase 3 trial. The older TSG call with hotspot, missense, truncating and deletion reporting is not supported by any publication; the later ONCO call with disruption alone matches the published mechanism exactly.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -226,15 +237,12 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "No publication indexed in PubMed studies CSF1 in paediatric cancer; the class is mechanistically plausible but the flag the ITCC panel sets (amplification) is not the published event."
+      "note": "No publication indexed in PubMed studies CSF1 in paediatric cancer; the class is mechanistically plausible but the paediatric event (amplification) is not the published one."
     }
   ],
   "events": [
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -252,9 +260,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -268,9 +273,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -284,10 +286,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -304,9 +302,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -318,9 +313,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -331,138 +323,136 @@ Citation metadata from PubMed.
       "note": "No publication reports CSF1 amplification as a recurrent or functional event in children or adults; the published route to CSF1 overexpression is rearrangement."
     }
   ],
-  "panel_claims": {
-    "gene": "CSF1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-3.0.0",
-          "hartwig-wgts-panel-5.34"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "disruption",
-          "hotspot",
-          "missense",
-          "truncating",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 2 of 10 entries reach the threshold, best 4 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:16407111",

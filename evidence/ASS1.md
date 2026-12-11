@@ -1,19 +1,31 @@
 # ASS1 — evidence as a cancer driver
 
-ASS1 encodes argininosuccinate synthase 1, the rate-limiting enzyme of arginine biosynthesis and a urea-cycle component. All five panels call it a tumour suppressor and all five report exactly one event: homozygous deletion. The tumour suppressor half of that is well founded — loss of ASS1 is recurrent across many tumour types, is independently prognostic, has a demonstrated growth-promoting mechanism (diverting aspartate into pyrimidine synthesis), and makes the tumour arginine-auxotrophic and therefore susceptible to arginine-depleting therapy. The event half is the problem. Every published mechanism of ASS1 loss in cancer is epigenetic or transcriptional: promoter hypermethylation, or repression through a DEC1–HIF-1α–c-Myc axis that works independently of methylation. A PubMed search for ASS1 with homozygous deletion or copy-number loss in cancer returned nothing at all. The caveat that matters: `reportDeletion=TRUE` is very likely looking for the wrong lesion, and will miss most of the ASS1 loss that is clinically meaningful.
+ASS1 encodes argininosuccinate synthase 1, the rate-limiting enzyme of arginine biosynthesis and a urea-cycle component. The received call is tumour suppressor, with exactly one reported event: homozygous deletion. The tumour suppressor half of that is well founded — loss of ASS1 is recurrent across many tumour types, is independently prognostic, has a demonstrated growth-promoting mechanism (diverting aspartate into pyrimidine synthesis), and makes the tumour arginine-auxotrophic and therefore susceptible to arginine-depleting therapy. The event half is the problem. Every published mechanism of ASS1 loss in cancer is epigenetic or transcriptional: promoter hypermethylation, or repression through a DEC1–HIF-1α–c-Myc axis that works independently of methylation. A PubMed search for ASS1 with homozygous deletion or copy-number loss in cancer returned nothing at all. The caveat that matters: deletion reporting is very likely looking for the wrong lesion, and will miss most of the ASS1 loss that is clinically meaningful.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-02 · **Panels listing it:** 5
+**Verdict:** `likely` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds ASS1 in two cancer type groups. Every panel agrees on both the class and the event, which makes this the most internally consistent of the five genes in this batch — and the consistency is the reason the single flag deserves scrutiny.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | TSG | deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | TSG | deletion |
-
-ASS1 is absent from Hartwig_AS 5.34 and from TSO500_AS 2.3.0. Unlike ACOX1, AKT2 and AKT3, no flags were added in Hartwig_AS 3.0.0 — the claim has been stable since 2.0.0.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 8 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -35,7 +47,7 @@ One relevant study. In osteosarcoma, ASS was the most significantly differential
 
 ### deletion — mixed (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -56,7 +68,7 @@ The nasopharyngeal series says the same thing independently: ASS1 promoter hyper
 
 Direct evidence for the panel's event is absent. A PubMed search for ASS1 together with homozygous deletion or copy-number loss in cancer returned zero articles. No publication reporting recurrent homozygous ASS1 deletion in any tumour type was found in this review.
 
-So the direction is `mixed`, and the split is unusual: it is not a disagreement about whether ASS1 loss matters — it clearly does — but about whether a copy-number deletion call is the right instrument for detecting it. Where a homozygous ASS1 deletion genuinely occurs it is very likely worth reporting, and the ADI-PEG20 rationale would apply. But the great majority of ASS1-deficient tumours in the published literature have an intact ASS1 locus and a silenced one, and `reportDeletion` will not see them.
+So the direction is `mixed`, and the split is unusual: it is not a disagreement about whether ASS1 loss matters — it clearly does — but about whether a copy-number deletion call is the right instrument for detecting it. Where a homozygous ASS1 deletion genuinely occurs it is very likely worth reporting, and the ADI-PEG20 rationale would apply. But the great majority of ASS1-deficient tumours in the published literature have an intact ASS1 locus and a silenced one, and deletion reporting will not see them.
 
 ## Evidence against
 
@@ -145,9 +157,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -168,150 +177,136 @@ Citation metadata from PubMed.
       "note": "The split is not about whether ASS1 loss matters - it clearly does - but about whether a copy-number deletion call detects it. The myxofibrosarcoma paper is cited on both sides on purpose: it establishes ASS1 as a functional tumour suppressor and identifies the mechanism of loss as promoter hypermethylation, with expression restored by 5-aza-2'-deoxycytidine in two of three deficient lines; nasopharyngeal carcinoma shows the same (methylation in 8 of 10 nodal metastases), and a second route is DEC1-HIF-1α-c-Myc transcriptional repression explicitly independent of methylation. A PubMed search for ASS1 with homozygous deletion or copy-number loss in cancer returned zero articles."
     }
   ],
-  "panel_claims": {
-    "gene": "ASS1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 8 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:26560030",

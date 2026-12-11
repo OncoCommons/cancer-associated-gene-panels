@@ -1,10 +1,10 @@
 # ACOX1 — evidence as a cancer driver
 
 ACOX1 encodes acyl-CoA oxidase 1, the first and rate-limiting enzyme of
-peroxisomal fatty-acid β-oxidation. Four Hartwig adult solid panels call it an
-oncogene and report amplification (3.0.0 adds high expression and novel splice
-junctions); the ITCC paediatric panel calls it a tumour suppressor and reports
-missense, truncating and disruptive variants. Neither call is supported by
+peroxisomal fatty-acid β-oxidation. It is called an oncogene with amplification
+reporting in adult solid tumours, and a tumour suppressor with missense,
+truncating and disruptive reporting in paediatric disease. Neither call is
+supported by
 somatic cancer genomics: ACOX1 is absent from OncoKB's cancer gene list and
 from the Cancer Gene Census, and no publication reports it as a recurrently
 amplified or recurrently mutated driver. The literature that does exist pulls
@@ -16,8 +16,8 @@ state. A third strand, new to this review, sits outside the driver question
 entirely: in chronic lymphocytic leukaemia, myeloma and lymphoma, ACOX1 is a
 metabolic dependency and a drug target, with an orally available inhibitor
 active in xenografts. The most important caveat remains the direction one —
-the adult solid panels report ACOX1 gain, and most of the published evidence
-is about ACOX1 loss.
+adult solid reporting is built around ACOX1 gain, and most of the published
+evidence is about ACOX1 loss.
 
 **Verdict:** `mixed-signals` · **Reviewed:** 2026-12-08
 
@@ -31,6 +31,29 @@ The verdict is negative about the driver claim, so the breadth of the query matt
 | `PALMCOX` | NCBI Gene "Also known as" (GeneID 51) | Nothing in cancer. |
 | `SCOX`, `MITCH` | NCBI Gene "Also known as" | Two hits combined with cancer terms, neither about this gene; `MITCH` is used as a study acronym. |
 | `AOX`, `ACOX` | NCBI Gene "Also known as" | A symbol trap. `AOX[Title]` with cancer terms returns an antioxidant-nanoparticle paper and a hepatocellular study about **AOX1** (aldehyde oxidase 1), a different gene. Nothing retrieved under these symbols is evidence about ACOX1. |
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 1 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -48,7 +71,7 @@ That is a `treatment` class of the **target** kind, and nothing here is a driver
 
 ### Paediatric — no driver role supported (low confidence)
 
-No paediatric cancer study of ACOX1 was found. The paediatric ACOX1 literature is about peroxisomal acyl-CoA oxidase deficiency, a rare autosomal **recessive** neurodegenerative disorder caused by biallelic loss-of-function ACOX1 variants — frameshift and missense compound heterozygotes presenting with hypotonia, seizures, developmental delay and cerebellar white-matter disease ([PMID:33234382](https://pubmed.ncbi.nlm.nih.gov/33234382/) · [PMID:26965209](https://pubmed.ncbi.nlm.nih.gov/26965209/)). No cancer predisposition is described there, and ACOX1 is not among the drivers reported in the paediatric pan-cancer landscape ([PMID:29489755](https://pubmed.ncbi.nlm.nih.gov/29489755/)). The group is recorded as reviewed with class `none`: the ITCC panel's TSG call is the panel's, not the literature's, and this review does not carry it forward.
+No paediatric cancer study of ACOX1 was found. The paediatric ACOX1 literature is about peroxisomal acyl-CoA oxidase deficiency, a rare autosomal **recessive** neurodegenerative disorder caused by biallelic loss-of-function ACOX1 variants — frameshift and missense compound heterozygotes presenting with hypotonia, seizures, developmental delay and cerebellar white-matter disease ([PMID:33234382](https://pubmed.ncbi.nlm.nih.gov/33234382/) · [PMID:26965209](https://pubmed.ncbi.nlm.nih.gov/26965209/)). No cancer predisposition is described there, and ACOX1 is not among the drivers reported in the paediatric pan-cancer landscape ([PMID:29489755](https://pubmed.ncbi.nlm.nih.gov/29489755/)). The group is recorded as reviewed with class `none`: a paediatric TSG call is not the literature's, and this review does not carry it forward.
 
 ## Events
 
@@ -82,7 +105,7 @@ Groups: adult_solid
 - ACOX1 overexpression raises ROS, activates autophagy and suppresses colorectal proliferation and migration; low expression predicts worse survival. ([PMID:39849090](https://pubmed.ncbi.nlm.nih.gov/39849090/))
 - Loss, not gain, of ACOX1 marks clear cell renal cell carcinoma. ([PMID:37724116](https://pubmed.ncbi.nlm.nih.gov/37724116/))
 
-Genuinely tissue-dependent, which is why the direction is mixed and the confidence low. A pan-cancer `reportHighExpression=TRUE` flag will be right in liver and oral squamous disease and wrong in colon and kidney. Note also that the liver evidence is for ACOX1 *enzymatic activity* driven by a post-translational modification, which an RNA-level high-expression call does not measure.
+Genuinely tissue-dependent, which is why the direction is mixed and the confidence low. A pan-cancer high-expression call will be right in liver and oral squamous disease and wrong in colon and kidney. Note also that the liver evidence is for ACOX1 *enzymatic activity* driven by a post-translational modification, which an RNA-level high-expression call does not measure.
 
 ### splice_junction — untested (low)
 
@@ -138,29 +161,6 @@ Searched deliberately: PubMed for ACOX1 combined with `passenger`, `artefact`, `
 
 ACOX1 was also tested against the standard significance-artefact argument — that long, late-replicating and highly expressed genes reach statistical significance spuriously ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)). That argument does not apply here, because ACOX1's presence on these panels does not appear to rest on a recurrence p-value from any published cohort at all. The more likely explanation is an expression- or pathway-derived inclusion rather than a driver-discovery one, and the maintainers are better placed than this review to say which.
 
-## Resource coverage
-
-Checked on 2026-12-08. `resource_hits.py` reports ACOX1 in **no source at all** in UMCCR's `gene_panels` membership table, and the web checks agree: it is not in OncoKB's cancer gene list, not in the Cancer Gene Census gene set in either mirror, and not in CACAO. For a gene carried by four Hartwig adult-solid panels, that is the most informative line in this file — nobody else is carrying it.
-
-| Resource | Status | What it says |
-| --- | --- | --- |
-| CancerMine | absent | — |
-| NCG (known) | absent | — |
-| CGC tier 1 | absent | Not in the Cancer Gene Census gene set in either mirror checked |
-| CACAO | absent | No entry in the hotspot, CIViC or ClinVar GRCh38 tables |
-| CPSR | absent | — |
-| CGC tier 2 | absent | — |
-| AZ300 | unchecked | No public gene list; not in the local UMCCR bundle |
-| Familial Cancer | unchecked | The PMCC FCC table in the local UMCCR germline bundle does not carry ACOX1, but it could not be confirmed to be this list |
-| OncoKB annotated | absent | Not among the 1247 genes in `cancerGeneList.txt` |
-| MSK-IMPACT | absent | — |
-| MSK-IMPACT Heme | absent | — |
-| PMCC-CCP | absent | — |
-| Illumina TSO500 | absent | Not in this repository's tso500-2.3.0 driver panel either |
-| Tempus xT | unchecked | Gene content published only in assay documentation |
-| FoundationOne CDx | absent | — |
-| FoundationOne Heme | absent | — |
-
 ## Sources
 
 Resolved through PubMed; titles, journals, years and DOIs are as the API returned them. Entries 1–11 were resolved on 2026-12-02 and carried forward, entries 12–14 on 2026-12-08. The database entry was read on 2026-12-08 and can change under a stable URL.
@@ -202,7 +202,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:51, \"Also known as\" field, read 2026-12-08",
   "generated": "2026-12-08",
   "verdict": "mixed-signals",
-  "summary": "ACOX1 has never been reported as a recurrently amplified or mutated cancer driver and no catalogue or clinical panel outside this repository carries it, yet the functional literature is not empty but divided: loss of ACOX1 promotes colorectal, renal and gastric tumours while raised ACOX1 activity is the harmful state in liver and oral squamous cancer. Either way the direction is wrong for the ONCO class and amplification flag the Hartwig adult solid panels assign.",
+  "summary": "ACOX1 has never been reported as a recurrently amplified or mutated cancer driver and no curated catalogue or clinical assay gene list carries it, yet the functional literature is not empty but divided: loss of ACOX1 promotes colorectal, renal and gastric tumours while raised ACOX1 activity is the harmful state in liver and oral squamous cancer. Either way the direction is wrong for an oncogene class with amplification reporting in adult solid tumours.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -245,7 +245,7 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "Reviewed and empty of cancer evidence: the paediatric ACOX1 literature is recessive peroxisomal acyl-CoA oxidase deficiency, a neurodegenerative disorder with no reported tumour risk, so the ITCC panel's TSG call is not carried forward."
+      "note": "Reviewed and empty of cancer evidence: the paediatric ACOX1 literature is recessive peroxisomal acyl-CoA oxidase deficiency, a neurodegenerative disorder with no reported tumour risk, so a paediatric TSG call is not carried forward."
     }
   ],
   "events": [
@@ -290,7 +290,7 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "The flag was introduced in Hartwig_AS 3.0.0 and nothing published addresses novel ACOX1 splice junctions in tumours either way."
+      "note": "Nothing published addresses novel ACOX1 splice junctions in tumours either way."
     },
     {
       "event": "missense",
@@ -335,129 +335,129 @@ Citation metadata from PubMed.
       "resource": "cancermine",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "in CancerMine but BELOW the threshold: 1 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
       "url": "http://bionlp.bcgsc.ca/cancermine/",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "ncg",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in NCG",
       "url": "http://network-cancer-genes.org/",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "cgc_tier1",
       "status": "absent",
       "role": "",
-      "detail": "Not in the Cancer Gene Census gene set in either mirror checked (OncoKB cancerGeneList.txt COSMIC CGC v99 column; ICGC Cancer Gene Census gene set, 717 genes)",
+      "detail": "not in the OncoKB cancer gene list",
       "url": "https://cancer.sanger.ac.uk/census",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "cacao",
       "status": "absent",
       "role": "",
-      "detail": "No ACOX1 row in the GRCh38 hotspot, CIViC or ClinVar pathogenic tables",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
       "url": "https://github.com/sigven/cacao",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "cpsr",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in the membership table",
       "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "cgc_tier2",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in the OncoKB cancer gene list",
       "url": "https://cancer.sanger.ac.uk/census",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "az300",
       "status": "unchecked",
       "role": "",
-      "detail": "No standalone public gene list and none in the local UMCCR gene_panels checkout",
+      "detail": "no public per-gene list under a stable URL",
       "url": "",
-      "checked_on": "2026-12-08"
+      "checked_on": ""
     },
     {
       "resource": "familial_cancer",
       "status": "unchecked",
       "role": "",
-      "detail": "The only familial-cancer source in the local UMCCR germline bundle is the PMCC FCC table, which does not carry ACOX1, but it could not be confirmed to be this list",
+      "detail": "no public per-gene list under a stable URL",
       "url": "",
-      "checked_on": "2026-12-08"
+      "checked_on": ""
     },
     {
       "resource": "oncokb",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in the OncoKB cancer gene list",
       "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "mskcc_impact",
       "status": "absent",
       "role": "",
-      "detail": "",
-      "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "mskcc_heme",
       "status": "absent",
       "role": "",
-      "detail": "",
-      "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "pmcc_ccp",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in the membership table",
       "url": "https://www.petermac.org/",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "illumina_ts500",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in the membership table",
       "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "tempus",
       "status": "unchecked",
       "role": "",
-      "detail": "Gene content is published in assay documentation rather than as a fetchable list",
+      "detail": "no public per-gene list under a stable URL",
       "url": "https://www.tempus.com/oncology/genomic-profiling/",
-      "checked_on": "2026-12-08"
+      "checked_on": ""
     },
     {
       "resource": "foundation_one",
       "status": "absent",
       "role": "",
-      "detail": "",
-      "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "foundation_heme",
       "status": "absent",
       "role": "",
-      "detail": "",
-      "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
     }
   ],
   "sources": [

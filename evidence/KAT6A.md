@@ -1,19 +1,31 @@
 # KAT6A — evidence as a cancer driver
 
-KAT6A (MOZ, MYST3) is a lysine acetyltransferase best known as the 8p11 partner in the t(8;16) fusion of acute monocytic leukaemia. That is a haematological claim, and no panel in this repository makes it — KAT6A is absent from the IntOGen haematological panel and is listed only on adult solid and paediatric panels as ONCO. The obvious hypothesis is that an AML gene has been carried into the wrong setting. It does not survive the literature. KAT6A sits in the 8p11-p12 amplicon, which is present in 12–15% of breast cancers; it was identified by RNAi screening as a driving oncogene in luminal breast cancer, it is amplified in 11% and overexpressed in 15% of breast tumours where it transcriptionally activates ERα, and a phase 1 trial of the selective KAT6A/KAT6B inhibitor PF-07248144 in ER+/HER2− metastatic breast cancer reported a 30.2% objective response rate in combination with fulvestrant. The adult solid ONCO call with `reportAmplification` and `reportHighExpression` is one of the better-supported entries in this batch. The weak flags are the point-mutation ones, and there is a specific hazard behind them: KAT6A has a well-described *germline* de novo missense hotspot that causes a severe neurodevelopmental syndrome, not cancer.
+KAT6A (MOZ, MYST3) is a lysine acetyltransferase best known as the 8p11 partner in the t(8;16) fusion of acute monocytic leukaemia. That is a haematological claim, and none of the curated calls here make it — KAT6A is absent from the haematological set and is called ONCO in adult solid and paediatric settings only. The obvious hypothesis is that an AML gene has been carried into the wrong setting. It does not survive the literature. KAT6A sits in the 8p11-p12 amplicon, which is present in 12–15% of breast cancers; it was identified by RNAi screening as a driving oncogene in luminal breast cancer, it is amplified in 11% and overexpressed in 15% of breast tumours where it transcriptionally activates ERα, and a phase 1 trial of the selective KAT6A/KAT6B inhibitor PF-07248144 in ER+/HER2− metastatic breast cancer reported a 30.2% objective response rate in combination with fulvestrant. The adult solid ONCO call with `amplification` and `expression` is one of the better-supported entries in this batch. The weak flags are the point-mutation ones, and there is a specific hazard behind them: KAT6A has a well-described *germline* de novo missense hotspot that causes a severe neurodevelopmental syndrome, not cancer.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-03 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds KAT6A in two groups, both ONCO, with the panels agreeing on class and differing on which events they report.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0, TSO500_AS 2.3.0 | ONCO | amplification (all), expression (3.0.0 only), hotspot + missense (TSO500 only) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification |
-
-KAT6A is absent from Hartwig_AS 5.34 and from the IntOGen haematological panel. The second absence is the odd one: the gene's oldest and most secure cancer role is in AML.
+| CancerMine | listed | ONCO | Oncogene; 3 of 11 entries reach the threshold, best 6 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 2 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | — | Gene Type: INSUFFICIENT_EVIDENCE |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -45,7 +57,7 @@ This is recorded here for completeness; no panel in this repository claims it, w
 
 ### amplification — supporting (high)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -62,7 +74,7 @@ The best-supported flag on this gene in this repository, and the one all five ad
 
 ### expression — supporting (high)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -74,11 +86,11 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found.
 
-Unusually well founded for an expression flag, because the expression here is not a correlative observation but a mechanistically explained consequence of a defined amplicon with a therapeutic readout attached. Only Hartwig_AS 3.0.0 sets it.
+Unusually well founded for an expression flag, because the expression here is not a correlative observation but a mechanistically explained consequence of a defined amplicon with a therapeutic readout attached. It is reported in only one adult solid setting.
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid (TSO500_AS only), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -88,7 +100,7 @@ No publication reporting a recurrent somatic KAT6A hotspot residue in cancer was
 
 ### missense — untested (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid (TSO500_AS only), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -98,7 +110,7 @@ The same search space returns germline disease rather than somatic cancer. Genot
 
 ### disruption — supporting (high), but in a setting no panel here covers
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -110,7 +122,7 @@ Flags: `reportDisruption` · Groups: paediatric
 
 - None found.
 
-The flag is right and it is on the wrong panel. KAT6A structural disruption is a leukaemia event. The ITCC paediatric panel is the only one in this repository that sets it; the IntOGen haematological panel, where it belongs, does not list the gene at all. No report of recurrent KAT6A structural disruption in a paediatric *solid* tumour was found.
+The event is right and it is in the wrong setting. KAT6A structural disruption is a leukaemia event. It is reported in paediatric cancers only; the haematological set, where it belongs, does not list the gene at all. No report of recurrent KAT6A structural disruption in a paediatric *solid* tumour was found.
 
 ## Evidence against
 
@@ -153,7 +165,7 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-03",
   "verdict": "established",
-  "summary": "KAT6A is an established oncogene in adult solid tumours, not only in leukaemia: it sits in the 8p11-p12 amplicon found in 12-15% of breast cancers, was identified by RNAi screening as a driving oncogene in luminal breast cancer, transcriptionally activates ERα, and a phase 1 trial of the selective KAT6A/KAT6B inhibitor PF-07248144 with fulvestrant in ER+/HER2− metastatic breast cancer reported a 30.2% objective response rate. The adult solid listing holds; the weak flags are reportSomaticHotspot and reportMissense, whose only published KAT6A hotspot is a germline de novo one causing a neurodevelopmental syndrome.",
+  "summary": "KAT6A is an established oncogene in adult solid tumours, not only in leukaemia: it sits in the 8p11-p12 amplicon found in 12-15% of breast cancers, was identified by RNAi screening as a driving oncogene in luminal breast cancer, transcriptionally activates ERα, and a phase 1 trial of the selective KAT6A/KAT6B inhibitor PF-07248144 with fulvestrant in ER+/HER2− metastatic breast cancer reported a 30.2% objective response rate. The adult solid listing holds; the weak flags are hotspot and missense, whose only published KAT6A hotspot is a germline de novo one causing a neurodevelopmental syndrome.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -198,9 +210,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -218,9 +227,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -232,13 +238,10 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
         "PMID:32877461"
       ],
       "refuting": [],
-      "note": "Unusually well founded for an expression flag: overexpression occurs in 15% of breast tumours and correlates with worse outcome in ER+ disease, but the claim does not rest on that correlation. KAT6A binds the proximal promoter of the ERα gene and activates its transcription, an effect abolished by HAT-domain-inactivating mutations, so the raised expression is the mechanistic consequence of a defined amplicon, with copy number and mRNA tightly correlated in endometrial serous carcinoma. Only Hartwig_AS 3.0.0 sets this flag."
+      "note": "Unusually well founded for an expression flag: overexpression occurs in 15% of breast tumours and correlates with worse outcome in ER+ disease, but the claim does not rest on that correlation. KAT6A binds the proximal promoter of the ERα gene and activates its transcription, an effect abolished by HAT-domain-inactivating mutations, so the raised expression is the mechanistic consequence of a defined amplicon, with copy number and mRNA tightly correlated in endometrial serous carcinoma. Only the latest adult solid revision reports this event."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -250,13 +253,10 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
         "PMID:16613851"
       ],
       "refuting": [],
-      "note": "Well supported as a biological claim and on the wrong panel: KAT6A structural disruption means the t(8;16)(p11;p13) MOZ-CBP fusion of acute monocytic leukaemia, which blocks differentiation by antagonising the AML1 complex. The ITCC paediatric panel is the only panel in this repository that sets the flag, while the IntOGen haematological panel, where it belongs, does not list the gene at all. No report of recurrent KAT6A structural disruption in a paediatric solid tumour was found."
+      "note": "Well supported as a biological claim and in the wrong setting: KAT6A structural disruption means the t(8;16)(p11;p13) MOZ-CBP fusion of acute monocytic leukaemia, which blocks differentiation by antagonising the AML1 complex. It is reported in paediatric cancers only, while the haematological set, where it belongs, does not list the gene at all. No report of recurrent KAT6A structural disruption in a paediatric solid tumour was found."
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -265,13 +265,10 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "No publication reporting a recurrent somatic KAT6A hotspot residue in cancer was found; a title search across KAT6A, MYST3 and MOZ with mutation, hotspot or missense returns 22 papers dominated by germline neurodevelopmental reports. Only TSO500_AS 2.3.0 and the ITCC paediatric panel set this flag."
+      "note": "No publication reporting a recurrent somatic KAT6A hotspot residue in cancer was found; a title search across KAT6A, MYST3 and MOZ with mutation, hotspot or missense returns 22 papers dominated by germline neurodevelopmental reports. Reported only under a competing adult solid classification and in paediatric cancers."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -280,224 +277,139 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "No somatic cancer evidence found. There is a published KAT6A missense hotspot, but it is a germline de novo one: genotype-phenotype analysis of 76 patients with pathogenic KAT6A variants identified a likely hotspot location for de novo missense variants in KAT6A syndrome, a developmental disorder with intellectual disability, speech delay and microcephaly. Setting reportMissense on a paediatric panel for a gene whose only described hotspot is a severe germline neurodevelopmental one is a specific incidental-finding hazard, not neutral over-inclusion."
+      "note": "No somatic cancer evidence found. There is a published KAT6A missense hotspot, but it is a germline de novo one: genotype-phenotype analysis of 76 patients with pathogenic KAT6A variants identified a likely hotspot location for de novo missense variants in KAT6A syndrome, a developmental disorder with intellectual disability, speech delay and microcephaly. Setting missense on a paediatric panel for a gene whose only described hotspot is a severe germline neurodevelopmental one is a specific incidental-finding hazard, not neutral over-inclusion."
     }
   ],
-  "panel_claims": {
-    "gene": "KAT6A",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression",
-          "hotspot",
-          "missense"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 3 of 11 entries reach the threshold, best 6 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 2 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "",
+      "detail": "Gene Type: INSUFFICIENT_EVIDENCE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:25220592",

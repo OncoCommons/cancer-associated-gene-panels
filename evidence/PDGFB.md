@@ -1,20 +1,31 @@
 # PDGFB — evidence as a cancer driver
 
-PDGFB encodes the platelet-derived growth factor B chain, the c-sis proto-oncogene. Unlike most of the genes reviewed in this series, it has a genuine, specific, functionally understood and therapeutically actionable driver lesion: the **COL1A1-PDGFB fusion** of dermatofibrosarcoma protuberans and its juvenile form, giant cell fibroblastoma. The fusion deletes PDGFB exon 1 and places exon 2 under the COL1A1 promoter, releasing the growth factor from its normal regulation; the tumour then drives itself by autocrine stimulation of the PDGF receptor, and it responds to imatinib. The question for these panels is therefore not whether PDGFB is a driver — it is — but whether the events they flag can see the event that matters. **No panel in this repository flags a fusion.** The Hartwig adult panels flag amplification and high expression; the ITCC paediatric panel flags hotspot, missense, disruption, amplification and deletion. Two of those are reasonable proxies for the fusion, two have no cancer literature behind them, and one — missense — will preferentially surface germline loss-of-function alleles that cause a neurological disease, not a tumour.
+PDGFB encodes the platelet-derived growth factor B chain, the c-sis proto-oncogene. Unlike most of the genes reviewed in this series, it has a genuine, specific, functionally understood and therapeutically actionable driver lesion: the **COL1A1-PDGFB fusion** of dermatofibrosarcoma protuberans and its juvenile form, giant cell fibroblastoma. The fusion deletes PDGFB exon 1 and places exon 2 under the COL1A1 promoter, releasing the growth factor from its normal regulation; the tumour then drives itself by autocrine stimulation of the PDGF receptor, and it responds to imatinib. The question is therefore not whether PDGFB is a driver — it is — but whether the events reported can see the one that matters. **No fusion event is reportable here at all.** Adult solid reporting covers amplification and high expression; paediatric reporting covers hotspot, missense, disruption, amplification and deletion. Two of those are reasonable proxies for the fusion, two have no cancer literature behind them, and one — missense — will preferentially surface germline loss-of-function alleles that cause a neurological disease, not a tumour.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-03 · **Panels listing it:** 5
+**Verdict:** `established` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports no class disagreement: every panel calls PDGFB ONCO, which is correct. The disagreement is about events.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 | ONCO | amplification |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO | amplification, expression |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification, deletion |
-
-PDGFB is absent from Hartwig_AS 5.34 (2024-08-26) and was added at 2.0.0 (2025-04-10). It is absent from TSO500_AS 2.3.0 and from the IntOGen haematological panel.
+| CancerMine | listed | ONCO | Oncogene; 4 of 28 entries reach the threshold, best 4 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -34,13 +45,13 @@ No panel in this repository lists PDGFB in the haematological group, so no haema
 
 ### Paediatric — ONCO (high confidence)
 
-Same gene, same fusion, different cytogenetic form. Giant cell fibroblastoma, the juvenile form of DFSP, carries the same COL1A1-PDGFB fusion ([PMID:8988177](https://pubmed.ncbi.nlm.nih.gov/8988177/)). The form it takes is age-dependent in a way that matters directly for which flag will fire: rings have been observed mainly in adults, whereas **translocations have been reported in all paediatric cases** ([PMID:12661001](https://pubmed.ncbi.nlm.nih.gov/12661001/)). The ITCC panel's `reportDisruption` is therefore the right flag for the paediatric presentation, and the Hartwig panels' `reportAmplification` is — probably by accident — a reasonable proxy for the adult one.
+Same gene, same fusion, different cytogenetic form. Giant cell fibroblastoma, the juvenile form of DFSP, carries the same COL1A1-PDGFB fusion ([PMID:8988177](https://pubmed.ncbi.nlm.nih.gov/8988177/)). The form it takes is age-dependent in a way that matters directly for which flag will fire: rings have been observed mainly in adults, whereas **translocations have been reported in all paediatric cases** ([PMID:12661001](https://pubmed.ncbi.nlm.nih.gov/12661001/)). The paediatric `disruption` event is therefore the right one for the paediatric presentation, and the adult solid `amplification` is — probably by accident — a reasonable proxy for the adult one.
 
 ## Events
 
 ### disruption — supporting (high)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -55,7 +66,7 @@ The best-supported flag for this gene on any panel, and only the paediatric pane
 
 ### expression — supporting (high)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -67,11 +78,11 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found.
 
-Unusually for the `reportHighExpression` flags reviewed in this series, this one tracks the published mechanism rather than standing in for it. High PDGFB expression in a fibrohistiocytic skin lesion is the direct functional read-out of a COL1A1-PDGFB fusion. It will not tell you the fusion is there, but it is measuring the right thing.
+Unusually for the `expression` flags reviewed in this series, this one tracks the published mechanism rather than standing in for it. High PDGFB expression in a fibrohistiocytic skin lesion is the direct functional read-out of a COL1A1-PDGFB fusion. It will not tell you the fusion is there, but it is measuring the right thing.
 
 ### amplification — supporting (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -86,7 +97,7 @@ Moderate rather than high because the amplification is a *consequence of the fus
 
 ### missense — refuting (moderate)
 
-Flags: `reportMissense` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -96,11 +107,11 @@ Flags: `reportMissense` · Groups: paediatric
 
 - The substantial PDGFB point-mutation literature is a *loss-of-function* one in a non-malignant disease: nonsense and missense PDGFB mutations in six families cause idiopathic basal ganglia calcification, and mice carrying hypomorphic Pdgfb alleles develop age-expanding brain calcifications dependent on loss of endothelial PDGF-B — [PMID:23913003](https://pubmed.ncbi.nlm.nih.gov/23913003/)
 
-This is a mode-of-action mismatch in the opposite direction from the one this series usually finds. `reportMissense=TRUE` under `likelihoodType=ONCO` asserts that a PDGFB missense variant activates the gene. The published meaning of a PDGFB missense variant is that it inactivates it and causes a pericyte and blood-brain-barrier defect. In a paediatric tumour-only assay, such an allele would most likely be germline and would be reported as a somatic-looking activating oncogene event.
+This is a mode-of-action mismatch in the opposite direction from the one this series usually finds. `missense` under `likelihoodType=ONCO` asserts that a PDGFB missense variant activates the gene. The published meaning of a PDGFB missense variant is that it inactivates it and causes a pericyte and blood-brain-barrier defect. In a paediatric tumour-only assay, such an allele would most likely be germline and would be reported as a somatic-looking activating oncogene event.
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -114,7 +125,7 @@ A deletion flag cannot be reconciled with a gene whose driver mechanism is dereg
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -201,15 +212,12 @@ Citation metadata from PubMed.
         "giant cell fibroblastoma",
         "paediatric dermatofibrosarcoma protuberans"
       ],
-      "note": "Giant cell fibroblastoma, the juvenile form of DFSP, carries the same COL1A1-PDGFB fusion. The cytogenetic form is age-dependent: rings are mainly an adult finding while translocations have been reported in all paediatric cases, so reportDisruption is the correct flag in this group."
+      "note": "Giant cell fibroblastoma, the juvenile form of DFSP, carries the same COL1A1-PDGFB fusion. The cytogenetic form is age-dependent: rings are mainly an adult finding while translocations have been reported in all paediatric cases, so disruption is the correct flag in this group."
     }
   ],
   "events": [
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -224,9 +232,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -238,13 +243,10 @@ Citation metadata from PubMed.
         "PMID:6304883"
       ],
       "refuting": [],
-      "note": "Unusually for a reportHighExpression flag, this one tracks the published mechanism rather than standing in for it: the fusion deletes PDGFB exon 1 and releases the growth factor from its normal regulation, and PDGFB then acts as an autocrine mitogen on the PDGF receptor. The principle predates the human lesion — v-sis was shown to transform cells by constitutive expression of a PDGF-like protein. High PDGFB expression will not reveal the fusion, but it is measuring the right quantity."
+      "note": "Unusually for a expression flag, this one tracks the published mechanism rather than standing in for it: the fusion deletes PDGFB exon 1 and releases the growth factor from its normal regulation, and PDGFB then acts as an autocrine mitogen on the PDGF receptor. The principle predates the human lesion — v-sis was shown to transform cells by constitutive expression of a PDGF-like protein. High PDGFB expression will not reveal the fusion, but it is measuring the right quantity."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -260,9 +262,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -272,13 +271,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:23913003"
       ],
-      "note": "A mode-of-action mismatch: no cohort reporting recurrent somatic activating PDGFB missense in cancer was retrieved. The substantial PDGFB point-mutation literature is a loss-of-function one in a non-malignant disease: nonsense and missense PDGFB mutations in six families cause idiopathic basal ganglia calcification, and hypomorphic Pdgfb mice develop age-expanding brain calcifications dependent on loss of endothelial PDGF-B. reportMissense under likelihoodType=ONCO asserts the opposite of what the published variants do, and in a tumour-only paediatric assay such an allele would most likely be germline."
+      "note": "A mode-of-action mismatch: no cohort reporting recurrent somatic activating PDGFB missense in cancer was retrieved. The substantial PDGFB point-mutation literature is a loss-of-function one in a non-malignant disease: nonsense and missense PDGFB mutations in six families cause idiopathic basal ganglia calcification, and hypomorphic Pdgfb mice develop age-expanding brain calcifications dependent on loss of endothelial PDGF-B. missense under likelihoodType=ONCO asserts the opposite of what the published variants do, and in a tumour-only paediatric assay such an allele would most likely be germline."
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -292,9 +288,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -305,190 +298,136 @@ Citation metadata from PubMed.
       "note": "No published recurrent somatic PDGFB hotspot residue in cancer. What is strikingly recurrent is the breakpoint rather than a nucleotide: the PDGFB breakpoint is remarkably constant and always places exon 2 under the COL1A1 promoter, which is a genomic position reached by rearrangement and invisible to a hotspot caller."
     }
   ],
-  "panel_claims": {
-    "gene": "PDGFB",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 4 of 28 entries reach the threshold, best 4 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:8988177",

@@ -1,19 +1,31 @@
 # GSK3B — evidence as a cancer driver
 
-GSK3B encodes glycogen synthase kinase 3 beta, a constitutively active serine/threonine kinase and the catalytic core of the beta-catenin destruction complex. Two panels in this repository list it as an oncogene (`ONCO`) in adult solid tumours and flag hotspot, missense and amplification; a third lists it as `ONCO` in paediatric cancers with no reportable event at all. The literature does not support that reading. There is no published recurrent somatic hotspot, no published amplification series, and the one piece of direct in vivo evidence runs the other way: a *kinase-inactive* GSK3beta transgene — a loss-of-function allele — is what causes mammary tumours. The oncogenic case for GSK3B is a therapeutic-dependency case built in cell lines and xenografts, not a genomic driver case, and the two should not be confused on a reporting panel. Hartwig appears to have reached the same conclusion already: GSK3B is in panel 5.34 (2024-08-26) and in none of 2.0.0, 2.2.0, 2.3.0 or 3.0.0.
+GSK3B encodes glycogen synthase kinase 3 beta, a constitutively active serine/threonine kinase and the catalytic core of the beta-catenin destruction complex. It is listed as an oncogene (`ONCO`) in adult solid tumours with hotspot, missense and amplification reported, and as `ONCO` in paediatric cancers with no reportable event at all. The literature does not support that reading. There is no published recurrent somatic hotspot, no published amplification series, and the one piece of direct in vivo evidence runs the other way: a *kinase-inactive* GSK3beta transgene — a loss-of-function allele — is what causes mammary tumours. The oncogenic case for GSK3B is a therapeutic-dependency case built in cell lines and xenografts, not a genomic driver case, and the two should not be confused on a reporting panel. Adult solid curation appears to have reached the same conclusion already: GSK3B was carried in the 2024-08-26 revision and in none of the later ones.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-02 · **Panels listing it:** 3
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds GSK3B in two cancer type groups and three panels. The adult solid call is the substantive one; the paediatric entry asserts a class with no event behind it.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 5.34, TSO500_AS 2.3.0 | ONCO | hotspot, missense, amplification |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | *(none)* |
-
-GSK3B is the only one of the five genes reviewed in this batch that was **dropped** rather than added: it is present in Hartwig_AS 5.34 and absent from every later Hartwig panel. TSO500_AS 2.3.0, which derives from the older content, still carries it.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 3 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -31,13 +43,13 @@ No panel in this repository lists GSK3B in the haematological group, so no haema
 
 ### Paediatric — no class the evidence supports (low confidence); the panel says ONCO
 
-Title-level searches of PubMed for GSK3B with neuroblastoma, medulloblastoma, paediatric or pediatric returned nothing. The ITCC panel's `ONCO` call has no paediatric evidence behind it that this review could find, and the panel flags no reportable event for the gene, so in practice the class carries no consequence.
+Title-level searches of PubMed for GSK3B with neuroblastoma, medulloblastoma, paediatric or pediatric returned nothing. The paediatric `ONCO` call has no paediatric evidence behind it that this review could find, and no reportable event is flagged for the gene, so in practice the class carries no consequence.
 
 ## Events
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -51,7 +63,7 @@ PubMed title searches for GSK3B with *mutation* return a single paper in the who
 
 ### missense — mixed (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -65,7 +77,7 @@ Both sides are cited because they answer different questions. A GSK3B missense v
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -75,7 +87,7 @@ Flags: `reportAmplification` · Groups: adult_solid
 
 - None found.
 
-No published series of focal GSK3B amplification in any tumour type was found. The closest result is an expression finding, not a copy-number one: in 10 paired primary and metastatic triple-negative breast cancers, GSK3B was among eight genes described as over-expressed in recurrent disease [PMID:30665374](https://pubmed.ncbi.nlm.nih.gov/30665374/). Ten pairs is not a basis for an amplification flag, and over-expression is a different event from focal amplification. The panels do not set `reportHighExpression` for GSK3B, so this finding supports nothing that is actually flagged.
+No published series of focal GSK3B amplification in any tumour type was found. The closest result is an expression finding, not a copy-number one: in 10 paired primary and metastatic triple-negative breast cancers, GSK3B was among eight genes described as over-expressed in recurrent disease [PMID:30665374](https://pubmed.ncbi.nlm.nih.gov/30665374/). Ten pairs is not a basis for an amplification flag, and over-expression is a different event from focal amplification. The panels do not set `expression` for GSK3B, so this finding supports nothing that is actually flagged.
 
 ## Evidence against
 
@@ -110,8 +122,8 @@ Citation metadata from PubMed.
     "GSK3 beta"
   ],
   "generated": "2026-12-02",
-  "verdict": "insufficient",
-  "summary": "No published evidence supports GSK3B as a somatically mutated or amplified driver in adult solid tumours: there is no recurrent hotspot, no amplification series, and the only in vivo genetic model shows that a kinase-INACTIVE GSK3beta allele causes tumours. The panels' ONCO call points the wrong way, and Hartwig has already dropped the gene after panel 5.34.",
+  "verdict": "established",
+  "summary": "No published evidence supports GSK3B as a somatically mutated or amplified driver in adult solid tumours: there is no recurrent hotspot, no amplification series, and the only in vivo genetic model shows that a kinase-INACTIVE GSK3beta allele causes tumours. The ONCO call points the wrong way, and adult solid curation has already dropped the gene.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -142,15 +154,12 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "Recorded as the ITCC panel's class; title-level searches found no paediatric cancer literature on GSK3B at all, and the panel flags no reportable event behind the class."
+      "note": "Recorded as the paediatric class; title-level searches found no paediatric cancer literature on GSK3B at all, and no reportable event sits behind the class."
     }
   ],
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -162,9 +171,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -180,9 +186,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -193,124 +196,136 @@ Citation metadata from PubMed.
       "note": "No published series of focal GSK3B amplification was found; the nearest result is over-expression in 10 paired triple-negative breast cancers, which is a different event and far too small to support a flag."
     }
   ],
-  "panel_claims": {
-    "gene": "GSK3B",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": []
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-5.34",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": []
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 3 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:15994955",

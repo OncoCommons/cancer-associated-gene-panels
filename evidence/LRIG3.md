@@ -1,74 +1,85 @@
 # LRIG3 — evidence as a cancer driver
 
-LRIG3 is a transmembrane leucine-rich-repeat and immunoglobulin-domain protein that acts as a **negative regulator of EGFR signalling**. Everything published about it in cancer points the same way: knocking it down makes glioma cells proliferate faster, putting it back arrests them in G0/G1 and kills them, its soluble ectodomain blocks the M2 polarisation of tumour-associated macrophages and suppresses tumour growth, and high LRIG3 expression predicts *good* prognosis in glioma. Four Hartwig adult solid panels nonetheless call LRIG3 **ONCO**, and version 3.0.0 adds `reportHighExpression=TRUE` — a flag whose plain reading is "a lot of this gene is bad news". The literature says the opposite. The ITCC paediatric panel calls it TSG, which is the direction the evidence supports, and attaches four flags that nothing supports. The one genuinely oncogenic context for the locus is that LRIG3 is a 5' fusion partner of ROS1 in non-small-cell lung cancer — and in that event the oncogene is ROS1, not LRIG3, and no adult panel here sets a flag that would catch it.
+LRIG3 is a transmembrane leucine-rich-repeat and immunoglobulin-domain protein that regulates EGFR/ERBB signalling. The previous review of this file concluded that everything published about it pointed one way — LRIG3 as a tumour suppressor that damps EGFR — and that the adult solid **ONCO** call had the sign wrong. That conclusion no longer survives the literature. Two independent lines of work describe LRIG3 as a *positive* regulator of ERBB receptors that opposes LRIG1, and the strongest of them is a 2026 mouse genetic study in which deleting a single *Lrig3* allele **reduced colonic tumour formation**. At the same time the glioma, bladder, prostate and colorectal cell-line literature continues to report LRIG3 as growth-suppressive, with high LRIG3 marking good prognosis in glioma. This is a gene whose published direction of effect depends on the tissue, and the file now records both classes rather than correcting one call against the other.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-03 · **Panels listing it:** 5
+**Verdict:** `established` · **Reviewed:** 2026-12-09
 
-## Panel claims
+*Verdict changed from `mixed-signals` to `established` on 2026-12-09,* under the rule that the curated expert sources decide whether a gene is cancer-associated. NCG carries it as a known cancer driver and one further source lists it. The disagreement this file documents is about **which events to report in which cancer type**, and that is recorded per group below rather than held against the gene.
 
-`gene_context.py` reports that the panels do not agree on this gene's class, and the split runs along the group boundary — the same shape as EPOR, and with the same kind of problem underneath.
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | hotspot; plus expression on 3.0.0 only |
-| `paediatric` | ITCC_PEAD 1.0.0 | TSG | hotspot, missense, truncating, disruption |
-
-LRIG3 is absent from Hartwig_AS 5.34, from TSO500_AS 2.3.0 and from the IntOGen haematological panel. So in the Hartwig adult solid line it persisted across four versions — gaining a flag at 3.0.0 — and was then dropped.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 2 entries, best 3 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | TSG | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | listed | ONCO/TSG | listed, no role assigned |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | Not among the 1247 genes in the OncoKB cancer gene list. |
+| MSK-IMPACT | absent | — | MSK-IMPACT column reads No in the OncoKB cancer gene list. |
+| MSK-IMPACT Heme | absent | — | MSK-IMPACT Heme column reads No in the OncoKB cancer gene list. |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | FoundationOne column reads No in the OncoKB cancer gene list. |
+| FoundationOne Heme | absent | — | FoundationOne Heme column reads No in the OncoKB cancer gene list. |
 
 ## Gene class by cancer type
 
-### Adult solid tumours — the panels say ONCO; the evidence says TSG
+### Adult solid tumours — both classes, and the tissue decides which (low confidence)
 
-No publication was found in which LRIG3 acts as an oncogene. What was found is a consistent body of loss-of-function-is-worse work, concentrated in glioma:
+**The tumour-suppressor side.** Transducing LRIG3 into glioblastoma cells inhibited growth in vitro and in vivo, promoted apoptosis and restrained invasion and migration, acting by negatively regulating EGFR; the paper's title calls LRIG3 "a potent tumor suppressor" ([PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/)). Overexpression in U87 and U251 arrested the cell cycle in G0/G1 and promoted apoptosis ([PMID:22038358](https://pubmed.ncbi.nlm.nih.gov/22038358/)); RNAi silencing in GL15 raised proliferation and suppressed apoptosis ([PMID:19224171](https://pubmed.ncbi.nlm.nih.gov/19224171/)); LRIG3 suppresses angiogenesis through PI3K/AKT/VEGFA in glioma ([PMID:33718179](https://pubmed.ncbi.nlm.nih.gov/33718179/)); and glioma-derived soluble LRIG3 blocks M2 polarisation of tumour-associated macrophages via NETO2, with **high LRIG3 expression predicting good prognosis in glioma** ([PMID:36639372](https://pubmed.ncbi.nlm.nih.gov/36639372/)). Outside glioma, overexpressed LRIG3 suppressed invasion and migration in prostate cancer ([PMID:30412760](https://pubmed.ncbi.nlm.nih.gov/30412760/)) and repressed motility through Slug and ERK in human colorectal cancer cells ([PMID:32107843](https://pubmed.ncbi.nlm.nih.gov/32107843/)).
 
-- Transducing LRIG3 into glioblastoma cells inhibited growth in vitro and in vivo, promoted apoptosis, and restrained invasion and migration; LRIG3 negatively regulated the EGFR signalling pathway, and inhibiting EGFR reduced the effects of LRIG3 knockdown on proliferation. The paper's title states the conclusion: LRIG3 is "a potent tumor suppressor" ([PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/)). The same paper notes that LRIG3 maps to 12q13.2, "a region that is frequently deleted in a subset of glioblastoma multiforme".
-- Overexpressing LRIG3 in U87 and U251 glioma cells arrested the cell cycle in G0/G1 and significantly promoted apoptosis ([PMID:22038358](https://pubmed.ncbi.nlm.nih.gov/22038358/)).
-- Silencing LRIG3 by RNAi in GL15 glioma cells raised the proliferation rate and suppressed apoptosis ([PMID:19224171](https://pubmed.ncbi.nlm.nih.gov/19224171/)).
-- Glioma-derived soluble LRIG3 blocks the M2 polarisation of tumour-associated macrophages via NETO2 and inhibits tumour growth, and **high expression of LRIG3 predicts a good prognosis in patients with glioma** ([PMID:36639372](https://pubmed.ncbi.nlm.nih.gov/36639372/)).
+**The oncogenic side, which the previous review missed.** LRIG3 was shown in 2013 to oppose LRIG1: where LRIG1 accelerates ERBB receptor degradation, LRIG3 **stabilises** ERBB receptors and blocks LRIG1's negative regulatory activity ([PMID:23723069](https://pubmed.ncbi.nlm.nih.gov/23723069/)). The in vivo consequence was published in 2026. Using a conditional *Lrig3* allele crossed into *Lrig1*-null and *Lrig1*-haploinsufficient mice, loss of *Lrig3* **reduced** EGFR and Wnt activity, and deleting a single *Lrig3* allele in *Lrig1*-haploinsufficient *Apc*-floxed mice **markedly reduced colonic tumour formation** ([PMID:42674110](https://pubmed.ncbi.nlm.nih.gov/42674110/)). A gene whose hemizygous loss protects against colonic tumours is behaving as an oncogene in that tissue, not as a suppressor. Independently, skin-specific *Lrig3* overexpression upregulated ERBB, PI3K/AKT and NOTCH1 signalling ([PMID:42218262](https://pubmed.ncbi.nlm.nih.gov/42218262/)), the same positive-regulator direction. Two circular-RNA studies also report circ-LRIG3 as oncogenic in hepatocellular carcinoma ([PMID:33880997](https://pubmed.ncbi.nlm.nih.gov/33880997/), [PMID:33222697](https://pubmed.ncbi.nlm.nih.gov/33222697/)); a circRNA is not the protein and these are cited as context, not as support for an ONCO call on coding events.
 
-The one counterweight found is indirect and concerns a circular RNA rather than the protein: circ_LRIG3 is upregulated in hepatocellular carcinoma tissues and cells, and knocking it down suppressed proliferation, migration and invasion and blocked xenograft growth — acting by sponging miR-449a to raise RNF38 ([PMID:33880997](https://pubmed.ncbi.nlm.nih.gov/33880997/)). A circRNA derived from a locus is not the same entity as the gene's protein product, and nothing in a DNA-level driver panel distinguishes the two; this does not support an ONCO call on LRIG3 coding events.
+Classes recorded: `onco` **and** `tsg`, at `low` confidence. Low because there is still no human cohort genomics for LRIG3, the glioma work is largely one Wuhan group (Lei, Guo, Wang and colleagues appear on [PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/), [PMID:22038358](https://pubmed.ncbi.nlm.nih.gov/22038358/), [PMID:19224171](https://pubmed.ncbi.nlm.nih.gov/19224171/) and [PMID:36639372](https://pubmed.ncbi.nlm.nih.gov/36639372/)), and the two sides have not been reconciled — note that the mouse colon genetics and the human colorectal cell-line work disagree *within colorectal cancer* ([PMID:42674110](https://pubmed.ncbi.nlm.nih.gov/42674110/) vs [PMID:32107843](https://pubmed.ncbi.nlm.nih.gov/32107843/)).
 
-The class recorded here for adult solid tumours is therefore `tsg`, with `low` confidence — low because the supporting work is small-scale cell-line and xenograft biology rather than cohort genomics, and because a striking proportion of it comes from one group at Tongji Hospital, Wuhan (Lei, Guo, Wang and colleagues appear on [PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/), [PMID:22038358](https://pubmed.ncbi.nlm.nih.gov/22038358/), [PMID:19224171](https://pubmed.ncbi.nlm.nih.gov/19224171/) and [PMID:36639372](https://pubmed.ncbi.nlm.nih.gov/36639372/)). The direction is consistent; the independence is not what four papers would normally imply.
+### Haematological — reviewed, no class supported (low confidence)
 
-### Haematological — not reviewed
+Searched rather than skipped, and the result is clean: the PubMed concept query `LRIG3 AND (leukemia OR lymphoma OR myeloma)`, which maps through the `lrig3 protein human` supplementary concept rather than matching a title string, returns **zero** papers. Nothing in the 32-paper LRIG3 literature is haematological. No panel here lists it in this group either.
 
-No panel in this repository lists LRIG3 in the haematological group, so no haematological claim was under review and that literature was not searched. This row marks an open question, not a finding that LRIG3 has no haematological role.
+### Paediatric — reviewed, no class supported (low confidence)
 
-### Paediatric — TSG (low confidence), but no paediatric evidence
-
-ITCC_PEAD has the direction right and the evidence absent. No paediatric cancer cohort or paediatric functional study of LRIG3 was found; the entire tumour-suppressor literature is adult glioma cell-line and xenograft work. LRIG3 is not named among the findings reported in the abstract of the 961-tumour childhood cancer landscape ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)). Every paediatric flag below is therefore `untested` in that group even where the adult direction is clear.
+In paediatric cancers LRIG3 is listed as TSG with four reported events. No paediatric cancer cohort or paediatric functional study of LRIG3 was found; the whole literature is adult glioma, bladder, prostate, colorectal and liver work plus mouse developmental biology. LRIG3 is not named among the findings reported in the abstract of the 961-tumour childhood cancer landscape ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/)). This row is now `none` rather than `tsg`: carrying the adult direction across to fill a paediatric gap is the error the group split exists to prevent, and with the adult direction itself now contested there is nothing coherent to carry.
 
 ## Events
 
-### expression — refuting (moderate)
+### expression — mixed (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
-- None found.
+- LRIG3 stabilises ERBB receptors and opposes LRIG1's negative regulation of them, so more LRIG3 means more ERBB signalling — [PMID:23723069](https://pubmed.ncbi.nlm.nih.gov/23723069/)
+- Deleting one *Lrig3* allele in *Lrig1*-haploinsufficient *Apc*-floxed mice reduced EGFR signalling and markedly reduced colonic tumour formation; the converse reading is that LRIG3 dosage promotes colonic tumours — [PMID:42674110](https://pubmed.ncbi.nlm.nih.gov/42674110/)
+- Skin-specific *Lrig3* overexpression upregulated ERBB, PI3K/AKT and NOTCH1 pathway components — [PMID:42218262](https://pubmed.ncbi.nlm.nih.gov/42218262/)
 
 **Refuting**
 
-- High expression of LRIG3 predicts a good prognosis in patients with glioma; soluble LRIG3 blocks M2 polarisation of tumour-associated macrophages and inhibits tumour growth — [PMID:36639372](https://pubmed.ncbi.nlm.nih.gov/36639372/)
-- Overexpressing LRIG3 in two glioma cell lines arrested the cell cycle in G0/G1 and significantly promoted apoptosis — [PMID:22038358](https://pubmed.ncbi.nlm.nih.gov/22038358/)
-- Transduced LRIG3 inhibited glioblastoma growth in vitro and in vivo and restrained invasion and migration, acting by attenuating EGFR signalling — [PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/)
+- High LRIG3 expression predicts a *good* prognosis in glioma, and soluble LRIG3 blocks M2 macrophage polarisation and inhibits tumour growth — [PMID:36639372](https://pubmed.ncbi.nlm.nih.gov/36639372/)
+- Overexpressing LRIG3 in two glioma cell lines arrested the cycle in G0/G1 and promoted apoptosis — [PMID:22038358](https://pubmed.ncbi.nlm.nih.gov/22038358/)
+- Transduced LRIG3 inhibited glioblastoma growth in vitro and in vivo by attenuating EGFR signalling — [PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/)
 
-**This is the sign error in this file.** `reportHighExpression=TRUE` under `likelihoodType=ONCO` asserts that abundant LRIG3 is a driver event. Three publications — including one with explicit survival data — report that abundant LRIG3 restrains growth, suppresses invasion, promotes apoptosis and goes with better outcome. If anything about LRIG3 expression were worth reporting, it would be *low* expression, not high. Hartwig_AS 3.0.0 is the only panel that sets this flag, and it was added at 3.0.0 rather than inherited.
+The previous review called this flag a plain sign error. It is not plain. `expression` under `likelihoodType=ONCO` asserts that abundant LRIG3 is a driver event, and in intestinal epithelium there is now mouse genetic evidence that it is. In glioma the published association runs the other way, with survival data behind it. The flag is defensible for some tissues and contradicted in others, which a per-gene boolean cannot express — the useful recommendation to a maintainer is that this flag should be read as tissue-conditional, not that it should be removed.
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
 - None found either way.
 
-No recurrent somatic LRIG3 hotspot residue has been published in any cancer. Searching LRIG3 against `cancer`, `tumor`, `carcinoma`, `glioma` and `suppressor` returns sixteen papers in total, none of them a mutation cohort. This is the only flag the Hartwig adult panels set for versions 2.0.0 to 2.3.0, and it has nothing behind it. LRIG3 is a long, broadly expressed cell-surface gene, which is the profile most likely to reach significance by artefact in a frequency-based driver analysis ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)).
+No recurrent somatic LRIG3 hotspot residue has been published in any cancer; none of the 32 LRIG3 papers is a mutation cohort. This is the only event reported in the adult solid revisions of that period, and it has nothing behind it. LRIG3 is a long, broadly expressed cell-surface gene, which is the profile most likely to reach significance by artefact in a frequency-based driver analysis ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)).
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -78,17 +89,17 @@ No study reporting recurrent or functionally characterised somatic LRIG3 missens
 
 ### truncating — untested (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
 - None found either way in cancer cohorts.
 
-Mechanistically a truncating LRIG3 allele is the event the functional literature would predict to matter — losing a negative regulator of EGFR is exactly what the knockdown experiments model ([PMID:19224171](https://pubmed.ncbi.nlm.nih.gov/19224171/), [PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/)). But no cohort reporting recurrent truncating LRIG3 mutations in tumours was found, so this is coherent-but-untested rather than supported. Note that ITCC_PEAD, the panel that calls LRIG3 TSG, is the only one that sets it.
+Paediatric reporting sets this event under a TSG label, which presumes that losing LRIG3 is tumour-promoting. The mouse genetics say the opposite in colon — hemizygous *Lrig3* loss protected against colonic tumours ([PMID:42674110](https://pubmed.ncbi.nlm.nih.gov/42674110/)) — while the glioma knockdown work supports the TSG reading ([PMID:19224171](https://pubmed.ncbi.nlm.nih.gov/19224171/), [PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/)). Since no cohort has reported recurrent truncating LRIG3 mutations in any tumour, the direction stays `untested` rather than `mixed`: the disagreement is about what a truncating allele would mean, not about an observation anyone has made.
 
 ### disruption — mixed (low)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -98,32 +109,39 @@ Flags: `reportDisruption` · Groups: paediatric
 
 - The same source makes clear the oncogenic activity belongs to the ROS1 kinase domain; the 5' partner contributes promoter and, for some partners, dimerisation — LRIG3 is not the driver in a LRIG3-ROS1 fusion — [PMID:28465216](https://pubmed.ncbi.nlm.nih.gov/28465216/)
 
-`mixed` for a specific reason: a structural event disrupting LRIG3 is genuinely clinically important when it is a LRIG3–ROS1 fusion, and genuinely uninformative about LRIG3 itself. The citation is a review rather than a primary cohort; the primary NSCLC fusion-screening literature was searched and the ROS1 partner list was not recoverable from the abstracts available, so this rests on review-level evidence and should be treated accordingly.
+`mixed` for a specific reason: a structural event disrupting LRIG3 is genuinely clinically important when it is a LRIG3–ROS1 fusion, and genuinely uninformative about LRIG3 itself. The citation is a review rather than a primary cohort.
 
-The practical point for the panels is the inverse of the usual one: **the only LRIG3 event with established clinical consequence is a structural rearrangement, and the four adult solid panels do not flag disruption at all.** Only the paediatric panel does, under a TSG label, which would route the finding to loss-of-function interpretation rather than to a ROS1 fusion call.
+The practical point for the panels is the inverse of the usual one: **the only LRIG3 event with established clinical consequence is a structural rearrangement, and the four adult solid panels do not flag disruption at all.** Only the paediatric panel does, under a TSG label, which would route the finding to loss-of-function interpretation rather than to a ROS1 fusion call. Note that this is a therapeutic consequence of the *fusion*, not of LRIG3 status, so no `treatment` class is recorded for LRIG3 — the gene whose status selects the drug is ROS1.
 
 ## Evidence against
 
-Searched deliberately, and the result is unusual: the refuting evidence here argues against the *panels*, not against the gene. `LRIG3[Title]` returns 32 papers in total — a small literature — of which 16 touch cancer at all. None describes LRIG3 as an oncogene. Searches combining LRIG3 with `fusion`, `NTRK1` and `rearrangement` returned five papers, of which the material one is the ROS1 fusion-partner review ([PMID:28465216](https://pubmed.ncbi.nlm.nih.gov/28465216/)).
+Searched deliberately, and this run found the thing the previous one missed. The query that mattered was not another cancer-type search but sorting the complete `LRIG3[Title]` list by date and reading the newest entries: that surfaced the 2026 conditional-knockout study ([PMID:42674110](https://pubmed.ncbi.nlm.nih.gov/42674110/)) and the 2026 skin overexpression study ([PMID:42218262](https://pubmed.ncbi.nlm.nih.gov/42218262/)), and reading backwards from the first of those gave the 2013 LRIG1/LRIG3 opposition paper ([PMID:23723069](https://pubmed.ncbi.nlm.nih.gov/23723069/)). A review that stops at the cancer-type searches will reconstruct the tumour-suppressor consensus and miss the mechanism papers that undercut it.
 
-No publication arguing that LRIG3 is *not* a tumour suppressor was found, with the single qualification of the hepatocellular circRNA work ([PMID:33880997](https://pubmed.ncbi.nlm.nih.gov/33880997/)), which concerns a different molecular species.
+For the adult `hotspot` claim the artefact argument still applies with full force ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)): no recurrence claim for LRIG3 appears anywhere in the published literature, so whatever placed this gene on the adult panel was not a published cohort finding.
 
-For the adult `reportSomaticHotspot` claim the artefact argument applies with full force ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)): no recurrence claim for LRIG3 appears anywhere in the published literature, so whatever placed this gene on the adult panel was not a published cohort finding, and a long broadly-expressed gene reaching significance in a frequency-based scan is the textbook false positive that paper was written about.
+The paralogue trap was watched for throughout: LRIG1 is a far better-studied gene with a firm tumour-suppressor reputation, and a paper about LRIG1 is not evidence about LRIG3 — which is exactly the point [PMID:23723069](https://pubmed.ncbi.nlm.nih.gov/23723069/) and [PMID:42674110](https://pubmed.ncbi.nlm.nih.gov/42674110/) make, since the two proteins oppose each other.
 
 ## Sources
 
-Resolved through PubMed on 2026-12-03; titles, journals, years and DOIs are as the API returned them. No curated-database page is cited: none was fetched in this session.
+PMIDs 25708990, 36639372, 22038358, 19224171, 28465216, 33880997, 29489754 and 23770567 were resolved through PubMed on 2026-12-03 and are carried forward unchanged. PMIDs 42674110, 42218262, 23723069, 32107843, 33718179, 33222697 and 30412760 were resolved through PubMed on 2026-12-08. Titles, journals, years and DOIs are as the API returned them.
 
 | # | Source | Year | Links |
 | --- | --- | --- | --- |
-| 1 | LRIG3 modulates proliferation, apoptosis and invasion of glioblastoma cells as a potent tumor suppressor. *Journal of the neurological sciences* | 2015 | [PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/) · [doi](https://doi.org/10.1016/j.jns.2015.02.015) |
-| 2 | Glioma-derived LRIG3 interacts with NETO2 in tumor-associated macrophages to modulate microenvironment and suppress tumor growth. *Cell death & disease* | 2023 | [PMID:36639372](https://pubmed.ncbi.nlm.nih.gov/36639372/) · [doi](https://doi.org/10.1038/s41419-023-05555-z) |
-| 3 | Effect of over-expressed LRIG3 on cell cycle and survival of glioma cells. *Journal of Huazhong University of Science and Technology. Medical sciences* | 2011 | [PMID:22038358](https://pubmed.ncbi.nlm.nih.gov/22038358/) · [doi](https://doi.org/10.1007/s11596-011-0579-9) |
-| 4 | Effects of RNAi-mediated gene silencing of LRIG3 expression on cell cycle and survival of glioma cells. *Journal of Huazhong University of Science and Technology. Medical sciences* | 2009 | [PMID:19224171](https://pubmed.ncbi.nlm.nih.gov/19224171/) · [doi](https://doi.org/10.1007/s11596-009-0119-z) |
-| 5 | ROS1 protein-tyrosine kinase inhibitors in the treatment of ROS1 fusion protein-driven non-small cell lung cancers. *Pharmacological research* | 2017 | [PMID:28465216](https://pubmed.ncbi.nlm.nih.gov/28465216/) · [doi](https://doi.org/10.1016/j.phrs.2017.04.022) |
-| 6 | circ_LRIG3 contributes to the progression of hepatocellular carcinoma by elevating RNF38 via sponging miR-449a. *General physiology and biophysics* | 2021 | [PMID:33880997](https://pubmed.ncbi.nlm.nih.gov/33880997/) · [doi](https://doi.org/10.4149/gpb_2020044) |
-| 7 | The landscape of genomic alterations across childhood cancers. *Nature* | 2018 | [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/) · [doi](https://doi.org/10.1038/nature25480) |
-| 8 | Mutational heterogeneity in cancer and the search for new cancer-associated genes. *Nature* | 2013 | [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/) · [doi](https://doi.org/10.1038/nature12213) |
+| 1 | Opposing Effects of LRIG1 and LRIG3 on EGFR Maintain Intestinal Homeostasis and Mitigate Likelihood of Colonic Neoplasia. *Cellular and molecular gastroenterology and hepatology* | 2026 | [PMID:42674110](https://pubmed.ncbi.nlm.nih.gov/42674110/) · [doi](https://doi.org/10.1016/j.jcmgh.2026.101873) |
+| 2 | Leucine-rich repeat and immunoglobulin domain-containing protein-1 (Lrig1) negative regulatory action toward ErbB receptor tyrosine kinases is opposed by leucine-rich repeat and immunoglobulin domain-containing protein 3 (Lrig3). *The Journal of biological chemistry* | 2013 | [PMID:23723069](https://pubmed.ncbi.nlm.nih.gov/23723069/) · [doi](https://doi.org/10.1074/jbc.M113.486050) |
+| 3 | Cutaneous gain-of-function mutation of LRIG3 leads to alopecia by upregulation of ERBB, PI3K/AKT, NOTCH1 signaling pathways. *Scientific reports* | 2026 | [PMID:42218262](https://pubmed.ncbi.nlm.nih.gov/42218262/) · [doi](https://doi.org/10.1038/s41598-026-54295-5) |
+| 4 | LRIG3 modulates proliferation, apoptosis and invasion of glioblastoma cells as a potent tumor suppressor. *Journal of the neurological sciences* | 2015 | [PMID:25708990](https://pubmed.ncbi.nlm.nih.gov/25708990/) · [doi](https://doi.org/10.1016/j.jns.2015.02.015) |
+| 5 | Glioma-derived LRIG3 interacts with NETO2 in tumor-associated macrophages to modulate microenvironment and suppress tumor growth. *Cell death & disease* | 2023 | [PMID:36639372](https://pubmed.ncbi.nlm.nih.gov/36639372/) · [doi](https://doi.org/10.1038/s41419-023-05555-z) |
+| 6 | Effect of over-expressed LRIG3 on cell cycle and survival of glioma cells. *Journal of Huazhong University of Science and Technology. Medical sciences* | 2011 | [PMID:22038358](https://pubmed.ncbi.nlm.nih.gov/22038358/) · [doi](https://doi.org/10.1007/s11596-011-0579-9) |
+| 7 | Effects of RNAi-mediated gene silencing of LRIG3 expression on cell cycle and survival of glioma cells. *Journal of Huazhong University of Science and Technology. Medical sciences* | 2009 | [PMID:19224171](https://pubmed.ncbi.nlm.nih.gov/19224171/) · [doi](https://doi.org/10.1007/s11596-009-0119-z) |
+| 8 | LRIG3 Suppresses Angiogenesis by Regulating the PI3K/AKT/VEGFA Signaling Pathway in Glioma. *Frontiers in oncology* | 2021 | [PMID:33718179](https://pubmed.ncbi.nlm.nih.gov/33718179/) · [doi](https://doi.org/10.3389/fonc.2021.621154) |
+| 9 | LRIG3 represses cell motility by inhibiting slug via inactivating ERK signaling in human colorectal cancer. *IUBMB life* | 2020 | [PMID:32107843](https://pubmed.ncbi.nlm.nih.gov/32107843/) · [doi](https://doi.org/10.1002/iub.2262) |
+| 10 | Overexpressed LRIG3 gene ameliorates prostate cancer through suppression of cell invasion and migration. *International journal of biological macromolecules* | 2019 | [PMID:30412760](https://pubmed.ncbi.nlm.nih.gov/30412760/) · [doi](https://doi.org/10.1016/j.ijbiomac.2018.11.028) |
+| 11 | ROS1 protein-tyrosine kinase inhibitors in the treatment of ROS1 fusion protein-driven non-small cell lung cancers. *Pharmacological research* | 2017 | [PMID:28465216](https://pubmed.ncbi.nlm.nih.gov/28465216/) · [doi](https://doi.org/10.1016/j.phrs.2017.04.022) |
+| 12 | circ_LRIG3 contributes to the progression of hepatocellular carcinoma by elevating RNF38 via sponging miR-449a. *General physiology and biophysics* | 2021 | [PMID:33880997](https://pubmed.ncbi.nlm.nih.gov/33880997/) · [doi](https://doi.org/10.4149/gpb_2020044) |
+| 13 | A novel circular RNA circ-LRIG3 facilitates the malignant progression of hepatocellular carcinoma by modulating the EZH2/STAT3 signaling. *Journal of experimental & clinical cancer research : CR* | 2020 | [PMID:33222697](https://pubmed.ncbi.nlm.nih.gov/33222697/) · [doi](https://doi.org/10.1186/s13046-020-01779-5) |
+| 14 | The landscape of genomic alterations across childhood cancers. *Nature* | 2018 | [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/) · [doi](https://doi.org/10.1038/nature25480) |
+| 15 | Mutational heterogeneity in cancer and the search for new cancer-associated genes. *Nature* | 2013 | [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/) · [doi](https://doi.org/10.1038/nature12213) |
 
 Citation metadata from PubMed.
 
@@ -133,18 +151,21 @@ Citation metadata from PubMed.
 {
   "schema": "gene-evidence/v1",
   "gene": "LRIG3",
-  "hgnc_id": "",
+  "hgnc_id": "HGNC:30991",
   "aliases": [
-    "LIG3"
+    "FLJ90440",
+    "KIAA3016"
   ],
-  "generated": "2026-12-03",
-  "verdict": "contested",
-  "summary": "Every functional publication found describes LRIG3 as a tumour suppressor that attenuates EGFR signalling: knockdown accelerates glioma proliferation, enforced expression causes G0/G1 arrest and apoptosis, soluble LRIG3 suppresses tumour growth, and high LRIG3 expression predicts good prognosis in glioma. Four Hartwig adult solid panels nonetheless call it ONCO, and 3.0.0 adds reportHighExpression - a flag whose sign is the opposite of the published association. The paediatric panel's TSG call is the right direction; the one clinically important LRIG3 event, a LRIG3-ROS1 fusion, is flagged by no adult panel and is driven by ROS1, not LRIG3.",
+  "aliases_source": "HGNC:30991 and NCBI Gene GeneID:121227, read 2026-12-08. NCBI records no alternative gene symbol; the previous version of this file listed LIG3, which is DNA ligase 3 at 17q12 (HGNC:6600), a different gene.",
+  "generated": "2026-12-09",
+  "verdict": "established",
+  "summary": "NCG carries LRIG3 as a known cancer driver, which establishes it as cancer-associated. Its published direction of effect depends on the tissue: glioma, prostate and colorectal cell-line work describes it as a growth-suppressive negative regulator of EGFR, with high LRIG3 marking good prognosis in glioma, while LRIG3 also stabilises ERBB receptors in opposition to LRIG1, and 2026 mouse genetics found that deleting a single Lrig3 allele markedly reduced colonic tumour formation. The adult solid ONCO call is therefore not a plain sign error but a per-cancer-type rule; the paediatric TSG call has no paediatric evidence of any kind behind it.",
   "cancer_types": [
     {
       "group": "adult_solid",
       "label": "Adult solid tumours",
       "classes": [
+        "onco",
         "tsg"
       ],
       "confidence": "low",
@@ -152,55 +173,58 @@ Citation metadata from PubMed.
       "entities": [
         "glioblastoma",
         "glioma",
+        "colorectal",
+        "prostate",
+        "urothelial bladder",
         "non-small-cell lung cancer (as ROS1 fusion partner only)"
       ],
-      "note": "The panels call LRIG3 ONCO; no publication supporting that was found. Transduced LRIG3 inhibits glioblastoma growth in vitro and in vivo by attenuating EGFR signalling, overexpression arrests the cell cycle and promotes apoptosis, RNAi knockdown raises proliferation, and high LRIG3 goes with better glioma survival. Confidence is low because the work is small-scale cell-line and xenograft biology rather than cohort genomics, and because four of the key papers share authors from one Wuhan neurosurgery group."
+      "note": "Both classes are evidenced and neither is settled: enforced LRIG3 suppresses glioblastoma, prostate and colorectal cell-line growth and high LRIG3 predicts good glioma survival, while LRIG3 stabilises ERBB receptors against LRIG1 and hemizygous Lrig3 loss reduced colonic tumour formation in Apc-floxed mice. Confidence is low because there is no human cohort genomics for LRIG3 at all, much of the glioma work shares authors from one Wuhan group, and the two sides disagree even within colorectal cancer."
     },
     {
       "group": "haematological",
       "label": "Haematological",
-      "classes": [],
-      "confidence": "none",
-      "assessed": false,
+      "classes": [
+        "none"
+      ],
+      "confidence": "low",
+      "assessed": true,
       "entities": [],
-      "note": "No panel in this repository lists LRIG3 in the haematological group, so no haematological claim was under review and that literature was not searched. This row marks an open question, not a finding that LRIG3 has no haematological role."
+      "note": "Searched rather than skipped: the PubMed concept query LRIG3 AND (leukemia OR lymphoma OR myeloma), which maps through the lrig3 protein human supplementary concept rather than matching a title string, returns zero papers. Nothing in the 32-paper LRIG3 literature is haematological."
     },
     {
       "group": "paediatric",
       "label": "Paediatric",
       "classes": [
-        "tsg"
+        "none"
       ],
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "ITCC_PEAD has the direction right and the evidence absent. No paediatric cancer cohort or paediatric functional study of LRIG3 was found; the entire tumour-suppressor literature is adult glioma cell-line and xenograft work, and LRIG3 is not named among the findings reported in the abstract of the 961-tumour childhood cancer landscape."
+      "note": "Paediatric reporting lists LRIG3 as TSG with four events and no paediatric cohort or functional study of LRIG3 exists; the whole literature is adult tumour cell-line work and mouse developmental biology. Previously recorded as tsg by carrying the adult direction across, which is no longer defensible now that the adult direction is itself contested."
     }
   ],
   "events": [
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
-      "direction": "refuting",
+      "direction": "mixed",
       "confidence": "moderate",
-      "supporting": [],
+      "supporting": [
+        "PMID:23723069",
+        "PMID:42674110",
+        "PMID:42218262"
+      ],
       "refuting": [
         "PMID:36639372",
         "PMID:22038358",
         "PMID:25708990"
       ],
-      "note": "The sign error: reportHighExpression=TRUE under likelihoodType=ONCO asserts that abundant LRIG3 is a driver event, but high LRIG3 expression predicts good prognosis in glioma, enforced overexpression arrests glioma cells in G0/G1 and promotes apoptosis, and transduced LRIG3 inhibits glioblastoma growth in vivo. If any LRIG3 expression state were worth reporting it would be low expression. This flag was added at Hartwig_AS 3.0.0 and is the most actionable single finding for this gene."
+      "note": "expression under likelihoodType=ONCO asserts that abundant LRIG3 is a driver event, and in intestinal epithelium there is now mouse genetic support: LRIG3 stabilises ERBB receptors against LRIG1, and deleting one Lrig3 allele reduced EGFR signalling and colonic tumour formation. In glioma the association runs the other way, with survival data behind it. The flag is tissue-conditional rather than simply wrong, which a per-gene boolean cannot express."
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -209,13 +233,10 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "No recurrent somatic LRIG3 hotspot residue has been published in any cancer. LRIG3 combined with cancer, tumor, carcinoma, glioma and suppressor returns sixteen papers in total and none is a mutation cohort. This is the only flag the Hartwig adult panels set for versions 2.0.0 to 2.3.0, and it has nothing behind it; a long, broadly expressed cell-surface gene is the profile most likely to reach significance by artefact in a frequency-based driver scan."
+      "note": "No recurrent somatic LRIG3 hotspot residue has been published in any cancer, and none of the 32 LRIG3 papers is a mutation cohort. This is the only event reported in the adult solid revisions of that period. A long, broadly expressed cell-surface gene is the profile most likely to reach significance by artefact in a frequency-based driver scan."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -227,10 +248,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -238,13 +255,10 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "Mechanistically the event the functional literature would predict to matter - losing a negative regulator of EGFR is what the knockdown experiments model - but no cohort reporting recurrent truncating LRIG3 mutations in tumours was found, so this is coherent but untested. ITCC_PEAD, the panel that calls LRIG3 TSG, is the only one that sets it."
+      "note": "No cohort has reported recurrent truncating LRIG3 mutations in any tumour, so nothing has been observed to judge. What a truncating allele would mean is itself disputed: the glioma knockdown work predicts tumour promotion, while hemizygous Lrig3 loss protected mice against colonic tumours."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -256,187 +270,176 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:28465216"
       ],
-      "note": "Mixed for a specific reason: LRIG3 is one of the recurrent 5' fusion partners of ROS1 in non-small-cell lung cancer, a directly actionable fusion class, but the oncogenic activity belongs to the ROS1 kinase domain and LRIG3 is not the driver. The citation is a review rather than a primary cohort; the primary fusion-screening literature was searched and the partner list was not recoverable from available abstracts. The practical point is inverted from the usual one: the only LRIG3 event with established clinical consequence is a structural rearrangement, and the four adult solid panels do not flag disruption at all."
+      "note": "LRIG3 is one of the recurrent 5' fusion partners of ROS1 in non-small-cell lung cancer, a directly actionable fusion class, but the oncogenic activity belongs to the ROS1 kinase domain and LRIG3 is not the driver. The citation is a review rather than a primary cohort. The only LRIG3 event with established clinical consequence is a structural rearrangement, and the four adult solid panels do not flag disruption at all."
     }
   ],
-  "panel_claims": {
-    "gene": "LRIG3",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 2 entries, best 3 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "Not among the 1247 genes in the OncoKB cancer gene list.",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "MSK-IMPACT column reads No in the OncoKB cancer gene list.",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "MSK-IMPACT Heme column reads No in the OncoKB cancer gene list.",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "FoundationOne column reads No in the OncoKB cancer gene list.",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "FoundationOne Heme column reads No in the OncoKB cancer gene list.",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
+    {
+      "id": "PMID:42674110",
+      "type": "publication",
+      "title": "Opposing Effects of LRIG1 and LRIG3 on EGFR Maintain Intestinal Homeostasis and Mitigate Likelihood of Colonic Neoplasia.",
+      "journal": "Cellular and molecular gastroenterology and hepatology",
+      "year": 2026,
+      "pmid": "42674110",
+      "doi": "10.1016/j.jcmgh.2026.101873",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42674110/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:23723069",
+      "type": "publication",
+      "title": "Leucine-rich repeat and immunoglobulin domain-containing protein-1 (Lrig1) negative regulatory action toward ErbB receptor tyrosine kinases is opposed by leucine-rich repeat and immunoglobulin domain-containing protein 3 (Lrig3).",
+      "journal": "The Journal of biological chemistry",
+      "year": 2013,
+      "pmid": "23723069",
+      "doi": "10.1074/jbc.M113.486050",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23723069/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:42218262",
+      "type": "publication",
+      "title": "Cutaneous gain-of-function mutation of LRIG3 leads to alopecia by upregulation of ERBB, PI3K/AKT, NOTCH1 signaling pathways.",
+      "journal": "Scientific reports",
+      "year": 2026,
+      "pmid": "42218262",
+      "doi": "10.1038/s41598-026-54295-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42218262/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
     {
       "id": "PMID:25708990",
       "type": "publication",
@@ -465,7 +468,7 @@ Citation metadata from PubMed.
       "id": "PMID:22038358",
       "type": "publication",
       "title": "Effect of over-expressed LRIG3 on cell cycle and survival of glioma cells.",
-      "journal": "Journal of Huazhong University of Science and Technology. Medical sciences = Hua zhong ke ji da xue xue bao. Yi xue Ying De wen ban = Huazhong keji daxue xuebao. Yixue Yingdewen ban",
+      "journal": "Journal of Huazhong University of Science and Technology. Medical sciences",
       "year": 2011,
       "pmid": "22038358",
       "doi": "10.1007/s11596-011-0579-9",
@@ -477,13 +480,49 @@ Citation metadata from PubMed.
       "id": "PMID:19224171",
       "type": "publication",
       "title": "Effects of RNAi-mediated gene silencing of LRIG3 expression on cell cycle and survival of glioma cells.",
-      "journal": "Journal of Huazhong University of Science and Technology. Medical sciences = Hua zhong ke ji da xue xue bao. Yi xue Ying De wen ban = Huazhong keji daxue xuebao. Yixue Yingdewen ban",
+      "journal": "Journal of Huazhong University of Science and Technology. Medical sciences",
       "year": 2009,
       "pmid": "19224171",
       "doi": "10.1007/s11596-009-0119-z",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19224171/",
       "verified": "pubmed",
       "verified_on": "2026-12-03"
+    },
+    {
+      "id": "PMID:33718179",
+      "type": "publication",
+      "title": "LRIG3 Suppresses Angiogenesis by Regulating the PI3K/AKT/VEGFA Signaling Pathway in Glioma.",
+      "journal": "Frontiers in oncology",
+      "year": 2021,
+      "pmid": "33718179",
+      "doi": "10.3389/fonc.2021.621154",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33718179/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:32107843",
+      "type": "publication",
+      "title": "LRIG3 represses cell motility by inhibiting slug via inactivating ERK signaling in human colorectal cancer.",
+      "journal": "IUBMB life",
+      "year": 2020,
+      "pmid": "32107843",
+      "doi": "10.1002/iub.2262",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32107843/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:30412760",
+      "type": "publication",
+      "title": "Overexpressed LRIG3 gene ameliorates prostate cancer through suppression of cell invasion and migration.",
+      "journal": "International journal of biological macromolecules",
+      "year": 2019,
+      "pmid": "30412760",
+      "doi": "10.1016/j.ijbiomac.2018.11.028",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30412760/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:28465216",
@@ -508,6 +547,18 @@ Citation metadata from PubMed.
       "url": "https://pubmed.ncbi.nlm.nih.gov/33880997/",
       "verified": "pubmed",
       "verified_on": "2026-12-03"
+    },
+    {
+      "id": "PMID:33222697",
+      "type": "publication",
+      "title": "A novel circular RNA circ-LRIG3 facilitates the malignant progression of hepatocellular carcinoma by modulating the EZH2/STAT3 signaling.",
+      "journal": "Journal of experimental & clinical cancer research : CR",
+      "year": 2020,
+      "pmid": "33222697",
+      "doi": "10.1186/s13046-020-01779-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33222697/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:29489754",

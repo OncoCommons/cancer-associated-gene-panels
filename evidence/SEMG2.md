@@ -1,16 +1,8 @@
 # SEMG2 — evidence as a cancer driver
 
-SEMG2 encodes **semenogelin II**, one of the two major gel-forming proteins of human semen, produced by the seminal vesicle and degraded by prostate-specific antigen after ejaculation. Four Hartwig panel versions list it as an **ONCO** gene in adult solid tumours with a single flag, `reportAmplification`. An unrestricted PubMed search for SEMG2 together with *driver*, *amplification*, *passenger* or *somatic mutation* returns **zero records**. There is no literature supporting the flag, and none refuting it either, because nobody has looked. What cancer literature SEMG2 does have treats it jointly with its paralogue SEMG1 as a **cancer-testis antigen** — a protein aberrantly expressed in tumours and measured by immunohistochemistry or RNA, not a locus with a recurrent genomic lesion. The most likely explanation for the panel entry is positional: SEMG2 sits at **20q13.12**, inside a band whose amplification has been known in breast cancer since 1995 and whose target gene was explicitly unidentified in the paper that defined it.
+SEMG2 encodes **semenogelin II**, one of the two major gel-forming proteins of human semen, produced by the seminal vesicle and degraded by prostate-specific antigen after ejaculation. Four successive adult solid revisions list it as an **ONCO** gene with a single reported event, `amplification`. An unrestricted PubMed search for SEMG2 together with *driver*, *amplification*, *passenger* or *somatic mutation* returns **zero records**. There is no literature supporting the flag, and none refuting it either, because nobody has looked. What cancer literature SEMG2 does have treats it jointly with its paralogue SEMG1 as a **cancer-testis antigen** — a protein aberrantly expressed in tumours and measured by immunohistochemistry or RNA, not a locus with a recurrent genomic lesion. The most likely explanation for the entry is positional: SEMG2 sits at **20q13.12**, inside a band whose amplification has been known in breast cancer since 1995 and whose target gene was explicitly unidentified in the paper that defined it.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-04 · **Panels listing it:** 4
-
-## Panel claims
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0, 2.2.0, 2.3.0, 5.34 | ONCO | amplification |
-
-One flag, four versions, no change between them. SEMG2 is absent from Hartwig 3.0.0, from TSO500 and from the paediatric panel.
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -27,6 +19,29 @@ Aliases were read from NCBI Gene **GeneID:6407** on 2026-12-04 via E-utilities `
 The bare-symbol step is the one that mattered here. `SEMG2[Title]` finds no cancer at all; `SEMG2 AND neoplasms[MeSH Terms]` finds the three papers this review rests on. The step that would have been most misleading is the family-term search, which returns semenogelin I papers that look superficially like evidence about this gene.
 
 OncoKB carries neither SEMG2 nor SEMG1 (1155-gene curated list read on 2026-12-04).
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -54,7 +69,7 @@ No panel in this repository lists SEMG2 in the paediatric group, so no paediatri
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -101,7 +116,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:6407, read 2026-12-04 (otheraliases via E-utilities esummary); cross-checked against HGNC:10743 via rest.genenames.org on 2026-12-04",
   "generated": "2026-12-04",
   "verdict": "insufficient",
-  "summary": "SEMG2 encodes semenogelin II, a seminal-vesicle gel protein. A PubMed search for SEMG2 together with amplification returns zero records, yet four Hartwig panel versions class it ONCO and set reportAmplification. What cancer literature exists treats SEMG1 and SEMG2 together as cancer-testis antigens measured as protein or mRNA, and SEMG2 sits at 20q13.12 inside a broad, recurrently amplified band whose target gene has never been identified.",
+  "summary": "SEMG2 encodes semenogelin II, a seminal-vesicle gel protein. A PubMed search for SEMG2 together with amplification returns zero records, yet four successive adult solid revisions class it ONCO and report amplification. What cancer literature exists treats SEMG1 and SEMG2 together as cancer-testis antigens measured as protein or mRNA, and SEMG2 sits at 20q13.12 inside a broad, recurrently amplified band whose target gene has never been identified.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -140,9 +155,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -153,116 +165,136 @@ Citation metadata from PubMed.
       "note": "Literally untested: the unrestricted PubMed query SEMG2 AND (driver OR amplification OR passenger OR somatic mutation) returns zero records, as does SGII with cancer terms. No publication anywhere addresses amplification of SEMG2. The flag is on in four panel versions with no literature behind it in either direction."
     }
   ],
-  "panel_claims": {
-    "gene": "SEMG2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-5.34"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:33311447",
@@ -351,7 +383,7 @@ Citation metadata from PubMed.
     {
       "id": "DB:oncokb-SEMG2",
       "type": "database",
-      "title": "OncoKB \u2014 SEMG2 is absent from the curated gene list (1155 genes retrieved from allCuratedGenes on 2026-12-04), as is its paralogue SEMG1. OncoKB makes no oncogene or TSG annotation for either.",
+      "title": "OncoKB — SEMG2 is absent from the curated gene list (1155 genes retrieved from allCuratedGenes on 2026-12-04), as is its paralogue SEMG1. OncoKB makes no oncogene or TSG annotation for either.",
       "journal": "",
       "year": 2026,
       "pmid": "",

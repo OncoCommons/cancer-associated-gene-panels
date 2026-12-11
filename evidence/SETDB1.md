@@ -6,23 +6,12 @@ better-evidenced chromatin oncogenes: recurrently amplified in melanoma, and
 the only gene in its amplicon that accelerated melanoma when tested
 functionally. More recently it has become a drug target, because amplified
 SETDB1 silences the retroelement-derived antigens that make a tumour visible to
-T cells. The panels here mostly agree with that — four Hartwig adult panels and
-ITCC_PEAD call it ONCO — but the IntOGen haematological panel calls it **TSG**
-and asks for truncating, disruption and deletion events to be reported. **That
+T cells. The curated calls mostly agree with that — adult solid and paediatric
+settings call it ONCO — but the haematological call is **TSG**,
+asking for truncating, disruption and deletion events to be reported. **That
 is the wrong sign: knocking SETDB1 out of AML cells kills them.**
 
-**Verdict:** `established` · **Reviewed:** 2026-12-04 · **Panels listing it:** 6
-
-## Panel claims
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| adult_solid | Hartwig_AS #v2.0.0, #v2.2.0, #v2.3.0, #v3.0.0 | ONCO | amplification; expression (3.0.0 only) |
-| haematological | IntOGen haematological #v1.0.0 | **TSG** | hotspot, missense, truncating, disruption, deletion |
-| paediatric | ITCC_PEAD #v1.0.0 | ONCO | amplification |
-
-`gene_context.py` flags the class disagreement itself. It is the most important
-thing on this page.
+**Verdict:** `established` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -44,6 +33,29 @@ The bare-symbol searches here were run on purpose and are how the two decisive
 negatives above were established: PubMed maps `setdb1` through the
 `setdb1 protein human` supplementary concept, so those queries are as wide as
 this gene's indexing allows.
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | listed | ONCO | Oncogene; 5 of 16 entries reach the threshold, best 21 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 5 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO/TSG | Gene Type: ONCOGENE_AND_TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -102,7 +114,7 @@ panel flags.
 
 ### amplification — mixed (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -115,11 +127,11 @@ Flags: `reportAmplification` · Groups: adult_solid, paediatric
 - In lung cancer the direction reverses: SETDB1 restrains metastasis, and its loss rather than its gain promotes invasion. ([PMID:25477335](https://pubmed.ncbi.nlm.nih.gov/25477335/))
 
 For the **paediatric** group specifically there is no supporting or refuting
-evidence; the ITCC_PEAD amplification flag is carried over from adult data.
+evidence; the paediatric amplification event is carried over from adult data.
 
 ### expression — mixed (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -132,7 +144,7 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: haematological
+Groups: haematological
 
 **Supporting** — none. **Refuting** — none.
 
@@ -142,7 +154,7 @@ for mutation and driver status; all returned nothing. Checked, empty.
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: haematological
+Groups: haematological
 
 **Supporting** — none. **Refuting** — none.
 
@@ -154,7 +166,7 @@ recurrence-only claim would need background correction
 
 ### truncating — refuting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: haematological
+Groups: haematological
 
 **Supporting** — none found.
 
@@ -171,7 +183,7 @@ predicts a better-recognised tumour.
 
 ### disruption — refuting (moderate)
 
-Flags: `reportDisruption` · Groups: haematological
+Groups: haematological
 
 **Supporting** — none found.
 
@@ -182,7 +194,7 @@ loss-of-function experiments above both show loss is anti-tumour
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: haematological
+Groups: haematological
 
 **Supporting** — none found.
 
@@ -274,9 +286,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -295,9 +304,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -314,9 +320,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "haematological"
       ],
@@ -328,9 +331,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "haematological"
       ],
@@ -342,10 +342,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "haematological"
       ],
@@ -360,9 +356,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "haematological"
       ],
@@ -377,9 +370,6 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "haematological"
       ],
@@ -393,225 +383,136 @@ Resolved through PubMed on 2026-12-04. Citation metadata from PubMed.
       "note": "The recurrent haematological copy-number event at this locus is a gain, not a loss: SETDB1 lies in the 1q21 region whose amplification marks high-risk multiple myeloma, and increased SETDB1 copy number drives over-expression and shorter overall and event-free survival (PMID:35372573). Deletion of SETDB1 has no reported oncogenic effect and is lethal to AML cells (PMID:28887438)."
     }
   ],
-  "panel_claims": {
-    "gene": "SETDB1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "intogen-haematological",
-        "name": "IntOGen haematological drivers",
-        "version": "1.0.0",
-        "group": "haematological",
-        "vendor": "oncocommons",
-        "creator": "OncoCommons",
-        "file": "haematological/oncocommons/intogen-haematological.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "haematological",
-        "panels": [
-          "intogen-haematological"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 5 of 16 entries reach the threshold, best 21 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 5 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Gene Type: ONCOGENE_AND_TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:21430779",

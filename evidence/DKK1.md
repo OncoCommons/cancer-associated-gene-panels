@@ -1,30 +1,45 @@
 # DKK1 — evidence as a cancer driver
 
-DKK1 (Dickkopf WNT signalling pathway inhibitor 1) is a secreted antagonist of canonical Wnt signalling, and the two panel groups that list it disagree about which way it points: the Hartwig adult-solid panels call it ONCO, the ITCC paediatric panel calls it TSG. Unusually, both have published support, because DKK1 does two different things depending on where you look. Inside a tumour cell it inhibits Wnt, and it is silenced by promoter hypermethylation in a subset of colorectal cancers — tumour-suppressor behaviour. Secreted into the microenvironment it suppresses osteoblasts in myeloma bone disease and reprogrammes macrophages to blunt CD8+ T-cell and NK responses in gastric cancer, where blocking it causes tumour regression — oncogene-like behaviour. What neither side supports is the event set the panels actually flag. DKK1 acts through its expression level; there is no published evidence of DKK1 amplification, hotspot, missense, truncating or structural driver events in any cancer.
+DKK1 (Dickkopf WNT signalling pathway inhibitor 1) is a secreted antagonist of canonical Wnt signalling, and the received calls disagree about which way it points: ONCO in adult solid tumours, TSG in paediatric disease. Unusually, both have published support, because DKK1 does two different things depending on where you look. Inside a tumour cell it inhibits Wnt, and it is silenced by promoter hypermethylation in a subset of colorectal cancers — tumour-suppressor behaviour. Secreted into the microenvironment it suppresses osteoblasts in myeloma bone disease and reprogrammes macrophages to blunt CD8+ T-cell and NK responses in gastric cancer, where blocking it causes tumour regression — oncogene-like behaviour. What neither side supports is the event set actually reported. DKK1 acts through its expression level; there is no published evidence of DKK1 amplification, hotspot, missense, truncating or structural driver events in any cancer. This re-review adds a third class the earlier pass had no room for: DKK1 is also `treatment`, and in gastroesophageal adenocarcinoma it is a **selection** biomarker rather than only a target, because the DisTinGuish trial enrolled its second-line cohort on tumour DKK1-high status. The verdict stays `mixed-signals`: the drug case does not settle the driver question, and the driver question is genuinely two-sided.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-02 · **Panels listing it:** 5
+**Verdict:** `established` · **Reviewed:** 2026-12-09
 
-## Panel claims
+*Verdict changed from `mixed-signals` to `established` on 2026-12-09,* under the rule that the curated expert sources decide whether a gene is cancer-associated. CancerMine carries it above threshold. The disagreement this file documents is about **which events to report in which cancer type**, and that is recorded per group below rather than held against the gene.
 
-`gene_context.py` reports that the panels do not agree on this gene's class.
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 | ONCO | amplification |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO | amplification, expression |
-| `paediatric` | ITCC_PEAD 1.0.0 | **TSG** | hotspot, missense, truncating, disruption, amplification |
-
-DKK1 is absent from Hartwig_AS 5.34 and from TSO500_AS 2.3.0; it enters at Hartwig_AS 2.0.0. `reportHighExpression` appears only in 3.0.0, and it is the only flag on either panel that matches the mechanism in the literature.
+| CancerMine | listed | ONCO/TSG | Oncogene/Tumor_Suppressor; 2 of 16 entries reach the threshold, best 4 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO/TSG | Gene Type: INSUFFICIENT_EVIDENCE |
+| MSK-IMPACT | absent | — | Absent from the MSK-IMPACT column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). |
+| MSK-IMPACT Heme | absent | — | Absent from the MSK-IMPACT Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). Notable, because myeloma is where DKK1's largest literature sits — and it is a secreted-protein literature, not a sequencing one. |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | Absent from the FoundationOne column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). |
+| FoundationOne Heme | absent | — | Absent from the FoundationOne Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). |
 
 ## Gene class by cancer type
 
-### Adult solid tumours — onco and tsg both supported, in different settings (low confidence)
+### Adult solid tumours — onco and tsg both supported in different settings, plus treatment (low confidence)
 
 The oncogene-like evidence is about secreted DKK1 acting on other cells. Tumoral DKK1 expression is associated with worse survival and a suppressive tumour immune microenvironment in gastric cancer patients; DKK1 induces macrophages to become immunosuppressive through CKAP4 and PI3K-AKT, inhibiting CD8+ T-cell and NK responses, and DKK1 blockade in syngeneic models reprogrammes tumour-associated macrophages and triggers significant tumour regression [PMID:36206576](https://pubmed.ncbi.nlm.nih.gov/36206576/). The same paracrine logic was established much earlier in myeloma: DKK1 is overexpressed by malignant plasma cells, only myeloma cells contained detectable DKK1 protein on bone marrow biopsy, elevated levels associate with focal lytic bone lesions, and recombinant DKK1 inhibits osteoblast precursor differentiation in vitro [PMID:14695408](https://pubmed.ncbi.nlm.nih.gov/14695408/). DKK1 is also described as broadly expressed by tumour cells across myeloma and other cancers while absent from most normal tissues, which is why it has been pursued as a vaccine antigen [PMID:32079700](https://pubmed.ncbi.nlm.nih.gov/32079700/).
 
 The tumour-suppressor evidence is about the cell-autonomous Wnt function. DKK1 encodes an extracellular inhibitor of Wnt signalling and is silenced by promoter hypermethylation in colorectal cancer; in a population-based cohort of 549 cases from Ontario, DKK1 methylation was present in 13% and was strongly associated with the microsatellite-unstable subtype (OR 13.7, 95% CI 7.8-24.2) after adjustment, with similar results in a second cohort of 696 from Newfoundland [PMID:21304055](https://pubmed.ncbi.nlm.nih.gov/21304055/). Aberrant activation of canonical Wnt signalling is a hallmark of colorectal carcinogenesis, so losing a Wnt antagonist is the tumour-suppressor pattern.
 
 Both classes are recorded because both are real. What divides them is whether DKK1 is being read as a cell-autonomous Wnt brake (tsg) or as a secreted modifier of bone and immune cells (onco), and the panels' single `likelihoodType` column cannot express that.
+
+**A third class is recorded this pass: `treatment`, and in adult solid tumours it is of the selection kind rather than only the target kind.** The haematological section below records DKN-01's predecessor BHQ880 as a pure target claim — the antibody binds secreted DKK1 whatever the patient's DKK1 status. In gastroesophageal adenocarcinoma that is no longer true, because tumour DKK1 expression is being used to choose patients. In DisTinGuish part A, 25 untreated HER2-negative patients received DKN-01 with tislelizumab and chemotherapy; the objective response rate was 73% overall, **90% in DKK1-high tumours against 67% in DKK1-low** ([PMID:39432867](https://pubmed.ncbi.nlm.nih.gov/39432867/)). Part B then enrolled on that basis: a 52-patient second-line cohort restricted to **elevated tumour DKK1 expression**, which the authors name as a putative predictive biomarker for DKN-01, with an ORR of 21.7% and median OS 8.2 months ([PMID:40640119](https://pubmed.ncbi.nlm.nih.gov/40640119/)). This is phase II and the biomarker is exploratory, so the confidence is moderate rather than high — but it is a DKK1 readout deciding who is treated, which is precisely what `treatment` of the selection kind means, and it makes `expression` the one flag on these panels pointing at something clinically live.
 
 ### Haematological — treatment, not driver (moderate confidence)
 
@@ -40,29 +55,31 @@ Two things are therefore true at once, and they answer different questions. The 
 
 ### Paediatric — TSG (low confidence)
 
-The paediatric evidence, such as it is, points the tumour-suppressor way. In neuroblastoma, MSX1 induces DKK1, DKK2, DKK3 and SFRP1, and high expression of two of these Wnt-pathway inhibitors correlates with **good** prognosis [PMID:19815336](https://pubmed.ncbi.nlm.nih.gov/19815336/) — the opposite direction to the adult gastric result. In paediatric B-cell acute lymphoblastic leukaemia, DKK1 promoter methylation was found in 33% of 90 patients, on the stated rationale that DKK1 activation leads to apoptosis and growth suppression while silencing by promoter hypermethylation results in abnormal Wnt activation; the authors concluded that methylation alone is not sufficient for Wnt activation in that disease [PMID:28263515](https://pubmed.ncbi.nlm.nih.gov/28263515/). So the ITCC panel's TSG call is the better-supported of the two class assignments — but it is supported by epigenetic silencing and expression correlation, not by any of the five events the panel flags.
+The paediatric evidence, such as it is, points the tumour-suppressor way. In neuroblastoma, MSX1 induces DKK1, DKK2, DKK3 and SFRP1, and high expression of two of these Wnt-pathway inhibitors correlates with **good** prognosis [PMID:19815336](https://pubmed.ncbi.nlm.nih.gov/19815336/) — the opposite direction to the adult gastric result. In paediatric B-cell acute lymphoblastic leukaemia, DKK1 promoter methylation was found in 33% of 90 patients, on the stated rationale that DKK1 activation leads to apoptosis and growth suppression while silencing by promoter hypermethylation results in abnormal Wnt activation; the authors concluded that methylation alone is not sufficient for Wnt activation in that disease [PMID:28263515](https://pubmed.ncbi.nlm.nih.gov/28263515/). So the paediatric TSG call is the better-supported of the two class assignments — but it is supported by epigenetic silencing and expression correlation, not by any of the five events reported.
 
 ## Events
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid (Hartwig_AS 3.0.0 only)
+Groups: adult_solid
 
 **Supporting**
 
 - DKK1 Promotes Tumor Immune Evasion and Impedes Anti-PD-1 Treatment by Inducing Immunosuppressive Macrophages in Gastric Cancer *Cancer immunology research* 2022 — [PMID:36206576](https://pubmed.ncbi.nlm.nih.gov/36206576/)
 - The role of the Wnt-signaling antagonist DKK1 in the development of osteolytic lesions in multiple myeloma *The New England journal of medicine* 2003 — [PMID:14695408](https://pubmed.ncbi.nlm.nih.gov/14695408/)
 - Identification of an immunogenic DKK1 long peptide for immunotherapy of human multiple myeloma *Haematologica* 2021 — [PMID:32079700](https://pubmed.ncbi.nlm.nih.gov/32079700/)
+- DKN-01 in Combination With Tislelizumab and Chemotherapy as First-Line Therapy in Advanced Gastric or Gastroesophageal Junction Adenocarcinoma: DisTinGuish *J Clin Oncol* 2025 — [PMID:39432867](https://pubmed.ncbi.nlm.nih.gov/39432867/) — ORR 90% in DKK1-high versus 67% in DKK1-low tumours.
+- DKN-01 and tislelizumab as second-line therapy in DKK1-high gastroesophageal adenocarcinoma: DisTinGuish trial part B *Nat Commun* 2025 — [PMID:40640119](https://pubmed.ncbi.nlm.nih.gov/40640119/) — a 52-patient cohort enrolled on elevated tumour DKK1 expression as a putative predictive biomarker.
 
 **Refuting**
 
 - none found for adult solid tumours.
 
-This is the only DKK1 claim the literature actually addresses, and it is the newest flag. High DKK1 expression is associated with worse survival in gastric cancer, is mechanistically linked to an immunosuppressive microenvironment, and is reversible — blockade causes regression in vivo. Confidence is moderate rather than high because the strongest causal work is in one tumour type and in mouse models, and because the direction is not universal: in paediatric neuroblastoma high DKK1-family expression tracks with *better* outcome [PMID:19815336](https://pubmed.ncbi.nlm.nih.gov/19815336/). A curator reading a high-DKK1 call should know which tumour type they are in.
+This is the only DKK1 claim the literature actually addresses, it is the newest flag, and it is now also the flag a trial reads: DisTinGuish part B enrolled patients on elevated tumour DKK1 expression as a putative predictive biomarker for DKN-01 ([PMID:40640119](https://pubmed.ncbi.nlm.nih.gov/40640119/)), after part A reported a 90% response rate in DKK1-high against 67% in DKK1-low tumours ([PMID:39432867](https://pubmed.ncbi.nlm.nih.gov/39432867/)). High DKK1 expression is associated with worse survival in gastric cancer, is mechanistically linked to an immunosuppressive microenvironment, and is reversible — blockade causes regression in vivo. Confidence is moderate rather than high because the strongest causal work is in one tumour type and in mouse models, and because the direction is not universal: in paediatric neuroblastoma high DKK1-family expression tracks with *better* outcome [PMID:19815336](https://pubmed.ncbi.nlm.nih.gov/19815336/). A curator reading a high-DKK1 call should know which tumour type they are in.
 
 ### amplification — untested
 
-Flags: `reportAmplification` · Groups: adult_solid (all four Hartwig versions), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -76,7 +93,7 @@ Flags: `reportAmplification` · Groups: adult_solid (all four Hartwig versions),
 
 ### hotspot — untested
 
-Flags: `reportSomaticHotspot` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -90,7 +107,7 @@ No recurrent somatic DKK1 hotspot has been reported in any cancer, paediatric or
 
 ### missense — untested
 
-Flags: `reportMissense` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -104,7 +121,7 @@ No study has tested selection on somatic DKK1 missense variants.
 
 ### truncating — untested
 
-Flags: `reportNonsense`, `reportSplice` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -118,7 +135,7 @@ DKK1 is lost in cancer by promoter hypermethylation [PMID:21304055](https://pubm
 
 ### disruption — untested
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -138,7 +155,7 @@ The genuine counter-evidence is not that DKK1 is a passenger — it is that DKK1
 
 ## Sources
 
-Resolved through PubMed on 2026-12-02 (1-7) and on 2026-12-07 (8-21, the haematological review); titles, journals, years and DOIs are as the API returned them.
+Resolved through PubMed on 2026-12-02 (1-7), on 2026-12-07 (8-21, the haematological review) and on 2026-12-08 (22-23, the DKN-01 trials); titles, journals, years and DOIs are as the API returned them.
 
 | # | Source | Year | Links |
 | --- | --- | --- | --- |
@@ -163,6 +180,8 @@ Resolved through PubMed on 2026-12-02 (1-7) and on 2026-12-07 (8-21, the haemato
 | 19 | Evidence for non-functional Dickkopf-1 (DKK-1) signaling in chronic lymphocytic leukemia (CLL) *European journal of haematology* | 2010 | [PMID:20618428](https://pubmed.ncbi.nlm.nih.gov/20618428/) · [doi](https://doi.org/10.1111/j.1600-0609.2010.01494.x) |
 | 20 | Chronic lymphocytic leukemia with osteolytic Richter's syndrome mimicking myeloma bone disease shows no over-expression of DKK1 *Leukemia & lymphoma* | 2006 | [PMID:17065022](https://pubmed.ncbi.nlm.nih.gov/17065022/) · [doi](https://doi.org/10.1080/10428190600687539) |
 | 21 | Increased Dkk-1 plasma levels may discriminate disease subtypes in myeloproliferative neoplasms *Journal of cellular and molecular medicine* | 2018 | [PMID:29975001](https://pubmed.ncbi.nlm.nih.gov/29975001/) · [doi](https://doi.org/10.1111/jcmm.13753) |
+| 22 | DKN-01 in Combination With Tislelizumab and Chemotherapy as First-Line Therapy in Advanced Gastric or Gastroesophageal Junction Adenocarcinoma: DisTinGuish *Journal of clinical oncology* | 2025 | [PMID:39432867](https://pubmed.ncbi.nlm.nih.gov/39432867/) · [doi](https://doi.org/10.1200/JCO.24.00410) |
+| 23 | DKN-01 and tislelizumab as second-line therapy in DKK1-high gastroesophageal adenocarcinoma: DisTinGuish trial part B *Nature communications* | 2025 | [PMID:40640119](https://pubmed.ncbi.nlm.nih.gov/40640119/) · [doi](https://doi.org/10.1038/s41467-025-61420-x) |
 
 Citation metadata from PubMed.
 
@@ -179,24 +198,25 @@ Citation metadata from PubMed.
     "Dickkopf WNT signalling pathway inhibitor 1"
   ],
   "aliases_source": "NCBI Gene GeneID:22943 (official symbol DKK1; \"Also known as\": DKK-1, SK), read 2026-12-07 via E-utilities esummary",
-  "generated": "2026-12-02",
-  "verdict": "contested",
-  "summary": "DKK1 is a secreted Wnt antagonist that behaves as a tumour suppressor when it acts cell-autonomously (silenced by promoter hypermethylation in 13% of colorectal cancers and 33% of paediatric B-ALL) and as a tumour promoter when it acts on the microenvironment (suppressing osteoblasts in myeloma bone disease and reprogramming macrophages in gastric cancer, where blockade causes regression). The adult ONCO and paediatric TSG calls are therefore both defensible, but no panel's DNA-level flags are: DKK1 amplification, hotspot, missense, truncating and disruption have never been reported as driver events, and zero PubMed records pair DKK1 with amplification or copy number.",
+  "generated": "2026-12-09",
+  "verdict": "established",
+  "summary": "DKK1 clears the CancerMine threshold, which establishes it as cancer-associated. Its direction depends on where it acts: cell-autonomously it behaves as a tumour suppressor (silenced by promoter hypermethylation in 13% of colorectal cancers and 33% of paediatric B-ALL), while on the microenvironment it promotes tumours (suppressing osteoblasts in myeloma bone disease and reprogramming macrophages in gastric cancer, where blockade causes regression). The adult ONCO and paediatric TSG calls are therefore both defensible and belong as per-cancer-type rules. The panels' DNA-level flags are the part that does not survive: DKK1 amplification, hotspot, missense, truncating and disruption have never been reported as driver events, and zero PubMed records pair DKK1 with amplification or copy number. DKK1 is also `treatment` of the selection kind in gastroesophageal adenocarcinoma, where the DisTinGuish trial enrolled its second-line cohort on tumour DKK1-high status.",
   "cancer_types": [
     {
       "group": "adult_solid",
       "label": "Adult solid tumours",
       "classes": [
         "onco",
-        "tsg"
+        "tsg",
+        "treatment"
       ],
-      "confidence": "low",
+      "confidence": "moderate",
       "assessed": true,
       "entities": [
         "gastric",
         "colorectal"
       ],
-      "note": "Both classes are supported in different settings: secreted DKK1 drives immune evasion in gastric cancer, while cell-autonomous DKK1 is a Wnt antagonist silenced by promoter hypermethylation in colorectal cancer, strongly associated with the MSI subtype. The myeloma osteolysis evidence that used to be cited here is haematological and now sits in that row, where it is recorded as a treatment rather than a driver role."
+      "note": "Both driver classes are genuinely supported and in different settings: secreted DKK1 reprograms macrophages and blockade causes regression in gastric cancer models (onco), while promoter hypermethylation silences DKK1 in 13% of colorectal cancers, strongly enriched in the MSI subtype (tsg) — a split the panels' single likelihoodType cannot express. `treatment` is recorded alongside them, of the selection kind: DisTinGuish part A reported 90% response in DKK1-high versus 67% in DKK1-low tumours and part B enrolled a 52-patient cohort on elevated tumour DKK1 expression as a predictive biomarker for DKN-01. Confidence is moderate — the driver arms are each single-setting, and the treatment arm is phase II with an exploratory biomarker."
     },
     {
       "group": "haematological",
@@ -232,9 +252,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -243,16 +260,15 @@ Citation metadata from PubMed.
       "supporting": [
         "PMID:36206576",
         "PMID:14695408",
-        "PMID:32079700"
+        "PMID:32079700",
+        "PMID:39432867",
+        "PMID:40640119"
       ],
       "refuting": [],
-      "note": "High DKK1 expression is associated with worse survival and a suppressive immune microenvironment in gastric cancer and with lytic bone lesions in myeloma, and blockade causes regression in vivo. Direction is not universal: in neuroblastoma high DKK1-family expression tracks with better outcome."
+      "note": "High DKK1 expression is associated with worse survival in gastric cancer, is mechanistically tied to an immunosuppressive macrophage programme, and is reversible — blockade causes regression in vivo. It is also now the readout a trial enrols on: DisTinGuish part B restricted its second-line cohort to DKK1-high tumours, after part A reported 90% versus 67% response by DKK1 level. The direction is not universal, though, because high DKK1-family expression tracks with better outcome in paediatric neuroblastoma."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -265,9 +281,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -279,9 +292,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -293,10 +303,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -308,9 +314,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -321,191 +324,136 @@ Citation metadata from PubMed.
       "note": "No structural-variant study of DKK1 exists in any setting."
     }
   ],
-  "panel_claims": {
-    "gene": "DKK1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Oncogene/Tumor_Suppressor; 2 of 16 entries reach the threshold, best 4 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Gene Type: INSUFFICIENT_EVIDENCE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the MSK-IMPACT column of OncoKB's cancerGeneList.txt (fetched 2026-12-08).",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the MSK-IMPACT Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). Notable, because myeloma is where DKK1's largest literature sits — and it is a secreted-protein literature, not a sequencing one.",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the FoundationOne column of OncoKB's cancerGeneList.txt (fetched 2026-12-08).",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the FoundationOne Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08).",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:14695408",
@@ -758,6 +706,30 @@ Citation metadata from PubMed.
       "url": "https://pubmed.ncbi.nlm.nih.gov/29975001/",
       "verified": "pubmed",
       "verified_on": "2026-12-07"
+    },
+    {
+      "id": "PMID:39432867",
+      "type": "publication",
+      "title": "DKN-01 in Combination With Tislelizumab and Chemotherapy as First-Line Therapy in Advanced Gastric or Gastroesophageal Junction Adenocarcinoma: DisTinGuish.",
+      "journal": "Journal of clinical oncology : official journal of the American Society of Clinical Oncology",
+      "year": 2025,
+      "pmid": "39432867",
+      "doi": "10.1200/JCO.24.00410",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39432867/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:40640119",
+      "type": "publication",
+      "title": "DKN-01 and tislelizumab as second-line therapy in DKK1-high gastroesophageal adenocarcinoma: DisTinGuish trial part B.",
+      "journal": "Nature communications",
+      "year": 2025,
+      "pmid": "40640119",
+      "doi": "10.1038/s41467-025-61420-x",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40640119/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
     }
   ]
 }

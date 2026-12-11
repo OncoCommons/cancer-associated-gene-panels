@@ -1,18 +1,8 @@
 # RACGAP1 — evidence as a cancer driver
 
-RACGAP1 (Rac GTPase activating protein 1, published mainly as **MgcRacGAP** or **CYK-4**) is a component of the centralspindlin complex and is required for cytokinesis. Its cancer literature is substantial but it is almost entirely an *expression* literature: RACGAP1 mRNA and protein are elevated in multiple tumour types, high expression independently predicts poor survival, and knockdown suppresses proliferation, migration and invasion. There is no published cohort reporting recurrent somatic mutation, truncation or deletion of RACGAP1 in any cancer. All four Hartwig panel versions nonetheless class it as a **TSG** and switch on hotspot, missense, nonsense, splice, disruption and deletion — six loss-of-function flags on a gene whose cancer-associated state is too much protein, not too little. The most likely cause is the gene's domain annotation: GAPs are the textbook negative regulators of Rho-family GTPases, and a mode-of-action classifier reading that would call RACGAP1 a suppressor. The published field makes the same observation and then contradicts it.
+RACGAP1 (Rac GTPase activating protein 1, published mainly as **MgcRacGAP** or **CYK-4**) is a component of the centralspindlin complex and is required for cytokinesis. Its cancer literature is substantial but it is almost entirely an *expression* literature: RACGAP1 mRNA and protein are elevated in multiple tumour types, high expression independently predicts poor survival, and knockdown suppresses proliferation, migration and invasion. There is no published cohort reporting recurrent somatic mutation, truncation or deletion of RACGAP1 in any cancer. Four successive adult solid revisions nonetheless class it as a **TSG** and switch on hotspot, missense, nonsense, splice, disruption and deletion — six loss-of-function events on a gene whose cancer-associated state is too much protein, not too little. The most likely cause is the gene's domain annotation: GAPs are the textbook negative regulators of Rho-family GTPases, and a mode-of-action classifier reading that would call RACGAP1 a suppressor. The published field makes the same observation and then contradicts it.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-04 · **Panels listing it:** 4
-
-## Panel claims
-
-Four Hartwig versions, one cancer type group, and an identical flag set in every one of them.
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0, 2.2.0, 2.3.0, 5.34 | TSG | hotspot, missense, truncating, disruption, deletion |
-
-No paediatric or haematological panel lists RACGAP1, and no version sets `reportHighExpression` — which, as it turns out, is the only flag the literature would support.
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -30,6 +20,29 @@ Aliases were read from NCBI Gene **GeneID:29127** on 2026-12-04 via E-utilities 
 | bare symbol, no `[Title]` | `RACGAP1 AND (passenger OR artefact OR false positive OR reappraisal OR revisited)` | **checked, empty** — zero records |
 
 OncoKB does not carry RACGAP1 at all: it is absent from the 1155-gene curated list read on 2026-12-04.
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 8 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -58,7 +71,7 @@ No panel in this repository lists RACGAP1 in the paediatric group, so no paediat
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -72,7 +85,7 @@ No recurrent somatic hotspot in RACGAP1 is described anywhere I could find. The 
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -86,7 +99,7 @@ A title search that explicitly included `mutation` returned twelve records, none
 
 ### truncating — refuting (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -102,7 +115,7 @@ Worth being precise about what "refuting" means here. No paper says "truncating 
 
 ### disruption — refuting (low)
 
-Flags: `reportDisruption` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -116,7 +129,7 @@ No series reports structural variants involving RACGAP1 in any tumour type.
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -164,7 +177,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:29127, read 2026-12-04 (otheraliases via E-utilities esummary); cross-checked against HGNC:9804 via rest.genenames.org on 2026-12-04",
   "generated": "2026-12-04",
   "verdict": "insufficient",
-  "summary": "RACGAP1 (MgcRacGAP) has a large overexpression-and-prognosis literature and functional work showing it promotes proliferation and invasion, but no published cohort reports recurrent somatic mutation or deletion of it in any cancer. The Hartwig panels class it as a TSG with the full loss-of-function flag set, which is the wrong sign for a gene whose cancer-associated state is excess protein.",
+  "summary": "RACGAP1 (MgcRacGAP) has a large overexpression-and-prognosis literature and functional work showing it promotes proliferation and invasion, but no published cohort reports recurrent somatic mutation or deletion of it in any cancer. Adult solid curation classes it as a TSG with the full loss-of-function set switched on, which is the wrong sign for a gene whose cancer-associated state is excess protein.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -203,9 +216,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -217,9 +227,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -231,10 +238,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -250,9 +253,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -267,9 +267,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -285,236 +282,136 @@ Citation metadata from PubMed.
       "note": "RACGAP1 is reported as up-regulated at 12q13 in non-small-cell lung cancer, with high mRNA independently predicting poor overall survival in 314 breast tumours; deletion of RACGAP1 has never been reported as a cancer event and knockdown impairs rather than promotes tumour cell growth."
     }
   ],
-  "panel_claims": {
-    "gene": "RACGAP1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-5.34"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 8 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:23225332",
@@ -591,7 +488,7 @@ Citation metadata from PubMed.
     {
       "id": "DB:oncokb-RACGAP1",
       "type": "database",
-      "title": "OncoKB \u2014 RACGAP1 is absent from the curated gene list (1155 genes retrieved from allCuratedGenes on 2026-12-04); OncoKB makes no oncogene or TSG annotation for this gene.",
+      "title": "OncoKB — RACGAP1 is absent from the curated gene list (1155 genes retrieved from allCuratedGenes on 2026-12-04); OncoKB makes no oncogene or TSG annotation for this gene.",
       "journal": "",
       "year": 2026,
       "pmid": "",

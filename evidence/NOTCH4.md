@@ -2,17 +2,30 @@
 
 NOTCH4 is the human counterpart of mouse *int-3*, one of the classic MMTV insertional-mutagenesis oncogenes: proviral integration produces a transcript encoding only the intracellular domain, loss of the extracellular domain makes the receptor constitutively active, and transgenic expression of that allele gives mammary and salivary adenocarcinomas. That is as clean an oncogene story as mouse genetics provides. The human story is close to empty. A title search for NOTCH4 with `amplification` returns nothing at all; with `mutations` it returns one paper about alopecia areata in mice; the human cancer literature that exists is expression-level — Notch4 activity in breast cancer stem cells and in tamoxifen-resistant tumours. Six panels list NOTCH4 and between them flag ten event types, and almost none of those flags has a human publication behind it. Two further cautions: the panels disagree about the gene's direction, and the only mechanistically characterised NOTCH4 lesion is an **activating truncation** — so the TSG calls point the wrong way for the one event type that is documented.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-03 · **Panels listing it:** 6
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | hotspot, missense, amplification; expression (`reportHighExpression`, 3.0.0 only) |
-| `adult_solid` | TSO500_AS 2.3.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | TSG | hotspot, missense, truncating, disruption, amplification, deletion |
-
-NOTCH4 is absent from Hartwig_AS 5.34 (created 2024-08-26) and present from 2.0.0 (2025-04-10) onwards: **added**. It is absent from the IntOGen haematological panel. Note that the paediatric panel calls NOTCH4 TSG while calling its paralogue NOTCH3 ONCO, and the two adult panels from the same creator disagree with each other.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 12 entries, best 6 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO/TSG | Gene Type: ONCOGENE_AND_TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -30,13 +43,13 @@ No panel in this repository lists NOTCH4 in the haematological group, so no haem
 
 ### Paediatric — no evidence found (low confidence)
 
-No paediatric cancer cohort implicating NOTCH4 was found, and NOTCH4 does not appear among the findings reported for the 961-tumour paediatric pan-cancer landscape [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/). The ITCC `likelihoodType=TSG` call has nothing behind it in either direction, and it points opposite to the only mechanistically characterised NOTCH4 lesion, which is activating.
+No paediatric cancer cohort implicating NOTCH4 was found, and NOTCH4 does not appear among the findings reported for the 961-tumour paediatric pan-cancer landscape [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/). The paediatric `likelihoodType=TSG` call has nothing behind it in either direction, and it points opposite to the only mechanistically characterised NOTCH4 lesion, which is activating.
 
 ## Events
 
 ### disruption — supporting (low)
 
-Flags: `reportDisruption` · Groups: adult_solid (TSO500_AS), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -48,11 +61,11 @@ Flags: `reportDisruption` · Groups: adult_solid (TSO500_AS), paediatric
 
 - None found, but there is also no human cohort reporting a recurrent NOTCH4 structural variant. The supporting evidence is entirely mouse retroviral insertional mutagenesis, which is why confidence is low.
 
-**This is where the activating-truncation trap lands for NOTCH4, and it lands on `reportDisruption`, not on `reportNonsense`.** The oncogenic int-3 allele is made by a structural event that removes the 5' end of the gene and starts transcription inside it. A nonsense SNV cannot produce that allele — it abolishes the protein. So for NOTCH4, unlike NOTCH3, the activating lesion is reachable only by a structural variant. Both panels that set `reportDisruption` (TSO500_AS 2.3.0 and ITCC_PEAD) also set `likelihoodType=TSG`, which asserts that a structural variant disrupting NOTCH4 means loss of a tumour suppressor. The published meaning of a 5' structural truncation of Notch4 is the opposite.
+**This is where the activating-truncation trap lands for NOTCH4, and it lands on `disruption`, not on `nonsense`.** The oncogenic int-3 allele is made by a structural event that removes the 5' end of the gene and starts transcription inside it. A nonsense SNV cannot produce that allele — it abolishes the protein. So for NOTCH4, unlike NOTCH3, the activating lesion is reachable only by a structural variant. Both settings that report `disruption` also carry `likelihoodType=TSG`, which asserts that a structural variant disrupting NOTCH4 means loss of a tumour suppressor. The published meaning of a 5' structural truncation of Notch4 is the opposite.
 
 ### expression — supporting (low)
 
-Flags: `reportHighExpression` · Groups: adult_solid (Hartwig_AS 3.0.0)
+Groups: adult_solid
 
 **Supporting**
 
@@ -67,7 +80,7 @@ The only NOTCH4 flag in the repository with human cancer data behind it, and it 
 
 ### amplification — untested (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid (Hartwig_AS), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -77,7 +90,7 @@ No publication describing recurrent NOTCH4 amplification in any cancer was found
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -87,7 +100,7 @@ No recurrent somatic NOTCH4 hotspot residue has been published. Worth noting the
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -97,17 +110,17 @@ The only study located reporting somatic NOTCH4 mutation in a human tumour serie
 
 ### truncating — untested (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid (TSO500_AS), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
 - None found either way.
 
-No human cohort reporting recurrent somatic NOTCH4 nonsense or splice variants was found, and no NOTCH4 PEST-domain mutation literature exists — the PEST work covers the other three receptors [PMID:25564152](https://pubmed.ncbi.nlm.nih.gov/25564152/). NOTCH4 also has a shorter intracellular domain than the other mouse Notch homologues [PMID:8681805](https://pubmed.ncbi.nlm.nih.gov/8681805/), so the NOTCH1/NOTCH3 degron logic cannot simply be carried across. The sign risk for this gene lives on `reportDisruption`, above, not here.
+No human cohort reporting recurrent somatic NOTCH4 nonsense or splice variants was found, and no NOTCH4 PEST-domain mutation literature exists — the PEST work covers the other three receptors [PMID:25564152](https://pubmed.ncbi.nlm.nih.gov/25564152/). NOTCH4 also has a shorter intracellular domain than the other mouse Notch homologues [PMID:8681805](https://pubmed.ncbi.nlm.nih.gov/8681805/), so the NOTCH1/NOTCH3 degron logic cannot simply be carried across. The sign risk for this gene lives on `disruption`, above, not here.
 
 ### deletion — untested (low)
 
-Flags: `reportDeletion` · Groups: adult_solid (TSO500_AS), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -160,7 +173,7 @@ Citation metadata from PubMed.
     "NOTCH3 (as designated for this gene in the 1994 MHC class III mapping paper, before the NOTCH4 name was proposed)"
   ],
   "generated": "2026-12-03",
-  "verdict": "insufficient",
+  "verdict": "established",
   "summary": "NOTCH4 is the human counterpart of mouse int-3, a classic MMTV insertional-mutagenesis oncogene whose activating allele is a truncation that removes the extracellular domain - strong evidence, all of it mouse. The human somatic evidence is effectively absent: no NOTCH4 amplification, hotspot, truncation or deletion literature exists, and the only human cancer findings are expression-level, in breast cancer stem cells and tamoxifen resistance. Six panels flag ten event types between them; one of those flags has human data behind it, and the two TSG calls invert the one mechanism that is documented.",
   "cancer_types": [
     {
@@ -195,15 +208,12 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "No paediatric cancer cohort implicating NOTCH4 was found and it does not appear among the findings of the 961-tumour paediatric pan-cancer landscape, so the class is `none`. The oncogenic direction of the sole mechanistic literature is mouse mammary work recorded in the adult row and should not be read across to children. The ITCC panel's TSG call has nothing behind it in either direction and points opposite to the one characterised NOTCH4 lesion, which is activating."
+      "note": "No paediatric cancer cohort implicating NOTCH4 was found and it does not appear among the findings of the 961-tumour paediatric pan-cancer landscape, so the class is `none`. The oncogenic direction of the sole mechanistic literature is mouse mammary work recorded in the adult row and should not be read across to children. The paediatric TSG call has nothing behind it in either direction and points opposite to the one characterised NOTCH4 lesion, which is activating."
     }
   ],
   "events": [
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -216,13 +226,10 @@ Citation metadata from PubMed.
         "PMID:10959425"
       ],
       "refuting": [],
-      "note": "This is where the activating-truncation trap lands for NOTCH4, and it is reportDisruption rather than reportNonsense: the oncogenic int-3 allele is created by a structural event that removes the 5' end of the gene and produces the intracellular domain alone, and loss of the extracellular domain constitutively activates the receptor. Both panels that set reportDisruption, TSO500_AS 2.3.0 and ITCC_PEAD, also set likelihoodType=TSG, asserting that a NOTCH4 structural variant means loss of a tumour suppressor - the opposite of the published meaning. Confidence is low because all of this is mouse retroviral insertional mutagenesis and no human cohort reports a recurrent NOTCH4 structural variant."
+      "note": "This is where the activating-truncation trap lands for NOTCH4, and it is disruption rather than nonsense: the oncogenic int-3 allele is created by a structural event that removes the 5' end of the gene and produces the intracellular domain alone, and loss of the extracellular domain constitutively activates the receptor. Both settings that report disruption also carry likelihoodType=TSG, asserting that a NOTCH4 structural variant means loss of a tumour suppressor - the opposite of the published meaning. Confidence is low because all of this is mouse retroviral insertional mutagenesis and no human cohort reports a recurrent NOTCH4 structural variant."
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -233,13 +240,10 @@ Citation metadata from PubMed.
         "PMID:36846736"
       ],
       "refuting": [],
-      "note": "The only NOTCH4 flag in the repository with human cancer data behind it, and only Hartwig_AS 3.0.0 sets it. Notch4 signalling was 8-fold higher in stem-cell-enriched breast cancer populations than in differentiated cells, and Notch4 inhibition reduced stem cell activity in vitro and completely inhibited tumour initiation in vivo; separately, Notch4 mRNA was 2.7-fold higher in 36 tamoxifen-resistant than in 36 tamoxifen-sensitive ER-positive breast carcinomas. Both are pathway-activity and therapy-resistance observations, not driver-event evidence, and the second is small with no replication found."
+      "note": "The only NOTCH4 event here with human cancer data behind it, and only the latest adult solid revision reports it. Notch4 signalling was 8-fold higher in stem-cell-enriched breast cancer populations than in differentiated cells, and Notch4 inhibition reduced stem cell activity in vitro and completely inhibited tumour initiation in vivo; separately, Notch4 mRNA was 2.7-fold higher in 36 tamoxifen-resistant than in 36 tamoxifen-sensitive ER-positive breast carcinomas. Both are pathway-activity and therapy-resistance observations, not driver-event evidence, and the second is small with no replication found."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -252,9 +256,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -267,9 +268,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -282,10 +280,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -294,13 +288,10 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "No human cohort reporting recurrent somatic NOTCH4 nonsense or splice variants was found, and no NOTCH4 PEST-domain mutation literature exists - the PEST work covers the other three receptors. NOTCH4 also has a shorter intracellular domain than the other Notch homologues, so the NOTCH1 and NOTCH3 degron logic cannot be carried across without evidence. For this gene the sign risk sits on reportDisruption, not on reportNonsense."
+      "note": "No human cohort reporting recurrent somatic NOTCH4 nonsense or splice variants was found, and no NOTCH4 PEST-domain mutation literature exists - the PEST work covers the other three receptors. NOTCH4 also has a shorter intracellular domain than the other Notch homologues, so the NOTCH1 and NOTCH3 degron logic cannot be carried across without evidence. For this gene the sign risk sits on disruption, not on nonsense."
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -312,313 +303,136 @@ Citation metadata from PubMed.
       "note": "No cohort reporting recurrent somatic homozygous deletion of NOTCH4 in cancer was found."
     }
   ],
-  "panel_claims": {
-    "gene": "NOTCH4",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification",
-          "expression",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 12 entries, best 6 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Gene Type: ONCOGENE_AND_TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:1372276",

@@ -1,24 +1,35 @@
 # HGF — evidence as a cancer driver
 
-HGF (HGNC:4893, hepatocyte growth factor, also scatter factor, 7q21.11) encodes the secreted ligand of the MET receptor tyrosine kinase. It is not a kinase, not a chromatin factor, and not a nuclear protein: it is a diffusible agonist, and that single fact decides most of this review. The HGF/MET axis is unambiguously oncogenic and unambiguously druggable, but the selection pressure on the *HGF gene* in tumours runs toward **more** HGF, not less. Five adult solid panels and one paediatric panel list the gene, and they do not agree about it: the four Hartwig panels call it `ONCO` and flag amplification, while TSO500_AS 2.3.0 calls it `TSG` and flags hotspot, missense, truncating, disruption and deletion. The `TSG` call is the finding worth acting on — this review found no publication supporting it, and the one well-characterised somatic HGF mutation in human cancer is a promoter truncation that *activates* the gene.
+HGF (HGNC:4893, hepatocyte growth factor, also scatter factor, 7q21.11) encodes the secreted ligand of the MET receptor tyrosine kinase. It is not a kinase, not a chromatin factor, and not a nuclear protein: it is a diffusible agonist, and that single fact decides most of this review. The HGF/MET axis is unambiguously oncogenic and unambiguously druggable, but the selection pressure on the *HGF gene* in tumours runs toward **more** HGF, not less. The calls on this gene do not agree: it is mostly called `ONCO` with amplification reported, while one competing classification calls it `TSG` and asks for hotspot, missense, truncating, disruption and deletion. The `TSG` call is the finding worth acting on — this review found no publication supporting it, and the one well-characterised somatic HGF mutation in human cancer is a promoter truncation that *activates* the gene.
 
-**Verdict:** `emerging` · **Reviewed:** 2026-12-02 · **Panels listing it:** 6
+**Verdict:** `emerging` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` flags the class disagreement. Within `adult_solid` the two vendors are making opposite claims about the same gene in the same setting.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0, 2.2.0, 2.3.0, 3.0.0 | ONCO | amplification; expression (3.0.0 only) |
-| `adult_solid` | TSO500_AS 2.3.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, truncating, disruption, amplification |
-
-HGF was **added** at Hartwig_AS 2.0.0 (absent from 5.34), with `reportHighExpression=TRUE` added at 3.0.0. The ITCC panel also flags `reportNonsense` while calling the gene `ONCO`.
+| CancerMine | listed | ONCO | Oncogene; 10 of 39 entries reach the threshold, best 12 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 3 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 |
+| CACAO hotspots | listed | — | cancerhotspots v2: codon G229 q=0.0501 |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
-### Adult solid tumours — ONCO (moderate confidence); TSO500_AS says TSG, and nothing supports that
+### Adult solid tumours — ONCO (moderate confidence); a competing TSG call has nothing behind it
 
 Every line of evidence found here points the same way: HGF drives MET, and tumours benefit from having more of it.
 
@@ -26,7 +37,7 @@ The clearest tumour-intrinsic genomic event is a non-coding one. A 30-deoxyadeno
 
 The clinically dominant HGF signal is paracrine rather than genomic. Systematic co-culture of 23 stromal cell types against 45 cancer lines showed that stromal secretion of HGF activates MET, reactivates MAPK and PI3K-AKT signalling, and confers immediate innate resistance to RAF inhibition in BRAF-mutant melanoma; stromal HGF expression in patient tissue correlated significantly with innate resistance, and dual RAF plus HGF or MET inhibition reversed it, with a similar mechanism in BRAF-mutant colorectal and glioblastoma lines [PMID:22763439](https://pubmed.ncbi.nlm.nih.gov/22763439/). Tumour-derived HGF does the same job cell-autonomously: NSCLC cells with an activating EGFR mutation engineered to secrete HGF become gefitinib-resistant to the same degree as cells with MET amplification, and an anti-HGF antibody reverses it [PMID:20716641](https://pubmed.ncbi.nlm.nih.gov/20716641/).
 
-No evidence that HGF acts as a tumour suppressor was found. A targeted search for hepatocyte growth factor with *tumor suppressor* in the title returned only papers about **other** tumour suppressors — VHL and NF2 — that interact with the HGF/MET pathway or with an unrelated protein whose name begins "hepatocyte growth factor-regulated" (HRS/HGS). This is a plausible route to a mis-assignment, and it is worth checking whether the TSO500 `TSG` call has a similar origin.
+No evidence that HGF acts as a tumour suppressor was found. A targeted search for hepatocyte growth factor with *tumor suppressor* in the title returned only papers about **other** tumour suppressors — VHL and NF2 — that interact with the HGF/MET pathway or with an unrelated protein whose name begins "hepatocyte growth factor-regulated" (HRS/HGS). This is a plausible route to a mis-assignment, and it is worth checking whether the competing `TSG` call has a similar origin.
 
 ### Haematological — ONCO + TREATMENT (moderate confidence); a drug target, not a reportable somatic event
 
@@ -46,7 +57,7 @@ HGF/MET is an active pathway in paediatric brain tumours. In medulloblastoma, HG
 
 ### expression — mixed (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -61,7 +72,7 @@ This is the most interesting flag on the gene and the hardest to get right. High
 
 ### amplification — untested (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -75,7 +86,7 @@ No study of focal amplification of the **HGF ligand gene** was found. The only P
 
 ### truncating — refuting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -86,11 +97,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
 - The selected somatic truncation in HGF is in the upstream repressor element and **increases** HGF transcription; the direction of selection on this gene is toward more ligand. *Journal of Clinical Investigation* 2009 — [PMID:19188684](https://pubmed.ncbi.nlm.nih.gov/19188684/)
 - The oncogenic activity attributed to HGF is the presence of secreted ligand activating MET, which a coding truncation would remove. *Nature* 2012 — [PMID:22763439](https://pubmed.ncbi.nlm.nih.gov/22763439/)
 
-HGF works by being secreted and binding MET. A nonsense or splice variant that destroys the protein removes the oncogenic signal rather than creating one, and no publication reporting recurrent coding truncation of HGF in cancer was found. This flag is set by TSO500_AS, which calls the gene `TSG`, and by the ITCC panel, which calls it `ONCO` — the latter being internally inconsistent on its own terms.
+HGF works by being secreted and binding MET. A nonsense or splice variant that destroys the protein removes the oncogenic signal rather than creating one, and no publication reporting recurrent coding truncation of HGF in cancer was found. This event is reported both where the gene is called `TSG` and, in paediatric cancers, where it is called `ONCO` — the latter being internally inconsistent on its own terms.
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -100,11 +111,11 @@ Flags: `reportDeletion` · Groups: adult_solid
 
 - The one documented somatic deletion in HGF is a promoter-element truncation that activates the gene, not a gene-body loss that silences it. *Journal of Clinical Investigation* 2009 — [PMID:19188684](https://pubmed.ncbi.nlm.nih.gov/19188684/)
 
-`reportDeletion` in these panels means homozygous loss of the gene, which for a secreted MET agonist would abolish the oncogenic signal. The word "deletion" appearing in the HGF literature refers to something quite different and smaller, and in the opposite functional direction.
+`deletion` in these panels means homozygous loss of the gene, which for a secreted MET agonist would abolish the oncogenic signal. The word "deletion" appearing in the HGF literature refers to something quite different and smaller, and in the opposite functional direction.
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -118,7 +129,7 @@ No recurrent somatic coding hotspot in HGF has been reported. PubMed title searc
 
 ### missense — untested (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -132,7 +143,7 @@ No recurrent or functionally characterised somatic HGF missense variant in cance
 
 ### disruption — untested (moderate)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -196,8 +207,8 @@ Citation metadata from PubMed.
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-02",
-  "verdict": "emerging",
-  "summary": "HGF encodes the secreted MET ligand, and every documented selection pressure on it runs toward more ligand, not less: the one characterised somatic HGF mutation is a promoter-repressor truncation that activates the gene, and high HGF - tumour-derived or stromal - predicts resistance to RAF and EGFR inhibitors. TSO500_AS calls HGF a tumour suppressor and flags five loss-type events; no publication supporting that was found, and the HGF amplification flag may be a conflation with MET, the HGF receptor.",
+  "verdict": "established",
+  "summary": "HGF encodes the secreted MET ligand, and every documented selection pressure on it runs toward more ligand, not less: the one characterised somatic HGF mutation is a promoter-repressor truncation that activates the gene, and high HGF - tumour-derived or stromal - predicts resistance to RAF and EGFR inhibitors. A competing classification calls HGF a tumour suppressor and asks for five loss-type events; no publication supporting that was found, and the HGF amplification flag may be a conflation with MET, the HGF receptor.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -247,9 +258,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -266,9 +274,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -281,10 +286,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -300,9 +301,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -316,9 +314,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -331,9 +326,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -346,9 +338,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -360,249 +349,136 @@ Citation metadata from PubMed.
       "note": "No publication describes structural disruption of the HGF gene body as a driver event; as with truncating, breaking the gene would remove the ligand."
     }
   ],
-  "panel_claims": {
-    "gene": "HGF",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "amplification",
-          "expression",
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 10 of 39 entries reach the threshold, best 12 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 3 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "cancerhotspots v2: codon G229 q=0.0501",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:19188684",

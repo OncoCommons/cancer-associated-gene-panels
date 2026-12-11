@@ -1,19 +1,31 @@
 # CDKN2B — evidence as a cancer driver
 
-CDKN2B (cyclin dependent kinase inhibitor 2B, p15INK4b, HGNC:1788) sits at 9p21.3, immediately adjacent to CDKN2A, and is lost with it in the single most common homozygous deletion in human cancer. It is a tumour suppressor: it inhibits CDK4/6, `P15(INK4b)`-null mice develop lymphoproliferative disease and tumours, and in a mouse pancreatic model its inactivation is *required* for KRAS-driven carcinogenesis even when CDKN2A and TP53 are already inactivated. Five of six panels call it TSG and the evidence agrees. The ITCC paediatric panel calls it **ONCO** and flags `reportAmplification`, which is backwards for a CDK inhibitor and is the one call here that should be queried. The genuinely open question, for every panel, is different and more interesting: whether CDKN2B is the *target* of the 9p21 deletion or a neighbour that comes along with CDKN2A. The haematological literature, reviewed here on 2026-12-07, answers half of it. CDKN2B has its own CDKN2A-independent inactivation route in myeloid disease — p15INK4b promoter hypermethylation, with single-gene mouse knockouts and a direct fusion-protein target behind it — so it is a tumour suppressor in its own right and not only CDKN2A's neighbour. But the 9p21 *deletion* in ALL really is selected on CDKN2A: CDKN2B co-inactivation adds no prognostic information within CDKN2A-inactivated cases. Read a deletion call as a locus event; a CDKN2B-only deletion is not independently supported.
+CDKN2B (cyclin dependent kinase inhibitor 2B, p15INK4b, HGNC:1788) sits at 9p21.3, immediately adjacent to CDKN2A, and is lost with it in the single most common homozygous deletion in human cancer. It is a tumour suppressor: it inhibits CDK4/6, `P15(INK4b)`-null mice develop lymphoproliferative disease and tumours, and in a mouse pancreatic model its inactivation is *required* for KRAS-driven carcinogenesis even when CDKN2A and TP53 are already inactivated. The TSG call is supported by the evidence. A paediatric **ONCO** call with `amplification` reporting is backwards for a CDK inhibitor and is the one call here that should be queried. The genuinely open question is different and more interesting: whether CDKN2B is the *target* of the 9p21 deletion or a neighbour that comes along with CDKN2A. The haematological literature, reviewed here on 2026-12-07, answers half of it. CDKN2B has its own CDKN2A-independent inactivation route in myeloid disease — p15INK4b promoter hypermethylation, with single-gene mouse knockouts and a direct fusion-protein target behind it — so it is a tumour suppressor in its own right and not only CDKN2A's neighbour. But the 9p21 *deletion* in ALL really is selected on CDKN2A: CDKN2B co-inactivation adds no prognostic information within CDKN2A-inactivated cases. Read a deletion call as a locus event; a CDKN2B-only deletion is not independently supported.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-02; haematological section added 2026-12-07 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-02; haematological section added 2026-12-07
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds CDKN2B in two cancer type groups and flags a class disagreement between the adult and paediatric panels.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0, TSO500_AS 2.3.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, truncating, disruption, **amplification**, deletion |
-
-The five adult panels are identical to each other. Hartwig_AS 5.34 does not list CDKN2B; the gene enters the Hartwig series at 2.0.0 and has been carried unchanged since. The ITCC panel differs in exactly two ways: the class, and the extra `reportAmplification` flag.
+| CancerMine | listed | ONCO/TSG | Oncogene/Tumor_Suppressor; 3 of 39 entries reach the threshold, best 9 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 8 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -37,7 +49,7 @@ The class does not change in children, but the evidence is about leukaemia rathe
 
 ### deletion — mixed (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -54,7 +66,7 @@ PMID:12661005 is cited on both sides deliberately, in the way TP53 amplification
 
 ### hotspot — refuting (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -68,7 +80,7 @@ CDKN2B is inactivated by deletion and by promoter methylation, not by point muta
 
 ### missense — refuting (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -82,7 +94,7 @@ A PubMed title search for CDKN2B with `mutation` returns three papers, only one 
 
 ### truncating — refuting (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -96,7 +108,7 @@ Confidence is `low` because a single tumour type (astrocytic) is thin ground on 
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -110,7 +122,7 @@ No study of structural-variant breakpoints inside the CDKN2B gene body, as disti
 
 ### amplification — refuting (moderate)
 
-Flags: `reportAmplification` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -121,7 +133,7 @@ Flags: `reportAmplification` · Groups: paediatric
 - CDKN2B is a CDK4/6 inhibitor whose loss drives senescence escape and whose inactivation is required for KRAS-driven pancreatic carcinogenesis — increased dosage opposes transformation. *Oncogene* 2018 — [PMID:28892048](https://pubmed.ncbi.nlm.nih.gov/28892048/)
 - `P15(INK4b)` loss, not gain, confers proliferative advantage and tumour formation in mice. *EMBO J* 2000 — [PMID:10880462](https://pubmed.ncbi.nlm.nih.gov/10880462/)
 
-Flagged only by the ITCC paediatric panel, and only as a consequence of its ONCO call. No publication reporting recurrent CDKN2B amplification as a driver event was found, in any setting, and the gene's established function makes the claim biologically backwards. This flag should be removed or the ONCO call corrected.
+Reported only in paediatric disease, and only as a consequence of the ONCO call. No publication reporting recurrent CDKN2B amplification as a driver event was found, in any setting, and the gene's established function makes the claim biologically backwards. This event should be dropped or the ONCO call corrected.
 
 ## Evidence against
 
@@ -185,7 +197,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-02",
   "verdict": "established",
-  "summary": "CDKN2B is a tumour suppressor in its own right, not only CDKN2A's co-deleted neighbour: p15INK4b promoter hypermethylation occurs without any CDKN2A alteration in almost all adult AML and accumulates as MDS transforms, and myeloid-specific p15Ink4b knockout mice with intact Cdkn2a develop CMML-like disease and leukaemia. The 9p21 deletion itself is still selected on CDKN2A, so a deletion call should be read as a locus event; the ITCC paediatric panel's ONCO call and reportAmplification flag remain biologically backwards for a CDK4/6 inhibitor.",
+  "summary": "CDKN2B is a tumour suppressor in its own right, not only CDKN2A's co-deleted neighbour: p15INK4b promoter hypermethylation occurs without any CDKN2A alteration in almost all adult AML and accumulates as MDS transforms, and myeloid-specific p15Ink4b knockout mice with intact Cdkn2a develop CMML-like disease and leukaemia. The 9p21 deletion itself is still selected on CDKN2A, so a deletion call should be read as a locus event; the paediatric ONCO call and amplification reporting remain biologically backwards for a CDK4/6 inhibitor.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -241,9 +253,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -263,9 +272,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -280,9 +286,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -297,10 +300,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -315,9 +314,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -330,9 +326,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -343,366 +336,139 @@ Citation metadata from PubMed.
         "PMID:28892048",
         "PMID:10880462"
       ],
-      "note": "Set only by the ITCC paediatric panel, as a consequence of its ONCO call. No publication reports recurrent CDKN2B amplification as a driver, and increased dosage of a CDK4/6 inhibitor opposes transformation."
+      "note": "Reported only in paediatric disease, as a consequence of the ONCO call. No publication reports recurrent CDKN2B amplification as a driver, and increased dosage of a CDK4/6 inhibitor opposes transformation."
     }
   ],
-  "panel_claims": {
-    "gene": "CDKN2B",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Oncogene/Tumor_Suppressor; 3 of 39 entries reach the threshold, best 9 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 8 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:28892048",

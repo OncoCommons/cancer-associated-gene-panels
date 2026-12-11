@@ -1,18 +1,10 @@
 # ZFX — evidence as a cancer driver
 
-ZFX is an X-linked zinc-finger transcription factor that sustains self-renewal in haematopoietic and embryonic stem cells. Four Hartwig adult solid panels list it as a **TSG** with the full somatic flag set. Every piece of experimental cancer literature found for this gene points the other way: knocking ZFX down kills tumour cells, overexpressing it confers self-renewal and chemoresistance, and the only recurrent somatic mutation ever described in ZFX is a *hotspot* — two adjacent arginines, R786/R787, mutated in sporadic parathyroid adenomas with no loss of heterozygosity, which the authors proposed as evidence for a proto-oncogene. The systematic test of the obvious alternative hypothesis — that ZFX is an X-linked tumour suppressor protected in females by escape from X-inactivation — was run across >4,100 cancers and named six such genes; ZFX was not one of them. This is a wrong-sign call, and the direction is not marginal.
+ZFX is an X-linked zinc-finger transcription factor that sustains self-renewal in haematopoietic and embryonic stem cells. Four successive adult solid revisions list it as a **TSG** with the full somatic event set. Every piece of experimental cancer literature found for this gene points the other way: knocking ZFX down kills tumour cells, overexpressing it confers self-renewal and chemoresistance, and the only recurrent somatic mutation ever described in ZFX is a *hotspot* — two adjacent arginines, R786/R787, mutated in sporadic parathyroid adenomas with no loss of heterozygosity, which the authors proposed as evidence for a proto-oncogene. The systematic test of the obvious alternative hypothesis — that ZFX is an X-linked tumour suppressor protected in females by escape from X-inactivation — was run across >4,100 cancers and named six such genes; ZFX was not one of them. This is a wrong-sign call, and the direction is not marginal.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-04 · **Panels listing it:** 4
+**Verdict:** `emerging` · **Reviewed:** 2026-12-09
 
-## Panel claims
-
-`gene_context.py` reports ZFX in 4 panels, all `adult_solid`, all Hartwig, all agreeing with each other. There is no disagreement between panels here — the disagreement is between the panels and the literature.
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS #v2.0.0, #v2.2.0, #v2.3.0, #v5.34 | TSG | hotspot, missense, truncating, disruption, deletion |
-
-ZFX is absent from Hartwig_AS 3.0.0, from TSO500_AS 2.3.0, from the ITCC paediatric panel and from the IntOGen haematological panel. The gene has persisted across four Hartwig releases with an identical, unchanged TSG row.
+*Verdict changed from `mixed-signals` to `emerging` on 2026-12-09.* The evidence here was never divided - it points one way, towards an oncogene - so a negative verdict misdescribed it. What ZFX lacks is curated adoption: no expert source carries it, which keeps it short of `established` while leaving the wrong-sign finding against the panels fully intact.
 
 ## Aliases searched
 
@@ -28,6 +20,29 @@ Aliases were read from NCBI Gene GeneID:7543 on 2026-12-04 (`otheraliases`: MRXS
 | `MRXS37` (unrestricted) | 0 — checked, empty |
 | `ZNF926` (unrestricted) | 0 — checked, empty |
 | `ZFX` + passenger / artefact / false positive / reappraisal / revisited / retraction | 10 papers; no reappraisal of ZFX as a driver exists. The hits are a retraction and an expression of concern on individual ZFX papers, noted below. |
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 5 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -67,7 +82,7 @@ No panel in this repository lists ZFX in the paediatric group, so no paediatric 
 
 ### hotspot — supporting, but in the wrong class (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -81,7 +96,7 @@ This is the one flag on the ZFX row with real evidence behind it, and it is evid
 
 ### missense — mixed (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -96,7 +111,7 @@ Flags: `reportMissense` · Groups: adult_solid
 
 ### truncating — refuting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -112,7 +127,7 @@ This is the recurring trap in its cleanest form, though in the opposite orientat
 
 ### disruption — refuting (low)
 
-Flags: `reportDisruption` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -126,7 +141,7 @@ No published structural-variant analysis implicates ZFX disruption as a driver; 
 
 ### deletion — refuting (low)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -172,9 +187,9 @@ Resolved through PubMed on 2026-12-04. Databases were read on the same date; the
     "ZNF926"
   ],
   "aliases_source": "NCBI Gene GeneID:7543, read 2026-12-04; cross-checked against HGNC:12869 via rest.genenames.org the same date (alias symbol ZNF926). The Y-linked paralogue ZFY was looked up separately at NCBI Gene GeneID:7544 so its literature could be excluded.",
-  "generated": "2026-12-04",
-  "verdict": "contested",
-  "summary": "Four Hartwig adult solid panels call ZFX a tumour suppressor, but every line of evidence points the other way: the only recurrent somatic ZFX mutation is an activating-pattern hotspot at R786/R787 with no loss of heterozygosity, loss of ZFX abolishes tumour growth in xenografts and in two in vivo leukaemia models, and the systematic search for escape-from-X-inactivation tumour suppressors across >4,100 cancers did not find ZFX. This is a wrong-sign call.",
+  "generated": "2026-12-09",
+  "verdict": "emerging",
+  "summary": "**No curated source carries ZFX** - none of the sixteen - so it rests on primary literature and the verdict is `emerging`. That literature is consistent, and it points the opposite way from the panels: the only recurrent somatic ZFX mutation is an activating-pattern hotspot at R786/R787 with no loss of heterozygosity, loss of ZFX abolishes tumour growth in xenografts and in two in vivo leukaemia models, and the systematic search for escape-from-X-inactivation tumour suppressors across >4,100 cancers did not find ZFX. Adult solid curation calls it a **TSG**, and the only catalogues that carry it at all are that list itself and Bushman allOnco. The sign is wrong, and nothing outside this repository corroborates the call.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -212,9 +227,6 @@ Resolved through PubMed on 2026-12-04. Databases were read on the same date; the
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -228,9 +240,6 @@ Resolved through PubMed on 2026-12-04. Databases were read on the same date; the
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -247,10 +256,6 @@ Resolved through PubMed on 2026-12-04. Databases were read on the same date; the
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -267,9 +272,6 @@ Resolved through PubMed on 2026-12-04. Databases were read on the same date; the
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -283,9 +285,6 @@ Resolved through PubMed on 2026-12-04. Databases were read on the same date; the
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -301,236 +300,136 @@ Resolved through PubMed on 2026-12-04. Databases were read on the same date; the
       "note": "No recurrent homozygous ZFX deletion is reported anywhere; the only cohorts where ZFX reaches significance are melanoma cohorts that IntOGen's own filter rejects, which is the textbook mutational-heterogeneity false-positive setting."
     }
   ],
-  "panel_claims": {
-    "gene": "ZFX",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-5.34"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 5 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:25594030",

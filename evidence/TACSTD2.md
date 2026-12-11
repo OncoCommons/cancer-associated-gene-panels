@@ -2,21 +2,11 @@
 
 TACSTD2 is TROP2, and this is the clearest example in the repository of a gene that matters enormously in oncology and has almost no reportable genomic driver event. TROP2 is the target of **sacituzumab govitecan**, an approved antibody-drug conjugate that more than doubled progression-free survival in metastatic triple-negative breast cancer ([PMID:33882206](https://pubmed.ncbi.nlm.nih.gov/33882206/)). It is a genuine driver — but, as the field puts it directly, **as a non-mutated, wild-type, over-expressed protein**: a review of exactly this question concludes that TROP2 drives cancer growth and metastatic diffusion "through overexpression as a wild-type form", and that DNA methylation and TP53 status, rather than selection on the locus, produce what amplification there is ([PMID:37456256](https://pubmed.ncbi.nlm.nih.gov/37456256/)).
 
-Five panels list TACSTD2 as ONCO. Four of them flag **only** `reportAmplification`. That is the second recurring pattern this repository has: a real drug target and protein biomarker where the panel flags a copy-number event for something that is only measurable as protein. Say it plainly — **for TACSTD2 the amplification flag is a proxy for a protein measurement it cannot make.** The one flag that fits, `reportHighExpression`, exists on exactly one panel version (Hartwig_AS 3.0.0) and is the right one.
+TACSTD2 is called ONCO throughout, and nearly every setting reports **only** `amplification`. That is the second recurring pattern here: a real drug target and protein biomarker where a copy-number event stands in for something only measurable as protein. Say it plainly — **for TACSTD2 the amplification event is a proxy for a protein measurement it cannot make.** The one that fits, `expression`, exists in exactly one revision, the latest adult solid one, and is the right one.
 
-Two further things a maintainer should know. First, the clinical selection biomarker in the registration trial was **Trop-2 protein by validated IHC H-score**, not any DNA event ([PMID:34116144](https://pubmed.ncbi.nlm.nih.gov/34116144/)). Second, the only TACSTD2 sequence variant with demonstrated clinical consequence is an **acquired resistance** mutation, TROP2 p.T256R, which arose under sacituzumab govitecan and blocks membrane localisation and antibody binding ([PMID:34404686](https://pubmed.ncbi.nlm.nih.gov/34404686/)) — and no panel here sets `reportMissense` or `reportSomaticHotspot` on TACSTD2, so it cannot be reported.
+Two further things a maintainer should know. First, the clinical selection biomarker in the registration trial was **Trop-2 protein by validated IHC H-score**, not any DNA event ([PMID:34116144](https://pubmed.ncbi.nlm.nih.gov/34116144/)). Second, the only TACSTD2 sequence variant with demonstrated clinical consequence is an **acquired resistance** mutation, TROP2 p.T256R, which arose under sacituzumab govitecan and blocks membrane localisation and antibody binding ([PMID:34404686](https://pubmed.ncbi.nlm.nih.gov/34404686/)) — and no panel here sets `missense` or `hotspot` on TACSTD2, so it cannot be reported.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-04 · **Panels listing it:** 5
-
-## Panel claims
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 | ONCO | amplification |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO | amplification, **expression** (`reportHighExpression`) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | amplification |
-
-No panel disagreement about the class. The interesting variation is within the Hartwig series: 3.0.0 added `reportHighExpression`, which is the only flag on any panel that can carry what the TROP2 literature actually shows.
+**Verdict:** `likely` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -36,6 +26,29 @@ Aliases read from NCBI Gene on 2026-12-04, not recalled. The alias search is not
 | `TROP2[Title] AND (pediatric OR paediatric OR childhood)[Title]` | Checked, **empty** (0 records). |
 
 43 versus 740: the ratio is the finding. A review keyed on the HGNC symbol would have concluded that TACSTD2 is a thinly-studied gene, when it is the target of an approved drug.
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 9 entries, best 3 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -57,7 +70,7 @@ No panel in this repository lists TACSTD2 in the haematological group, so no hae
 
 ### Paediatric — no evidence found
 
-No paediatric cancer literature for TACSTD2 or TROP2 was located under any alias; `TROP2[Title] AND (pediatric OR paediatric OR childhood)[Title]` returns zero records, and the broader TACSTD2 paediatric query returns only adult and non-oncology work. The paediatric pan-cancer landscape studies do not report TACSTD2 amplification ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/), [PMID:29489755](https://pubmed.ncbi.nlm.nih.gov/29489755/)). The ITCC_PEAD entry — ONCO with `reportAmplification` — is the adult call carried across, and the adult call for that flag is itself unsupported.
+No paediatric cancer literature for TACSTD2 or TROP2 was located under any alias; `TROP2[Title] AND (pediatric OR paediatric OR childhood)[Title]` returns zero records, and the broader TACSTD2 paediatric query returns only adult and non-oncology work. The paediatric pan-cancer landscape studies do not report TACSTD2 amplification ([PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/), [PMID:29489755](https://pubmed.ncbi.nlm.nih.gov/29489755/)). The paediatric entry — ONCO with `amplification` — is the adult call carried across, and the adult call for that event is itself unsupported.
 
 ### Germline — not a cancer predisposition gene
 
@@ -71,7 +84,7 @@ The itcc paediatric panel lists TACSTD2, but this review did not test that claim
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -87,7 +100,7 @@ Flags: `reportAmplification` · Groups: adult_solid, paediatric
 
 ### expression — supporting (high)
 
-Flags: `reportHighExpression` · Groups: adult_solid (Hartwig_AS 3.0.0 only)
+Groups: adult_solid
 
 **Supporting**
 
@@ -100,7 +113,7 @@ Flags: `reportHighExpression` · Groups: adult_solid (Hartwig_AS 3.0.0 only)
 
 - Expression is not prognostic everywhere: no association with chemotherapy response or recurrence-free survival in three primary breast cancer datasets ([PMID:35789445](https://pubmed.ncbi.nlm.nih.gov/35789445/)), and no correlation with survival in two advanced urothelial cohorts ([PMID:38196202](https://pubmed.ncbi.nlm.nih.gov/38196202/)).
 - In squamous cell carcinoma the direction inverts — loss of TACSTD2 marks progression ([PMID:24651436](https://pubmed.ncbi.nlm.nih.gov/24651436/)).
-- The ASCENT biomarker analysis used **protein IHC H-score**, not RNA. A transcript-level `reportHighExpression` call is a reasonable surrogate but is not the validated assay, and the trial could draw no conclusion in the Trop-2-low subgroup ([PMID:34116144](https://pubmed.ncbi.nlm.nih.gov/34116144/)).
+- The ASCENT biomarker analysis used **protein IHC H-score**, not RNA. A transcript-level `expression` call is a reasonable surrogate but is not the validated assay, and the trial could draw no conclusion in the Trop-2-low subgroup ([PMID:34116144](https://pubmed.ncbi.nlm.nih.gov/34116144/)).
 
 ## Sources
 
@@ -146,7 +159,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:4070, read 2026-12-04",
   "generated": "2026-12-04",
   "verdict": "likely",
-  "summary": "TACSTD2 is TROP2, the target of the approved antibody-drug conjugate sacituzumab govitecan, and a real driver - but as an over-expressed wild-type protein, not through any recurrent genomic event. Four of five panels flag only reportAmplification, for which the entire literature is a single case report; the flag is a proxy for a protein measurement it cannot make, and only Hartwig_AS 3.0.0 sets the reportHighExpression flag that fits.",
+  "summary": "TACSTD2 is TROP2, the target of the approved antibody-drug conjugate sacituzumab govitecan, and a real driver - but as an over-expressed wild-type protein, not through any recurrent genomic event. Nearly every setting reports only amplification, for which the entire literature is a single case report; it is a proxy for a protein measurement it cannot make, and only the latest adult solid revision reports the expression event that fits.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -187,9 +200,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -210,9 +220,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -232,158 +239,136 @@ Citation metadata from PubMed.
       "note": "Trop-2 protein level by validated IHC is the biomarker in the registration trial and over-expression is the oncogenic mechanism; but expression is not prognostic in primary breast or advanced urothelial cohorts, the direction inverts in squamous carcinoma, and a transcript-level call is a surrogate for the validated protein assay."
     }
   ],
-  "panel_claims": {
-    "gene": "TACSTD2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 9 entries, best 3 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:33882206",

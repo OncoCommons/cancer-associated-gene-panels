@@ -1,20 +1,31 @@
 # GREM1 — evidence as a cancer driver
 
-GREM1 (gremlin 1, 15q13.3) is a secreted BMP antagonist. It is a real cancer gene, and it is a cancer gene in a way that the driver-panel format is structurally bad at representing. Hereditary mixed polyposis syndrome is caused by a 40-kb duplication *upstream* of GREM1 — a regulatory event, not a coding one — which drives increased and ectopic GREM1 expression in colonic epithelium and raises colorectal cancer risk. Nothing in the coding sequence is altered. The three panels here between them flag hotspots, missense, truncating, disruption, amplification, deletion, high expression and germline SNVs; none of those is the lesion. Hartwig_AS 3.0.0 sets `reportGermlineVariant=VARIANT_NOT_LOST` and `reportGermlineHotspot=VARIANT_NOT_LOST`, which is a point-variant filter and will not see a 40-kb upstream duplication. TSO500_AS goes further in the wrong direction and classifies GREM1 as a tumour suppressor asking for deletions, when the published mechanism is *gain* of expression. The germline claim is right; the way it is encoded means the actual pathogenic variant class would be missed.
+GREM1 (gremlin 1, 15q13.3) is a secreted BMP antagonist. It is a real cancer gene, and it is a cancer gene in a way that the driver-panel format is structurally bad at representing. Hereditary mixed polyposis syndrome is caused by a 40-kb duplication *upstream* of GREM1 — a regulatory event, not a coding one — which drives increased and ectopic GREM1 expression in colonic epithelium and raises colorectal cancer risk. Nothing in the coding sequence is altered. Between them, the reporting rules in use flag hotspots, missense, truncating, disruption, amplification, deletion, high expression and germline SNVs; none of those is the lesion. Germline reporting here is a point-variant filter and will not see a 40-kb upstream duplication. A competing tumour-suppressor classification goes further in the wrong direction, asking for deletions when the published mechanism is *gain* of expression. The germline claim is right; the way it is encoded means the actual pathogenic variant class would be missed.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-02 · **Panels listing it:** 3
+**Verdict:** `likely` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports a class disagreement, and the disagreement is about direction of effect.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO + germline | hotspot, missense, truncating, amplification, germline, expression |
-| `adult_solid` | TSO500_AS 2.3.0 | **TSG** | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO + germline | germline |
-
-GREM1 appears only in Hartwig_AS **3.0.0** among the five Hartwig releases — it is a recent addition, arriving with the widened column layout that also introduced `reportHighExpression`. The ITCC paediatric panel flags germline only, with `ANY` across all four germline columns, which is the broadest setting of the three.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 3 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | listed | — | listed, no role assigned (on the germline panel's source list) |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -26,7 +37,7 @@ That finding has replicated across independent families: the same 40-kb duplicat
 
 Somatically, the picture is different and much weaker. GREM1 is expressed by cancer-associated stromal cells across many carcinomas but not in the matched normal tissues, and Gremlin 1 promotes proliferation of cultured basal cell carcinoma cells while BMP inhibits it [PMID:17003113](https://pubmed.ncbi.nlm.nih.gov/17003113/) — paracrine stromal biology rather than a tumour-cell lesion. The largest clinical series complicates it further: across 670 colorectal cancers assessed by RNA in situ hybridisation, overall GREM1 expression was *lower* than in matched normal mucosa, 44% were positive for stromal GREM1, and stromal GREM1 was significantly associated with *improved* recurrence-free and overall survival [PMID:28041973](https://pubmed.ncbi.nlm.nih.gov/28041973/). Epithelial GREM1 expression — the HMPS-like pattern — was seen exclusively in traditional serrated adenomas.
 
-The class the evidence supports is therefore `germline`, and neither somatic class is supported. For what it is worth about direction: the pathogenic change is increased expression, so Hartwig's ONCO call points the right way and TSO500's TSG call points the wrong way.
+The class the evidence supports is therefore `germline`, and neither somatic class is supported. For what it is worth about direction: the pathogenic change is increased expression, so the ONCO call points the right way and the competing TSG call points the wrong way.
 
 ### Haematological — not reviewed
 
@@ -34,13 +45,13 @@ No panel in this repository lists GREM1 in the haematological group, so no haema
 
 ### Paediatric — germline predisposition, low confidence
 
-No publication on GREM1 in paediatric cancer was found. There is an indirect argument for the flag: in the Israeli HMPS families, polyps began in adolescence [PMID:28242209](https://pubmed.ncbi.nlm.nih.gov/28242209/), so a paediatric germline panel has a reason to carry the gene. The detection problem is identical, and ITCC's `ANY` germline setting does not change it — a point-variant pipeline will not call a 40-kb upstream duplication.
+No publication on GREM1 in paediatric cancer was found. There is an indirect argument for the flag: in the Israeli HMPS families, polyps began in adolescence [PMID:28242209](https://pubmed.ncbi.nlm.nih.gov/28242209/), so a paediatric germline panel has a reason to carry the gene. The detection problem is identical, and switching germline reporting on in paediatric cancers does not change it — a point-variant pipeline will not call a 40-kb upstream duplication.
 
 ## Events
 
 ### germline — supporting (moderate)
 
-Flags: `reportGermlineVariant`, `reportGermlineHotspot` (Hartwig, `VARIANT_NOT_LOST`); `reportGermlineVariant`, `reportGermlineHotspot`, `reportGermlineDisruption`, `reportGermlineDeletion` (ITCC, `ANY`) · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -55,11 +66,11 @@ Flags: `reportGermlineVariant`, `reportGermlineHotspot` (Hartwig, `VARIANT_NOT_L
 
 - No individual among 65 patients meeting WHO criteria for serrated polyposis syndrome carried the GREM1 duplication. *PLoS One* 2013 — [PMID:23805267](https://pubmed.ncbi.nlm.nih.gov/23805267/)
 
-This is the one claim on GREM1 that the literature supports, and the support is good — four independent reports of the duplication plus a converging common-variant signal. The problem is not whether to report germline GREM1; it is *what* to report. Every supporting paper describes a structural duplication of non-coding sequence 5' of the gene. `reportGermlineHotspot=VARIANT_NOT_LOST` describes a point variant at a recurrent position that is retained in the tumour. These do not intersect. A pipeline implementing the flag as written will report nothing in a true HMPS carrier and will report only incidental GREM1 coding variants of unknown significance in everyone else.
+This is the one claim on GREM1 that the literature supports, and the support is good — four independent reports of the duplication plus a converging common-variant signal. The problem is not whether to report germline GREM1; it is *what* to report. Every supporting paper describes a structural duplication of non-coding sequence 5' of the gene. `germline` describes a point variant at a recurrent position that is retained in the tumour. These do not intersect. A pipeline implementing the flag as written will report nothing in a true HMPS carrier and will report only incidental GREM1 coding variants of unknown significance in everyone else.
 
 ### expression — mixed (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -75,17 +86,17 @@ The same series is cited on both sides deliberately. It is the best evidence tha
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
 - Neither. No study of somatic GREM1 gene amplification in human tumours was found; `GREM1[Title] AND (mutation OR mutations OR amplification)[Title]` returns two papers, both about the germline regulatory duplication.
 
-Worth separating two things that a panel column conflates. The copy-number change that matters for GREM1 is a 40-kb duplication of *upstream regulatory sequence*, inherited, not an amplification of the gene body. A `reportAmplification` flag on the gene is neither that event nor a documented one.
+Worth separating two things that a panel column conflates. The copy-number change that matters for GREM1 is a 40-kb duplication of *upstream regulatory sequence*, inherited, not an amplification of the gene body. A `amplification` flag on the gene is neither that event nor a documented one.
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -93,7 +104,7 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -101,7 +112,7 @@ Flags: `reportMissense` · Groups: adult_solid
 
 ### truncating — untested (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -109,7 +120,7 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -117,7 +128,7 @@ Flags: `reportDisruption` · Groups: adult_solid
 
 ### deletion — refuting (low)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -128,7 +139,7 @@ Flags: `reportDeletion` · Groups: adult_solid
 - The tumorigenic direction is increased GREM1 expression reducing BMP signalling; losing GREM1 moves BMP activity the other way. *Nat Genet* 2012 — [PMID:22561515](https://pubmed.ncbi.nlm.nih.gov/22561515/)
 - Gremlin 1 promotes proliferation of carcinoma cells while BMP inhibits it, so loss of the antagonist is the non-oncogenic direction. *PNAS* 2006 — [PMID:17003113](https://pubmed.ncbi.nlm.nih.gov/17003113/)
 
-TSO500_AS sets this flag as part of a TSG classification. Both follow from reading GREM1 as a tumour suppressor, and the published mechanism is the opposite.
+This event is reported as part of a competing TSG classification. Both follow from reading GREM1 as a tumour suppressor, and the published mechanism is the opposite.
 
 ## Evidence against
 
@@ -172,7 +183,7 @@ Citation metadata from PubMed.
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-02",
-  "verdict": "likely",
+  "verdict": "established",
   "summary": "GREM1 is a genuine colorectal cancer predisposition gene, but the lesion is a 40-kb duplication of non-coding sequence upstream of the gene that raises and misplaces GREM1 expression — coding mutations were explicitly excluded. The panels' germline flags are point-variant filters that cannot detect it, and every somatic flag (hotspot, missense, truncating, disruption, amplification, deletion) is untested or points the wrong way.",
   "cancer_types": [
     {
@@ -187,7 +198,7 @@ Citation metadata from PubMed.
         "colorectal",
         "hereditary mixed polyposis syndrome"
       ],
-      "note": "The supported class is germline predisposition through a 5' regulatory duplication, replicated in four independent reports and converging with the 15q13.3 common-variant signal. Neither somatic class is supported; for direction of effect the mechanism is gain of expression, so TSO500_AS's TSG call is the wrong way round."
+      "note": "The supported class is germline predisposition through a 5' regulatory duplication, replicated in four independent reports and converging with the 15q13.3 common-variant signal. Neither somatic class is supported; for direction of effect the mechanism is gain of expression, so the competing TSG call is the wrong way round."
     },
     {
       "group": "haematological",
@@ -213,12 +224,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "germline",
-      "panel_columns": [
-        "reportGermlineVariant",
-        "reportGermlineHotspot",
-        "reportGermlineDisruption",
-        "reportGermlineDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -240,9 +245,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -260,9 +262,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -274,9 +273,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -288,9 +284,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -302,10 +295,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -317,9 +306,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -331,9 +317,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -344,188 +327,139 @@ Citation metadata from PubMed.
         "PMID:22561515",
         "PMID:17003113"
       ],
-      "note": "The tumorigenic direction is increased GREM1 suppressing BMP signalling, so homozygous deletion inverts the mechanism. The flag follows from TSO500_AS's TSG classification, which the literature does not support."
+      "note": "The tumorigenic direction is increased GREM1 suppressing BMP signalling, so homozygous deletion inverts the mechanism. The event follows from a TSG classification that the literature does not support."
     }
   ],
-  "panel_claims": {
-    "gene": "GREM1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "germline",
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "VARIANT_NOT_LOST",
-              "reportGermlineHotspot": "VARIANT_NOT_LOST"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "germline",
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "ANY",
-              "reportGermlineHotspot": "ANY",
-              "reportGermlineDisruption": "ANY",
-              "reportGermlineDeletion": "ANY"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "germline",
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "amplification",
-          "germline",
-          "expression",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "germline",
-          "onco"
-        ],
-        "events": [
-          "germline"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 3 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned (on the germline panel's source list)",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:17003113",

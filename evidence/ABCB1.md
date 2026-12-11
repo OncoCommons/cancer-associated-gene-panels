@@ -2,10 +2,7 @@
 
 ABCB1 encodes P-glycoprotein (MDR1), the ATP-binding-cassette efflux pump that
 exports taxanes, anthracyclines, vinca alkaloids and many other cytotoxics out
-of the cell. Seven panels list it, all of them as a somatic driver: the five
-Hartwig adult-solid panels carry it as a **TSG** with hotspot, missense,
-nonsense, splice, disruption and deletion all set, UMCCR_AS carries it as
-**ONCO** with germline added, and ITCC_PEAD carries it as **ONCO**. No driver
+of the cell. No somatic driver
 claim survives a search — `ABCB1[Title] AND driver[Title]` returns nothing, and
 nor does the symbol paired with `somatic`, `oncogene` or `tumor suppressor`.
 What the literature supports, and supports strongly, is a **treatment** role of
@@ -15,9 +12,9 @@ selected events in chemotherapy-resistant tumours. `treatment` is the only
 class the evidence supports anywhere in this file, and it reaches moderate
 confidence, so the verdict is `established` — the empty driver column is the
 shape of the case, not a hole in it. The single most important caveat is one of
-**direction**: the cancer-relevant ABCB1 event is gain and overexpression,
-while the Hartwig rows report deletion and loss of function, which is the
-opposite of what the evidence describes.
+**direction**: the cancer-relevant ABCB1 event is gain and overexpression, so
+any reporting rule built around deletion or loss of function points the
+opposite way from what the evidence describes.
 
 **Verdict:** `established` · **Reviewed:** 2026-12-08
 
@@ -31,6 +28,29 @@ The driver question is answered negatively here, so the breadth of the query mat
 | `MDR1` | NCBI Gene "Also known as" (GeneID 5243) | The dominant historical name. `MDR1[Title] AND (somatic OR driver)[Title]` returns one 1991 monoclonal-antibody paper, not a driver claim. |
 | `P-GP` / `p-170` / `GP170` | NCBI Gene "Also known as" | Protein-level names; retrieve the same multidrug-resistance literature. No somatic-genetics yield. |
 | `PGY1`, `ABC20`, `CD243`, `CLCS`, `ENPAT` | NCBI Gene "Also known as" | No additional cancer-genetics records. |
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | listed | ONCO | Oncogene; 3 of 22 entries reach the threshold, best 12 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 3 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -53,12 +73,11 @@ and as a drug target in its own right
 [PMID:37442207](https://pubmed.ncbi.nlm.nih.gov/37442207/)).
 
 That is a `treatment` class of the **resistance-determinant** kind. It is not
-`onco` and it is not `tsg`. The Hartwig rows, which call ABCB1 a TSG and set
-`reportDeletion`, point the wrong way: the selected event is copy gain and
+`onco` and it is not `tsg`. Reporting ABCB1 as a tumour suppressor and
+flagging deletion points the wrong way: the selected event is copy gain and
 overexpression, and a deletion of ABCB1 would if anything predict *more* drug
-sensitivity. The UMCCR_AS row calls it ONCO, which at least has the direction
-right, but reaches it through hotspot and missense flags that no publication
-supports.
+sensitivity. An oncogene direction at least matches the biology, but hotspot
+and missense reporting is not supported by any publication found.
 
 ### Haematological — treatment (resistance determinant), low confidence
 
@@ -74,9 +93,8 @@ again `treatment` rather than any driver role.
 
 ### Paediatric — treatment (selection biomarker), low confidence
 
-ITCC_PEAD lists ABCB1 as a paediatric **ONCO** entry with hotspot, missense,
-nonsense, splice, disruption, amplification and deletion all set. Nothing in
-the paediatric literature supports that. What does exist is pharmacogenomic: a
+Nothing in the paediatric literature supports a somatic driver role, in
+either direction. What does exist is pharmacogenomic: a
 meta-analysis links the germline `ABCB1` C3435T polymorphism to
 methotrexate-related toxicity in paediatric acute lymphoblastic leukaemia
 ([PMID:40029037](https://pubmed.ncbi.nlm.nih.gov/40029037/)), and a Chinese
@@ -85,8 +103,7 @@ high-dose methotrexate toxicity
 ([PMID:38559593](https://pubmed.ncbi.nlm.nih.gov/38559593/)). This is
 `treatment` of the **selection** kind — a dosing and toxicity marker, the same
 shape of claim as UGT1A1 and irinotecan. It is a germline common variant, so
-the somatic SNV flags on the ITCC row cannot report it, and `reportPGX` is not
-set on any ABCB1 row in this repository.
+somatic SNV reporting cannot surface it; it needs a pharmacogenomic rule.
 
 ## Events
 
@@ -197,41 +214,6 @@ no association between ABCB1 genotypes and breast-cancer survival
 ([PMID:35627114](https://pubmed.ncbi.nlm.nih.gov/35627114/)), which is worth
 keeping in view before treating the genotype as an outcome predictor.
 
-## Resource coverage
-
-Checked on 2026-12-08. The offline half came from `resource_hits.py` reading
-UMCCR's `gene_panels` membership table; OncoKB's public `cancerGeneList.txt`
-answered OncoKB, MSK-IMPACT, MSK-HEME and both Foundation panels in one
-download; CACAO's GRCh38 hotspot, CIViC and ClinVar tables were read from the
-project's GitHub repository. The pattern is consistent and it matters: ABCB1
-is carried by text-mining and literature-derived catalogues and by no
-clinical panel at all.
-
-| Resource | Status | What it says |
-| --- | --- | --- |
-| CancerMine | listed | Role: oncogene (UMCCR's CancerMine processing) |
-| NCG (known) | absent | Listed, no role assigned; known vs candidate not distinguishable from the local table |
-| CGC tier 1 | absent | Not in the Cancer Gene Census gene set in either mirror checked |
-| CACAO | absent | No entry in the hotspot, CIViC or ClinVar GRCh38 tables |
-| CPSR | absent | — |
-| CGC tier 2 | absent | — |
-| AZ300 | unchecked | No public gene list; not in the local UMCCR bundle |
-| Familial Cancer | unchecked | Only familial-cancer list locally is the PMCC FCC source table, which does not carry ABCB1; could not confirm it is the same list |
-| OncoKB annotated | listed | OncoKB annotated cancer gene; Gene Type ONCOGENE |
-| MSK-IMPACT | absent | — |
-| MSK-IMPACT Heme | absent | — |
-| PMCC-CCP | absent | — |
-| Illumina TSO500 | absent | Not in this repository's tso500-2.3.0 driver panel either |
-| Tempus xT | unchecked | Gene content published only in assay documentation |
-| FoundationOne CDx | absent | — |
-| FoundationOne Heme | absent | — |
-
-The disagreement worth noting: OncoKB annotates ABCB1 as an **oncogene** and
-CancerMine text-mines the same role, yet no clinical panel ships it and the
-Census does not carry it. The reading in this file — resistance determinant,
-not oncogene — is consistent with that pattern, since efflux-pump papers read
-as "oncogene" to a text miner without any cohort behind the call.
-
 ## Sources
 
 Resolved through PubMed on 2026-12-08; title, journal, year and DOI are copied as the API returned them.
@@ -287,7 +269,7 @@ Citation metadata from PubMed.
         "high-grade serous ovarian",
         "pancreatic"
       ],
-      "note": "Resistance determinant: promoter fusions and 7q21 amplification raise P-glycoprotein in chemoresistant disease, which is the opposite direction to the TSG and deletion flags the Hartwig panels set."
+      "note": "Resistance determinant: promoter fusions and 7q21 amplification raise P-glycoprotein in chemoresistant disease, which is the opposite direction to a tumour-suppressor call with deletion reporting."
     },
     {
       "group": "haematological",
@@ -313,7 +295,7 @@ Citation metadata from PubMed.
       "entities": [
         "acute lymphoblastic leukaemia"
       ],
-      "note": "Selection biomarker: germline C3435T is linked to methotrexate toxicity in paediatric ALL, which the ITCC row's somatic SNV flags cannot report."
+      "note": "Selection biomarker: germline C3435T is linked to methotrexate toxicity in paediatric ALL, which somatic SNV reporting cannot surface."
     }
   ],
   "events": [
@@ -385,7 +367,7 @@ Citation metadata from PubMed.
         "PMID:37654171",
         "PMID:37442207"
       ],
-      "note": "The selected copy-number event at this locus is amplification, not deletion. Losing ABCB1 would predict greater drug sensitivity, which is why the Hartwig deletion flag points the wrong way."
+      "note": "The selected copy-number event at this locus is amplification, not deletion. Losing ABCB1 would predict greater drug sensitivity, which is why deletion reporting points the wrong way."
     },
     {
       "event": "amplification",
@@ -427,9 +409,9 @@ Citation metadata from PubMed.
       "resource": "cancermine",
       "status": "listed",
       "role": "ONCO",
-      "detail": "Role: oncogene, per UMCCR's gene_panels CancerMine processing; the underlying publication and citation counts were not read",
+      "detail": "Oncogene; 3 of 22 entries reach the threshold, best 12 citations (rule: >=2 entries at >=3 citations)",
       "url": "http://bionlp.bcgsc.ca/cancermine/",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "ncg",
@@ -437,119 +419,119 @@ Citation metadata from PubMed.
       "role": "",
       "detail": "in NCG as a CANDIDATE only -- 3 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
       "url": "http://network-cancer-genes.org/",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "cgc_tier1",
       "status": "absent",
       "role": "",
-      "detail": "Not in the Cancer Gene Census gene set in either mirror checked (OncoKB cancerGeneList.txt COSMIC CGC v99 column; ICGC Cancer Gene Census gene set, 717 genes)",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
       "url": "https://cancer.sanger.ac.uk/census",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "cacao",
       "status": "absent",
       "role": "",
-      "detail": "No ABCB1 row in the GRCh38 hotspot, CIViC or ClinVar pathogenic tables",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
       "url": "https://github.com/sigven/cacao",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "cpsr",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in the membership table",
       "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "cgc_tier2",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
       "url": "https://cancer.sanger.ac.uk/census",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "az300",
       "status": "unchecked",
       "role": "",
-      "detail": "No standalone public gene list and none in the local UMCCR gene_panels checkout",
+      "detail": "no public per-gene list under a stable URL",
       "url": "",
-      "checked_on": "2026-12-08"
+      "checked_on": ""
     },
     {
       "resource": "familial_cancer",
       "status": "unchecked",
       "role": "",
-      "detail": "The only familial-cancer source in the local UMCCR germline bundle is the PMCC FCC table, which does not carry ABCB1, but it could not be confirmed to be this list",
+      "detail": "no public per-gene list under a stable URL",
       "url": "",
-      "checked_on": "2026-12-08"
+      "checked_on": ""
     },
     {
       "resource": "oncokb",
       "status": "listed",
       "role": "ONCO",
-      "detail": "OncoKB annotated cancer gene; Gene Type ONCOGENE (cancerGeneList.txt, 1247 genes)",
+      "detail": "Gene Type: ONCOGENE",
       "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "mskcc_impact",
       "status": "absent",
       "role": "",
       "detail": "",
-      "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "mskcc_heme",
       "status": "absent",
       "role": "",
       "detail": "",
-      "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "pmcc_ccp",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in the membership table",
       "url": "https://www.petermac.org/",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "illumina_ts500",
       "status": "absent",
       "role": "",
-      "detail": "",
+      "detail": "not in the membership table",
       "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "tempus",
       "status": "unchecked",
       "role": "",
-      "detail": "Gene content is published in assay documentation rather than as a fetchable list",
+      "detail": "no public per-gene list under a stable URL",
       "url": "https://www.tempus.com/oncology/genomic-profiling/",
-      "checked_on": "2026-12-08"
+      "checked_on": ""
     },
     {
       "resource": "foundation_one",
       "status": "absent",
       "role": "",
       "detail": "",
-      "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
     },
     {
       "resource": "foundation_heme",
       "status": "absent",
       "role": "",
       "detail": "",
-      "url": "https://www.oncokb.org/cancer-genes",
-      "checked_on": "2026-12-08"
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
     }
   ],
   "sources": [

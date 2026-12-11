@@ -1,18 +1,31 @@
 # LRRN3 — evidence as a cancer driver
 
-LRRN3, also known as NLRR3, is a neuronal leucine-rich repeat transmembrane protein. Four Hartwig adult solid panels list it as a tumour suppressor with a single flag, `reportDeletion`. The literature does not support that, and the reason is simple: there almost is no literature. Only five publications carry LRRN3 in the title, and not one of them is about cancer — they concern autism candidate-gene mapping, rat cerebellar development and Parkinson's disease biomarkers. Searching the alias NLRR3 finds the gene's one real cancer context, and it points the opposite way from the panels' setting in an instructive sense: in neuroblastoma, NLRR3 is *high* in favourable tumours, directly repressed by MYCN, and its downregulation marks unfavourable outcome. That is tumour-suppressor-shaped, so the TSG direction is defensible — but the tumour type is paediatric, the evidence is expression biology rather than genomic, and no panel in this repository lists LRRN3 for the paediatric group at all. No publication reporting recurrent somatic LRRN3 deletion in any adult solid tumour was found.
+LRRN3, also known as NLRR3, is a neuronal leucine-rich repeat transmembrane protein. In adult solid tumours it is listed as a tumour suppressor with a single reported event, `deletion`. The literature does not support that, and the reason is simple: there almost is no literature. Only five publications carry LRRN3 in the title, and not one of them is about cancer — they concern autism candidate-gene mapping, rat cerebellar development and Parkinson's disease biomarkers. Searching the alias NLRR3 finds the gene's one real cancer context, and it points the opposite way in an instructive sense: in neuroblastoma, NLRR3 is *high* in favourable tumours, directly repressed by MYCN, and its downregulation marks unfavourable outcome. That is tumour-suppressor-shaped, so the TSG direction is defensible — but the tumour type is paediatric, the evidence is expression biology rather than genomic, and LRRN3 is not reported in the paediatric group at all. No publication reporting recurrent somatic LRRN3 deletion in any adult solid tumour was found.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-03 · **Panels listing it:** 4
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports complete agreement across four panel versions, all in one group, all with one flag.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 5.34 | TSG | deletion (`reportDeletion` only) |
-
-The version pattern is the inverse of most genes in this batch: LRRN3 is present in 2.0.0, 2.2.0, 2.3.0 **and** 5.34, but absent from 3.0.0. It is also absent from TSO500_AS 2.3.0, from ITCC_PEAD and from the IntOGen haematological panel. Being the sole flag on the sole group, `reportDeletion` carries the entire claim.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 1 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 3 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -36,7 +49,7 @@ Low NLRR3 goes with worse disease, and restoring its signalling fragment suppres
 
 ### deletion — untested (low)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -88,7 +101,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-03",
   "verdict": "insufficient",
-  "summary": "Four Hartwig adult solid panels call LRRN3 a tumour suppressor on the strength of one flag, reportDeletion, and no publication reporting recurrent somatic LRRN3 deletion in any tumour type was found. Only five papers carry LRRN3 in the title and none is about cancer; the gene's single cancer literature is published under the alias NLRR3 and concerns neuroblastoma, where it is repressed by MYCN and its downregulation marks unfavourable outcome - tumour-suppressor-shaped, but paediatric, transcriptional rather than genomic, and in a group no panel here lists.",
+  "summary": "Adult solid curation calls LRRN3 a tumour suppressor on the strength of one event, deletion, and no publication reporting recurrent somatic LRRN3 deletion in any tumour type was found. Only five papers carry LRRN3 in the title and none is about cancer; the gene's single cancer literature is published under the alias NLRR3 and concerns neuroblastoma, where it is repressed by MYCN and its downregulation marks unfavourable outcome - tumour-suppressor-shaped, but paediatric, transcriptional rather than genomic, and in a group not covered here.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -127,9 +140,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -140,116 +150,136 @@ Citation metadata from PubMed.
       "note": "The whole finding for this gene. No cohort or case series reporting recurrent somatic LRRN3 deletion in any cancer was identified, and no study has examined LRRN3 copy number in tumours and reported a negative result, so this is absence of investigation rather than published refutation; the adjacent neuroblastoma evidence does not fill the gap, since there loss of NLRR3 function occurs by MYCN-driven transcriptional repression rather than by deletion. Note also that LRRN3 sits at 7q31, a region subject to broad arm-level loss in many solid tumours, so a gene inside a commonly lost segment can appear recurrently deleted without being the target of selection."
     }
   ],
-  "panel_claims": {
-    "gene": "LRRN3",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-5.34"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 1 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 3 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:21908575",

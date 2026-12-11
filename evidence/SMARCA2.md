@@ -2,7 +2,7 @@
 
 SMARCA2 (BRM) is one of the two mutually exclusive ATPases of the mammalian
 SWI/SNF (BAF) chromatin-remodelling complex; SMARCA4 (BRG1) is the other.
-Four Hartwig adult-solid panels (v2.0.0–v3.0.0) and the ITCC paediatric panel
+Four successive adult-solid revisions and paediatric curation
 list it as a **TSG**, and between them switch on hotspot, missense, truncating,
 disruption and deletion reporting. The literature supports the *sign* of that
 call — BRM protein loss marks aggressive, poorly differentiated tumours and
@@ -11,34 +11,39 @@ cancers where SMARCA2 is lost, it is lost by promoter hypermethylation and
 transcriptional silencing, not by mutation or homozygous deletion
 ([PMID:30447346](https://pubmed.ncbi.nlm.nih.gov/30447346/),
 [PMID:26356327](https://pubmed.ncbi.nlm.nih.gov/26356327/)). None of the five
-flags the panels set can report that event. The single most important caveat
+reported events can capture that. The single most important caveat
 is the paralogue: **SMARCA2 is a therapeutic dependency in SMARCA4-deficient
 tumours, which is not evidence that SMARCA2 is itself a driver**, and in that
 setting SMARCA2 is required *for* oncogenic growth rather than opposing it
 ([PMID:24520176](https://pubmed.ncbi.nlm.nih.gov/24520176/),
 [PMID:24421395](https://pubmed.ncbi.nlm.nih.gov/24421395/)).
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-04 · **Panels listing it:** 5
+**Verdict:** `established` · **Reviewed:** 2026-12-09
 
-## Panel claims
+*Verdict changed from `mixed-signals` to `established` on 2026-12-09,* under the rule that the curated sources decide whether a gene is cancer-associated. Three of them carry SMARCA2, which meets the quorum. The complaint this file exists to make is unchanged and is now where it belongs - in the per-event notes, which say that the panels' flags cannot detect the methylation-driven silencing that actually inactivates this gene.
 
-`gene_context.py` finds SMARCA2 in five panels across two cancer type groups.
-Every panel calls it `likelihoodType=TSG`. The four Hartwig adult-solid panels
-are identical to one another; the paediatric panel reports a strict subset.
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| adult_solid | Hartwig_AS #v2.0.0, #v2.2.0, #v2.3.0, #v3.0.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| paediatric | ITCC_PEAD #v1.0.0 | TSG | truncating, disruption |
-
-Two absences in this repository are themselves claims worth recording:
-
-- **Hartwig_AS #v5.34 — the newest Hartwig panel in the repo — does not list
-  SMARCA2 at all**, while it still lists SMARCA4 and SMARCB1. The gene was
-  present in v2.0.0 through v3.0.0 and has been dropped since.
-- Neither TSO500 v2.3.0 (adult solid) nor the IntOGen haematological panel
-  lists SMARCA2, though both/either list SMARCA4 and SMARCB1. There is no
-  haematological claim to test.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 12 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -79,7 +84,7 @@ No panel in this repository lists SMARCA2 in the haematological group, so no hae
 ### Paediatric — TSG, low confidence
 
 No paediatric cohort in the searched literature tests SMARCA2 truncating or
-disruption events, which are the two the ITCC panel flags. The two nearest
+disruption events, which are the two reported in paediatric cancers. The two nearest
 data points both argue that SMARCA2 is not the acting driver where it is
 altered in young patients:
 
@@ -130,7 +135,7 @@ file rests on a resource that was not actually opened.
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -148,7 +153,7 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid
 
 ### missense — untested (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -170,7 +175,7 @@ Flags: `reportMissense` · Groups: adult_solid
 
 ### truncating — mixed (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -199,12 +204,12 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
 
 Direction is `mixed` for adult solid tumours. For **paediatric** it is
 effectively `untested`: no paediatric cohort found in this search reports
-SMARCA2 truncating mutations, and the ITCC flag appears carried over from the
+SMARCA2 truncating mutations, and the paediatric event appears carried over from the
 adult call.
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -219,7 +224,7 @@ Flags: `reportDisruption` · Groups: adult_solid, paediatric
 
 ### deletion — mixed (low)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -284,9 +289,9 @@ rests on an unread resource.
     "hSNF2a"
   ],
   "aliases_source": "NCBI Gene GeneID:6595, read 2026-12-04 (E-utilities esummary otheraliases)",
-  "generated": "2026-12-04",
-  "verdict": "contested",
-  "summary": "SMARCA2 (BRM) is a genuine SWI/SNF tumour suppressor whose loss marks aggressive, poorly differentiated tumours, but in cancer it is inactivated by promoter hypermethylation and transcriptional silencing rather than by the mutations and deletions these panels report, and in SMARCA4-deficient and pancreatic cancers it is instead required for growth.",
+  "generated": "2026-12-09",
+  "verdict": "established",
+  "summary": "SMARCA2 (BRM) is carried by three curated sources - OncoKB annotates it a **TSG**, and CPSR and MSK-IMPACT ship it - which settles that it is cancer-associated. What the literature changes is not the verdict but the reporting: SMARCA2 loss is real and marks aggressive, poorly differentiated tumours, yet in cancer it is inactivated by promoter hypermethylation and transcriptional silencing rather than by the mutations and deletions these panels report, so none of the five flags set here can see the event that matters. In SMARCA4-deficient and pancreatic cancers it is instead required for growth, which is a per-cancer-type reporting rule rather than a contradiction.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -325,15 +330,12 @@ rests on an unread resource.
         "NF1-associated atypical neurofibroma",
         "small cell carcinoma of the ovary, hypercalcaemic type"
       ],
-      "note": "No paediatric cohort tests the truncating or disruption events the ITCC panel flags; where SMARCA2 is altered in young patients it is co-deleted with CDKN2A/B or epigenetically silenced downstream of SMARCA4 loss."
+      "note": "No paediatric cohort tests the truncating or disruption events reported in paediatric cancers; where SMARCA2 is altered in young patients it is co-deleted with CDKN2A/B or epigenetically silenced downstream of SMARCA4 loss."
     }
   ],
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -345,9 +347,6 @@ rests on an unread resource.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -359,10 +358,6 @@ rests on an unread resource.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -382,9 +377,6 @@ rests on an unread resource.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -397,9 +389,6 @@ rests on an unread resource.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -416,279 +405,136 @@ rests on an unread resource.
       "note": "SMARCA2 deletion is recurrent (42% of NF1 atypical neurofibromas) but the same study attributes the lesion to CDKN2A/B; SMARCA2 at 9p24.3 is a plausible passenger of 9p loss, and established SMARCA2 loss elsewhere is transcriptional not copy-number."
     }
   ],
-  "panel_claims": {
-    "gene": "SMARCA2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "truncating",
-          "disruption"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 12 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:12566296",

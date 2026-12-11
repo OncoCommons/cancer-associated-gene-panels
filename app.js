@@ -19,6 +19,7 @@
     repoPanels: [],
     repoGroups: [],
     collapsedGroups: {},
+    expandedSeries: {},
     tab: 'overview',
     ovSide: 'A',          // which of A / B the Overview tab shows
     metaOpen: false,      // the metadata card starts collapsed
@@ -61,6 +62,29 @@
 
   function $(id) { return document.getElementById(id); }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+  /* The render functions rebuild their whole subtree, which destroys the very
+     input the user is typing in: focus and caret go with it, so the second
+     keystroke lands nowhere and the box has to be clicked again. Full
+     re-rendering is worth keeping, so instead the input carries a stable id
+     and its focus and caret are put back afterwards. Pass the render, not its
+     result -- the active element has to be read before the rebuild. */
+  function keepFocus(render) {
+    var a = document.activeElement;
+    var id = a && a.id;
+    var start = null, end = null;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) {
+      try { start = a.selectionStart; end = a.selectionEnd; } catch (e) { /* unsupported type */ }
+    }
+    render();
+    if (!id) return;
+    var n = document.getElementById(id);
+    if (!n || n === document.activeElement) return;
+    n.focus();
+    if (start !== null && n.setSelectionRange) {
+      try { n.setSelectionRange(start, end); } catch (e) { /* unsupported type */ }
+    }
+  }
 
   var toastTimer;
   function toast(msg) {
@@ -142,6 +166,10 @@
             // a manifest that predates this still renders sensibly.
             series: p.series || p.vendorName || p.name || p.file,
             version: p.version || '',
+            // Needed to pick the newest release. Version strings cannot do
+            // it: Hartwig's 5.34 is from 2024 and its 3.0.0 from 2026,
+            // because the series was renumbered when oncoanalyser took over.
+            created: p.created || '',
             genes: typeof p.genes === 'number' ? p.genes : null,
             description: p.description || '',
             refGenome: p.refGenome || '',
@@ -378,7 +406,24 @@
           ])
         ]);
 
-        releases.forEach(function (entry) {
+        // Only the newest release is worth showing by default; the rest are
+        // history. "Newest" is by release date, never by version string --
+        // Hartwig's 5.34 predates its 3.0.0. With no dates at all, the
+        // manifest's own order is the only signal, and it runs oldest first.
+        var dated = releases.filter(function (e) { return e.created; });
+        var latest = dated.length
+          ? dated.reduce(function (a, b) { return b.created > a.created ? b : a; })
+          : releases[releases.length - 1];
+
+        // A release the user has loaded stays visible even when it is old,
+        // so the sidebar never hides something the rest of the app is using.
+        var shown = releases.filter(function (e) {
+          return e === latest || state.panels.some(function (p) { return p.source === e.url; });
+        });
+        var hidden = releases.filter(function (e) { return shown.indexOf(e) < 0; });
+        var open = state.expandedSeries[key];
+
+        (open ? releases : shown).forEach(function (entry) {
           var loaded = state.panels.some(function (p) { return p.source === entry.url; });
           var full = !loaded && state.panels.length >= MAX_PANELS;
           var facts = [];
@@ -401,6 +446,22 @@
             }, [loaded ? 'Loaded' : 'Add'])
           ]));
         });
+
+        if (hidden.length) {
+          var toggle = function () { state.expandedSeries[key] = !open; renderRepoList(); };
+          block.appendChild(el('div', {
+            class: 'series-more' + (open ? ' on' : ''),
+            role: 'button', tabindex: '0',
+            onclick: toggle,
+            onkeydown: function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+            }
+          }, [
+            el('span', { class: 'caret', text: '\u25b6' }),
+            open ? 'Hide older releases'
+                 : hidden.length + (hidden.length === 1 ? ' older release' : ' older releases')
+          ]));
+        }
 
         box.appendChild(block);
       });
@@ -554,8 +615,8 @@
       el('span', { class: 'note', text: genes.length + ' of ' + panel.genes.length + ' gene(s) shown' }),
       el('div', { style: 'flex:1' }),
       el('input', {
-        type: 'search', placeholder: 'find a gene…', value: state.ovSearch, style: 'width:180px',
-        oninput: function (e) { state.ovSearch = e.target.value; renderOverview(); }
+        type: 'search', placeholder: 'find a gene…', value: state.ovSearch, id: 'ov-search', style: 'width:180px',
+        oninput: function (e) { state.ovSearch = e.target.value; keepFocus(renderOverview); }
       }),
       el('button', {
         class: 'btn sm',
@@ -694,8 +755,8 @@
       ]),
       el('div', { style: 'flex:1' }),
       el('input', {
-        type: 'search', placeholder: 'filter genes…', value: state.search, style: 'width:180px',
-        oninput: function (e) { state.search = e.target.value; renderCompare(); }
+        type: 'search', placeholder: 'filter genes…', value: state.search, id: 'cmp-search', style: 'width:180px',
+        oninput: function (e) { state.search = e.target.value; keepFocus(renderCompare); }
       })
     ]));
 
@@ -956,19 +1017,22 @@
 
     box.appendChild(el('h2', { class: 'section', text: 'Set operation' }));
     var grid = el('div', { class: 'opgrid' });
-    // "B + A" needs a B to exist. Rather than quietly produce nothing, the
-    // card is disabled and the selection falls back to union.
-    var needsB = { overlapBA: true };
-    if (needsB[state.op] && panels.length < 2) state.op = 'union';
+    // Each operation declares how many operands it needs; see OPERATIONS in
+    // panel.js. Deciding it here instead would let the card and the result
+    // disagree, which is how "B + A" came to be the only one greyed out.
+    var needed = function (key) { return D.OPERATIONS[key].minPanels || 1; };
+    var short = function (key) { return panels.length < needed(key); };
+    if (short(state.op)) state.op = 'union';
 
     Object.keys(D.OPERATIONS).forEach(function (key) {
       var o = D.OPERATIONS[key];
-      var off = needsB[key] && panels.length < 2;
+      var off = short(key);
       grid.appendChild(el('div', {
         class: 'opcard' + (state.op === key ? ' on' : '') + (off ? ' off' : ''),
         role: 'button', tabindex: off ? '-1' : '0',
         'aria-disabled': off ? 'true' : null,
-        title: off ? 'Select a second panel to use this' : null,
+        title: off ? (needed(key) > 1 ? 'Tick ' + needed(key) + ' panels to use this'
+                                      : 'Tick a panel to use this') : null,
         onclick: function () { if (off) return; state.op = key; renderExport(); },
         onkeydown: function (e) {
           if (off) return;
@@ -1526,12 +1590,28 @@
   // colour say the same thing twice. build_evidence_index.py emits the index
   // in this order too; this copy is what the app falls back to.
   var VERDICT_ORDER = ['established', 'likely', 'emerging',
-                       'insufficient', 'contested', 'refuted'];
+                       'insufficient', 'mixed-signals'];
   var VERDICT_LABELS = {
     'established': 'Established', 'likely': 'Likely', 'emerging': 'Emerging',
-    'contested': 'Contested', 'insufficient': 'Insufficient',
-    'refuted': 'Refuted'
+    'insufficient': 'Insufficient', 'mixed-signals': 'Mixed signals'
   };
+
+  /* The curated expert sources. These set the verdict -- the question "is this
+     gene cancer-associated" is one COSMIC, OncoKB, NCG and the clinical panels
+     have already answered -- so the ones that carry a gene are rendered as
+     evidence in their own right, not as a footnote to the publications. */
+  var RESOURCE_LABELS = {
+    'cancermine': 'CancerMine', 'ncg': 'Network of Cancer Genes',
+    'cgc_tier1': 'COSMIC CGC tier 1', 'cacao': 'CACAO hotspots',
+    'cpsr': 'CPSR superpanel', 'cgc_tier2': 'COSMIC CGC tier 2',
+    'az300': 'AZ300', 'familial_cancer': 'Familial Cancer',
+    'oncokb': 'OncoKB', 'mskcc_impact': 'MSK-IMPACT',
+    'mskcc_heme': 'MSK-IMPACT Heme', 'pmcc_ccp': 'Peter Mac CCP',
+    'illumina_ts500': 'Illumina TSO500', 'tempus': 'Tempus xT',
+    'foundation_one': 'FoundationOne CDx', 'foundation_heme': 'FoundationOne Heme'
+  };
+  // Four that qualify a gene on their own; the rest count towards a quorum.
+  var RESOURCE_QUALIFYING = ['cancermine', 'ncg', 'cgc_tier1', 'cacao'];
 
   /** The index's verdicts in scale order, with anything unrecognised kept at
    *  the end rather than dropped -- a stray value should be visible. */
@@ -1707,8 +1787,8 @@
       el('div', { style: 'flex:1' }),
       el('span', { class: 'note', text: 'index generated ' + (state.evidence.generated || '\u2014') }),
       el('input', {
-        type: 'search', placeholder: 'find a gene\u2026', value: state.evSearch, style: 'width:180px',
-        oninput: function (e) { state.evSearch = e.target.value; renderReview(); }
+        type: 'search', placeholder: 'find a gene\u2026', value: state.evSearch, id: 'ev-search', style: 'width:180px',
+        oninput: function (e) { state.evSearch = e.target.value; keepFocus(renderReview); }
       })
     ]));
 
@@ -1811,6 +1891,72 @@
 
     if (d.summary) card.appendChild(el('p', { class: 'evsum', text: d.summary }));
 
+    // --- curated sources ---------------------------------------------------
+    // One card per resource that carries the gene: these are what the verdict
+    // rests on. The ones that do not carry it collapse to a single line --
+    // sixteen "absent" cards would bury the three that mean something.
+    var resAll = d.resources || [];
+    if (resAll.length) {
+      var listed = resAll.filter(function (r) { return r.status === 'listed'; });
+      var absent = resAll.filter(function (r) { return r.status === 'absent'; });
+      var unchk  = resAll.filter(function (r) { return r.status === 'unchecked'; });
+      var qual = listed.filter(function (r) {
+        return RESOURCE_QUALIFYING.indexOf(r.resource) >= 0;
+      });
+
+      card.appendChild(el('h4', { class: 'evh' }, [
+        'Curated sources',
+        el('span', {
+          class: 'note',
+          text: ' \u00b7 ' + listed.length + ' of ' + resAll.length +
+                ' carry this gene' +
+                (qual.length ? ' (' + qual.length + ' qualifying on its own)' : '')
+        })
+      ]));
+
+      if (listed.length) {
+        // One square button per carrying source, linking out, with the
+        // resource's own ONCO/TSG call after the name where it makes one.
+        // The verbatim detail rides on the title so the row stays scannable.
+        card.appendChild(el('div', { class: 'srcbtns' }, listed.map(function (r) {
+          var isQual = RESOURCE_QUALIFYING.indexOf(r.resource) >= 0;
+          var name = RESOURCE_LABELS[r.resource] || r.resource;
+          var kids = [el('span', { text: name })];
+          if (r.role) kids.push(el('span', { class: 'srcrole', text: r.role }));
+          var tip = (isQual ? 'Qualifies this gene on its own. ' : '') +
+                    (r.detail || '') +
+                    (r.checked_on ? ' (checked ' + r.checked_on + ')' : '');
+          var attrs = { class: 'srcbtn' + (isQual ? ' qual' : ''), title: tip.trim() };
+          if (r.url) {
+            attrs.href = r.url; attrs.target = '_blank'; attrs.rel = 'noopener';
+            return el('a', attrs, kids);
+          }
+          return el('span', attrs, kids);
+        })));
+      } else {
+        card.appendChild(el('div', { class: 'empty srcnone',
+          text: 'No curated source carries this gene \u2014 the verdict rests on ' +
+                'the published literature alone.' }));
+      }
+
+      if (absent.length || unchk.length) {
+        var tail = [];
+        if (absent.length) {
+          tail.push(el('span', { text: 'Absent from: ' }));
+          tail.push(el('span', { class: 'resmuted', text: absent.map(function (r) {
+            return RESOURCE_LABELS[r.resource] || r.resource;
+          }).join(', ') }));
+        }
+        if (unchk.length) {
+          tail.push(el('span', { text: (absent.length ? ' \u00b7 ' : '') + 'Not checked: ' }));
+          tail.push(el('span', { class: 'resmuted', text: unchk.map(function (r) {
+            return RESOURCE_LABELS[r.resource] || r.resource;
+          }).join(', ') }));
+        }
+        card.appendChild(el('div', { class: 'note resrest' }, tail));
+      }
+    }
+
     // --- class by cancer type, against what the loaded panels say ---------
     var calls = panelCallRows(gene);
     if ((d.cancer_types || []).length) {
@@ -1894,7 +2040,7 @@
 
     // --- sources -----------------------------------------------------------
     if ((d.sources || []).length) {
-      card.appendChild(el('h4', { class: 'evh', text: 'Sources' }));
+      card.appendChild(el('h4', { class: 'evh', text: 'Publications' }));
       card.appendChild(el('ul', { class: 'evsources' }, d.sources.map(function (s) {
         return el('li', {}, [
           el('a', { href: s.url, target: '_blank', rel: 'noopener', text: s.title || s.id }),

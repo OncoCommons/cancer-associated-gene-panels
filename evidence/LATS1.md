@@ -1,17 +1,31 @@
 # LATS1 — evidence as a cancer driver
 
-LATS1 is the human homologue of the Drosophila *warts* tumour suppressor and one of the two core kinases of the Hippo pathway, phosphorylating and inactivating the transcriptional co-activators YAP and TAZ. Unlike the other genes in this batch, it is a real tumour suppressor, and the panels' `likelihoodType=TSG` is the right call. The caveats are about *how* it is lost rather than *whether* it matters. In human tumours LATS1 is inactivated mostly by promoter hypermethylation and loss of expression rather than by recurrent coding mutation; a screen of 65 sporadic schwannomas found a single truncating variant; and LATS1 is functionally redundant with LATS2, so the mouse experiments that produce tumours most reliably delete both. The `reportSomaticHotspot` flag has no published hotspot behind it, and the paediatric panel's call is carried over from the adult setting with no paediatric evidence found to support it.
+LATS1 is the human homologue of the Drosophila *warts* tumour suppressor and one of the two core kinases of the Hippo pathway, phosphorylating and inactivating the transcriptional co-activators YAP and TAZ. Unlike the other genes in this batch, it is a real tumour suppressor, and the panels' `likelihoodType=TSG` is the right call. The caveats are about *how* it is lost rather than *whether* it matters. In human tumours LATS1 is inactivated mostly by promoter hypermethylation and loss of expression rather than by recurrent coding mutation; a screen of 65 sporadic schwannomas found a single truncating variant; and LATS1 is functionally redundant with LATS2, so the mouse experiments that produce tumours most reliably delete both. The `hotspot` flag has no published hotspot behind it, and the paediatric panel's call is carried over from the adult setting with no paediatric evidence found to support it.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-03 · **Panels listing it:** 6
+**Verdict:** `likely` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0, TSO500_AS 2.3.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | TSG | truncating, disruption, deletion |
-
-The panels agree with each other on class, which makes this the least contentious gene in the batch. Two things are still worth noting. LATS1 is **absent from Hartwig_AS 5.34** (created 2024-08-26) and present from 2.0.0 (2025-04-10) onwards, so it was *added* rather than dropped — the opposite movement to KRT5, KRTAP5-5 and LMBRD2. And the ITCC paediatric panel sensibly drops `reportSomaticHotspot` and `reportMissense`, keeping only the loss-of-function events; that is the more defensible flag set, and the adult panels would be improved by matching it.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 15 entries, best 5 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 4 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -33,7 +47,7 @@ No panel in this repository lists LATS1 in the haematological group, so no haema
 
 No publication was found that tests LATS1 as a driver in a paediatric cancer cohort. A title search for LATS1 with neuroblastoma, paediatric, pediatric or childhood returns nothing, and a broader free-text search returns only incidental mentions. LATS1 is not among the findings reported for the 961-tumour pan-cancer analysis of childhood cancers, which identified 149 putative driver genes and emphasised how little the paediatric driver landscape overlaps the adult one [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/).
 
-The honest reading is that ITCC_PEAD's LATS1 entry is an adult call carried across. That is not necessarily wrong — Hippo biology is developmental and there is no positive reason to think LATS1 is irrelevant in children — but it is untested, and the file records it as such rather than borrowing the adult evidence.
+The honest reading is that the paediatric LATS1 entry is an adult call carried across. That is not necessarily wrong — Hippo biology is developmental and there is no positive reason to think LATS1 is irrelevant in children — but it is untested, and the file records it as such rather than borrowing the adult evidence.
 
 There is one adjacent paediatric-relevant germline observation, in nervous system tumours rather than in a childhood cancer cohort: in a Li-Fraumeni family, two members without the TP53 germline mutation who developed peripheral schwannomas carried a germline LATS1 p.R96W variant alongside an MSH4 variant [PMID:25041856](https://pubmed.ncbi.nlm.nih.gov/25041856/).
 
@@ -41,17 +55,17 @@ There is one adjacent paediatric-relevant germline observation, in nervous syste
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
 - None found either way. No recurrent somatic LATS1 residue has been published in any tumour type.
 
-`LATS1[Title] AND mutations[Title]` returns exactly one paper, and it is a germline family study [PMID:25041856](https://pubmed.ncbi.nlm.nih.gov/25041856/). A hotspot flag on a kinase that acts as a tumour suppressor is mechanistically odd in any case: recurrent single-residue substitution is the signature of activation, and nothing suggests LATS1 is activated in cancer. This flag is the weakest claim on the adult panels, and the ITCC panel's decision not to set it looks right.
+`LATS1[Title] AND mutations[Title]` returns exactly one paper, and it is a germline family study [PMID:25041856](https://pubmed.ncbi.nlm.nih.gov/25041856/). A hotspot flag on a kinase that acts as a tumour suppressor is mechanistically odd in any case: recurrent single-residue substitution is the signature of activation, and nothing suggests LATS1 is activated in cancer. This is the weakest claim in the adult settings, and the decision not to report it in paediatric cancers looks right.
 
 ### missense — mixed (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -66,7 +80,7 @@ Flags: `reportMissense` · Groups: adult_solid
 
 ### truncating — supporting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -82,7 +96,7 @@ The direction of this flag is unambiguously correct — truncation of LATS1 is l
 
 ### disruption — supporting (low)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -97,7 +111,7 @@ Flags: `reportDisruption` · Groups: adult_solid, paediatric
 
 ### deletion — supporting (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -121,7 +135,7 @@ The other honest limitation is frequency: the only systematic sequencing screen 
 
 ## Sources
 
-Resolved through PubMed on 2026-12-03; titles, journals, years and DOIs are as the API returned them. No curated-database page is cited: none was fetched in this session, so the Cancer Gene Census, IntOGen, OncoKB and CIViC entries for LATS1 remain unchecked here.
+Resolved through PubMed on 2026-12-03; titles, journals, years and DOIs are as the API returned them. No curated-database page is cited: none was fetched in this session, so the Cancer Gene Census, the IntOGen Compendium of Cancer Genes, OncoKB and CIViC entries for LATS1 remain unchecked here.
 
 | # | Source | Year | Links |
 | --- | --- | --- | --- |
@@ -151,8 +165,8 @@ Citation metadata from PubMed.
     "wts"
   ],
   "generated": "2026-12-03",
-  "verdict": "likely",
-  "summary": "LATS1 is a genuine Hippo-pathway tumour suppressor and the panels' TSG call is right: Lats1-null mice develop sarcomas and ovarian stromal tumours, conditional Lats1/2 deletion in mouse kidney causes metastatic renal cell carcinoma, and restoring LATS1 suppresses tumour growth. The caveat is how it is lost \u2014 in human tumours LATS1 is inactivated mainly by promoter hypermethylation and expression loss rather than recurrent coding mutation, so the reportSomaticHotspot flag has no published hotspot behind it and no panel captures the dominant mechanism.",
+  "verdict": "established",
+  "summary": "LATS1 is a genuine Hippo-pathway tumour suppressor and the panels' TSG call is right: Lats1-null mice develop sarcomas and ovarian stromal tumours, conditional Lats1/2 deletion in mouse kidney causes metastatic renal cell carcinoma, and restoring LATS1 suppresses tumour growth. The caveat is how it is lost — in human tumours LATS1 is inactivated mainly by promoter hypermethylation and expression loss rather than recurrent coding mutation, so the hotspot flag has no published hotspot behind it and no panel captures the dominant mechanism.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -168,7 +182,7 @@ Citation metadata from PubMed.
         "renal cell carcinoma",
         "schwannoma (germline)"
       ],
-      "note": "Loss of LATS1 causes tumours in mice and restoring it suppresses growth, anchorage-independent colony formation and xenograft tumour formation in human cancer cells. In human tumours it is altered through allelic loss at 6q23-25.1, occasional point mutation and, most often, promoter hypermethylation with loss of expression \u2014 reported in sarcoma, renal cell carcinoma and, per the same source, colorectal, head and neck, astrocytic and breast tumours."
+      "note": "Loss of LATS1 causes tumours in mice and restoring it suppresses growth, anchorage-independent colony formation and xenograft tumour formation in human cancer cells. In human tumours it is altered through allelic loss at 6q23-25.1, occasional point mutation and, most often, promoter hypermethylation with loss of expression — reported in sarcoma, renal cell carcinoma and, per the same source, colorectal, head and neck, astrocytic and breast tumours."
     },
     {
       "group": "haematological",
@@ -188,15 +202,12 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "Recorded as TSG by inheritance from the adult call, not from paediatric evidence. No publication testing LATS1 as a driver in a paediatric cancer cohort was found, and LATS1 is not among the drivers reported in the 961-tumour pan-cancer analysis of childhood cancers. The ITCC entry looks like an adult call carried across; that is plausible but untested."
+      "note": "Recorded as TSG by inheritance from the adult call, not from paediatric evidence. No publication testing LATS1 as a driver in a paediatric cancer cohort was found, and LATS1 is not among the drivers reported in the 961-tumour pan-cancer analysis of childhood cancers. The paediatric entry looks like an adult call carried across; that is plausible but untested."
     }
   ],
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -204,13 +215,10 @@ Citation metadata from PubMed.
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "No recurrent somatic LATS1 residue has been published in any tumour type; a title search for LATS1 with mutations returns a single paper and it is a germline family study. A hotspot is also the wrong shape of evidence for a tumour suppressor kinase, since recurrent single-residue substitution is the signature of activation. Five adult panels set this flag and the ITCC paediatric panel does not; the paediatric choice is the better one."
+      "note": "No recurrent somatic LATS1 residue has been published in any tumour type; a title search for LATS1 with mutations returns a single paper and it is a germline family study. A hotspot is also the wrong shape of evidence for a tumour suppressor kinase, since recurrent single-residue substitution is the signature of activation. Adult settings report this event and paediatric ones do not; the paediatric choice is the better one."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -227,10 +235,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -248,9 +252,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -267,9 +268,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -282,342 +280,139 @@ Citation metadata from PubMed.
         "PMID:12379777"
       ],
       "refuting": [],
-      "note": "Deletion of Lats1/2 in adult mouse kidney epithelium is sufficient to cause metastatic renal cell carcinoma dependent on Yap/Taz, germline Lats1 deletion causes sarcomas and ovarian stromal tumours, and allelic loss of the LATS1 region occurs in human sarcoma with reduced expression. The practical caveat is that deletion is not the commonest route to LATS1 loss in human tumours \u2014 promoter hypermethylation and expression loss are \u2014 and no panel here sets an expression flag for LATS1."
+      "note": "Deletion of Lats1/2 in adult mouse kidney epithelium is sufficient to cause metastatic renal cell carcinoma dependent on Yap/Taz, germline Lats1 deletion causes sarcomas and ovarian stromal tumours, and allelic loss of the LATS1 region occurs in human sarcoma with reduced expression. The practical caveat is that deletion is not the commonest route to LATS1 loss in human tumours — promoter hypermethylation and expression loss are — and no panel here sets an expression flag for LATS1."
     }
   ],
-  "panel_claims": {
-    "gene": "LATS1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 15 entries, best 5 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 4 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:9988269",
@@ -682,7 +477,7 @@ Citation metadata from PubMed.
     {
       "id": "PMID:25270913",
       "type": "publication",
-      "title": "Methylation\u2011associated inactivation of LATS1 and its effect on demethylation or overexpression on YAP and cell biological function in human renal cell carcinoma.",
+      "title": "Methylation‑associated inactivation of LATS1 and its effect on demethylation or overexpression on YAP and cell biological function in human renal cell carcinoma.",
       "journal": "International journal of oncology",
       "year": 2014,
       "pmid": "25270913",

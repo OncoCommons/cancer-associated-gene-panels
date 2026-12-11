@@ -2,21 +2,34 @@
 
 DLL3 is one of the best drug targets in small cell lung cancer and, on the published evidence, not a driver gene at all. It encodes an atypical, inhibitory Notch ligand that is a transcriptional target of ASCL1, the lineage factor of pulmonary neuroendocrine cells. In the comprehensive genomic analysis of 110 small cell lung cancers the drivers are TP53 and RB1 — biallelically inactivated in nearly all tumours — plus TP73 rearrangement and inactivating NOTCH-family mutations in 25%; activating Notch signalling *reduced* tumour number in a mouse model and abrogated neuroendocrine gene expression. DLL3 sits downstream of that programme, not inside it. What makes DLL3 valuable is that the protein reaches the tumour cell surface and is absent from normal adult tissue, which is why tarlatamab produced a 40% objective response rate in previously treated SCLC. Five panels list DLL3 as ONCO and ask for amplification; none of them is asking for the thing that is actually true about this gene, and the paediatric panel asks for a full set of coding and copy-number events for which there is no evidence whatsoever.
 
-**Verdict:** `refuted` · **Reviewed:** 2026-12-02 · **Panels listing it:** 5
+**Verdict:** `established` · **Reviewed:** 2026-12-08
 
-**This is not an argument for removing DLL3 from a clinical report.** It is an argument that its `likelihoodType=ONCO` and its amplification flags claim something the literature does not support, while the claim the literature does support — high surface expression, actionable — is only representable in the one flag that Hartwig_AS 3.0.0 added.
+The verdict is `established` and it is worth being explicit about why, because the reasoning looks wrong for about a second. The verdict answers *is this gene cancer-associated*, not *is this gene a driver*. DLL3's only evidenced class is `treatment`, and that treatment case is as strong as a treatment case gets — tarlatamab, a DLL3-directed bispecific T-cell engager, produced objective responses in 40% of previously treated SCLC patients. Where `treatment` is the only class and it reaches at least moderate confidence, the empty driver column is not a gap in the review; it is the shape of the answer, and grading the gene down to `insufficient` would report a complete review as a failed one.
 
-## Panel claims
+**This is not an argument for removing DLL3 from a clinical report.** It is an argument that an ONCO call with amplification reporting claims something the literature does not support, while the claim the literature does support — high surface expression, actionable — is representable only as an expression event.
 
-`gene_context.py` finds no class disagreement: all five panels call DLL3 an oncogene.
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 | ONCO | amplification |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO | amplification, expression |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, truncating, disruption, amplification, deletion |
-
-DLL3 is absent from Hartwig_AS 5.34 and from TSO500_AS 2.3.0; it enters at Hartwig_AS 2.0.0. The paediatric panel flags six events, the adult panels one or two, and the sets barely overlap.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 5 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | absent | — | Absent from the MSK-IMPACT column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). |
+| MSK-IMPACT Heme | absent | — | Absent from the MSK-IMPACT Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | Absent from the FoundationOne column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). |
+| FoundationOne Heme | absent | — | Absent from the FoundationOne Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08). |
 
 ## Gene class by cancer type
 
@@ -28,21 +41,21 @@ DLL3's position is downstream and lineage-defined: it is a transcriptional targe
 
 `onco` is recorded for this group with low confidence because a class value is required, not because the evidence supports one.
 
-### Haematological — not reviewed
+### Haematological — no driver or treatment role found (low confidence)
 
-No panel in this repository lists DLL3 in the haematological group, so no haematological claim was under review and that literature was not searched. This row marks an open question, not a finding that DLL3 has no haematological role.
+No panel in this repository lists DLL3 in the haematological group, so nothing here was under test — but the group was searched this pass rather than left blank, because the skill's own warning about solid-tumour genes with hidden blood literatures applies to any Notch-pathway gene. `DLL3[Title] AND (leukemia OR lymphoma OR myeloma OR myeloid)[Title]` and `delta-like 3[Title] AND (leukemia OR lymphoma OR hematologic)[Title]` both return **zero** records, and the NCBI alias `SCDO1` returns zero records of any kind. DLL3 is a neuroendocrine-lineage antigen; its therapeutic literature is in small cell lung cancer, neuroendocrine prostate cancer and neuroblastoma, and there is no blood-cancer literature to carry across. `none` here means checked and empty.
 
 ### Paediatric — ONCO claimed; expression evidence only (low confidence)
 
 DLL3 mRNA is differentially overexpressed in neuroblastoma at levels comparable to SCLC, and also in Wilms and rhabdoid tumours; protein staining of human neuroblastomas was positive in only 44% of cases, with no significant staining in a normal childhood tissue array, and rovalpituzumab tesirine produced a complete or partial response in 3 of 11 neuroblastoma PDX models [PMID:36381237](https://pubmed.ncbi.nlm.nih.gov/36381237/). A later study using flow cytometry and DLL3-targeted PET imaging found near-universal DLL3 cell surface localisation across clinical neuroblastoma samples and PDX models, including tumours scored low by immunohistochemistry, with tumour-specific uptake in four patients with relapsed neuroblastoma [PMID:42722443](https://pubmed.ncbi.nlm.nih.gov/42722443/).
 
-That is a strong case for DLL3 as a paediatric imaging and therapeutic target. It is not evidence of a driver event, and it does not support any of the six flags the ITCC panel sets.
+That is a strong case for DLL3 as a paediatric imaging and therapeutic target. It is not evidence of a driver event, and it does not support any of the six events reported in children.
 
 ## Events
 
 ### expression — mixed (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid (Hartwig_AS 3.0.0 only)
+Groups: adult_solid
 
 **Supporting**
 
@@ -60,7 +73,7 @@ Cited both ways deliberately. High DLL3 expression is real, frequent, tumour-res
 
 ### amplification — untested
 
-Flags: `reportAmplification` · Groups: adult_solid (all four Hartwig versions), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -74,7 +87,7 @@ No publication reports DLL3 amplification as a recurrent or functional event in 
 
 ### truncating — refuting (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -89,7 +102,7 @@ The only characterised human DLL3 loss-of-function variants are germline and cau
 
 ### hotspot — untested
 
-Flags: `reportSomaticHotspot` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -103,7 +116,7 @@ No recurrent somatic DLL3 hotspot has been reported in any cancer.
 
 ### missense — untested
 
-Flags: `reportMissense` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -117,7 +130,7 @@ No study has tested selection on somatic DLL3 missense variants in cancer. Every
 
 ### disruption — untested
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -131,7 +144,7 @@ No structural-variant study of DLL3 in cancer exists.
 
 ### deletion — untested
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -141,7 +154,7 @@ Flags: `reportDeletion` · Groups: paediatric
 
 - none found.
 
-Set by the paediatric panel only, alongside `reportAmplification` for the same gene in the same group — flags in opposite directions, neither supported.
+Set by the paediatric panel only, alongside `amplification` for the same gene in the same group — flags in opposite directions, neither supported.
 
 ## Evidence against
 
@@ -151,7 +164,16 @@ The refuting column is not empty, and it is the substance of this file. There is
 
 ## Sources
 
-Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as the API returned them.
+Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as the API returned them. Rows 6 and 7 were re-resolved on 2026-12-08 and confirmed, since both are recent and were load-bearing for the paediatric call.
+
+**Aliases searched.** NCBI Gene GeneID:10683 gives one alias, `SCDO1` (spondylocostal dysostosis 1).
+
+| Alias | Query | Records | What came back |
+| --- | --- | --- | --- |
+| `SCDO1` | `SCDO1[Title]` | 0 | Nothing. The spondylocostal dysostosis literature publishes under the disease name, not the symbol. |
+| `delta-like 3` | `delta-like 3[Title] AND (leukemia OR lymphoma OR hematologic)[Title]` | 0 | No haematological literature under the long name either. |
+
+The alias pass changed nothing here, which is itself the finding: unlike LRRN3/NLRR3, DLL3's cancer literature is all under the approved symbol.
 
 | # | Source | Year | Links |
 | --- | --- | --- | --- |
@@ -178,10 +200,11 @@ Citation metadata from PubMed.
   "aliases": [
     "delta-like ligand 3",
     "delta-like protein 3",
-    "SCDO1"
+    "SCDO1",
+    "delta-like 3"
   ],
-  "generated": "2026-12-02",
-  "verdict": "refuted",
+  "generated": "2026-12-08",
+  "verdict": "established",
   "summary": "DLL3 is an excellent drug target and not a cancer driver: it is a transcriptional target of ASCL1 whose protein reaches the tumour cell surface but is absent from normal adult tissue, which is what tarlatamab and rovalpituzumab tesirine exploit. In the 110-genome analysis of small cell lung cancer the drivers are TP53, RB1, TP73 and inactivating NOTCH-family mutations, with Notch activation suppressing tumours; DLL3 is downstream of that programme, carries no prognostic signal, and no somatic DLL3 mutation, amplification or rearrangement has ever been reported as a driver event.",
   "cancer_types": [
     {
@@ -201,11 +224,13 @@ Citation metadata from PubMed.
     {
       "group": "haematological",
       "label": "Haematological",
-      "classes": [],
-      "confidence": "none",
-      "assessed": false,
+      "classes": [
+        "none"
+      ],
+      "confidence": "low",
+      "assessed": true,
       "entities": [],
-      "note": "No panel in this repository lists DLL3 in the haematological group, so no haematological claim was under review and that literature was not searched. This row marks an open question, not a finding that DLL3 has no haematological role."
+      "note": "Searched this pass rather than left blank: DLL3 and delta-like 3 crossed with leukaemia, lymphoma, myeloma and myeloid return zero title records, and the alias SCDO1 returns zero records of any kind. DLL3 is a neuroendocrine-lineage surface antigen with no blood-cancer literature, so this is checked-and-empty rather than unexamined."
     },
     {
       "group": "paediatric",
@@ -224,9 +249,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -246,9 +268,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -261,10 +280,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -279,9 +294,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -293,9 +305,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -307,9 +316,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -321,9 +327,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -331,202 +334,139 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "Set by the paediatric panel alongside reportAmplification for the same gene in the same group - flags in opposite directions, neither supported."
+      "note": "Set by the paediatric panel alongside amplification for the same gene in the same group - flags in opposite directions, neither supported."
     }
   ],
-  "panel_claims": {
-    "gene": "DLL3",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 5 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the MSK-IMPACT column of OncoKB's cancerGeneList.txt (fetched 2026-12-08).",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the MSK-IMPACT Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08).",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the FoundationOne column of OncoKB's cancerGeneList.txt (fetched 2026-12-08).",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the FoundationOne Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08).",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:26168399",
@@ -648,6 +588,7 @@ Citation metadata from PubMed.
       "verified": "pubmed",
       "verified_on": "2026-12-02"
     }
-  ]
+  ],
+  "aliases_source": "NCBI Gene GeneID:10683, read 2026-12-08 (otheraliases: SCDO1; other designations: delta-like protein 3, delta-like 3, delta3). Both were searched; see the alias table under Sources."
 }
 ```

@@ -2,18 +2,30 @@
 
 MBD4 is a methyl-CpG binding domain glycosylase that excises thymine from G:T mismatches created when 5-methylcytosine deaminates. Losing it does not make a cell grow; it makes a cell *mutate*. Biallelic germline loss produces a hypermutator with a near-pure C>T-at-CpG spectrum and predisposes to adenomatous colorectal polyposis, early-onset AML and uveal melanoma — a genuine, well-replicated, autosomal-recessive predisposition syndrome. The panels in this repository get the class right (TSG + germline) and the mechanism is honestly supported. The caveat worth putting first is that the somatic flags in the adult solid panel rest on a much weaker literature than the germline ones: the recurrent somatic MBD4 event in the published record is a frameshift in a coding poly(A) tract of microsatellite-unstable tumours, and the one study that looked specifically concluded MBD4 is a *bystander* target there, not a driver.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-03 · **Panels listing it:** 2
+**Verdict:** `likely` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports MBD4 on two panels, both calling it TSG with a germline class attached. The panels agree on class and differ only in how much they switch on.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 3.0.0 | germline, TSG | hotspot, missense, truncating, disruption, deletion, germline |
-| `paediatric` | ITCC_PEAD 1.0.0 | germline, TSG | germline only |
-
-The germline flags differ in an interesting way. Hartwig 3.0.0 uses a two-hit reporting model — `reportGermlineVariant=VARIANT_NOT_LOST`, `reportGermlineDeletion=WILDTYPE_LOST` — which reports a germline variant only when the tumour has kept the variant allele or lost the wild-type one. ITCC_PEAD uses `ANY` throughout, reporting the germline finding regardless of what the tumour did to the second allele. For MBD4 the ITCC setting is arguably the more defensible one, for reasons set out under `germline` below. MBD4 is absent from Hartwig_AS 2.0.0, 2.2.0, 2.3.0 and 5.34, from TSO500_AS 2.3.0, and from the IntOGen haematological panel.
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | listed | — | listed, no role assigned (on the germline panel's source list) |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -39,7 +51,7 @@ That said, listing a recessive DNA-repair predisposition gene on a paediatric ge
 
 ### germline — supporting (high)
 
-Flags: `reportGermlineVariant`, `reportGermlineHotspot`, `reportGermlineDisruption`, `reportGermlineDeletion`, `reportGermlineAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -53,13 +65,13 @@ Flags: `reportGermlineVariant`, `reportGermlineHotspot`, `reportGermlineDisrupti
 
 - None found. The germline claim was searched directly (`MBD4[Title] AND germline[Title]` returns twelve papers, all consistent) and no study arguing against MBD4 germline predisposition was identified.
 
-Two details matter for how the flag should behave. First, the syndrome described by Palles and colleagues is **autosomal recessive** — the pathogenic state is biallelic. A single heterozygous germline MBD4 variant with an intact second allele is not, on this evidence, a predisposition finding, and reporting it as one risks the same over-call that monoallelic MUTYH reporting produced. Second, the two routes to biallelic loss both exist: constitutional homozygosity or compound heterozygosity in the recessive families, and germline heterozygosity plus a somatic second hit in the uveal melanoma and colorectal cases ([PMID:29760383](https://pubmed.ncbi.nlm.nih.gov/29760383/), [PMID:31322271](https://pubmed.ncbi.nlm.nih.gov/31322271/)). Hartwig's `VARIANT_NOT_LOST` / `WILDTYPE_LOST` settings capture the second route and will also fire on a constitutionally homozygous carrier; ITCC's `ANY` captures both routes and also fires on a plain heterozygote. Neither setting distinguishes monoallelic from biallelic, which is the distinction that actually determines whether the finding means anything.
+Two details matter for how the flag should behave. First, the syndrome described by Palles and colleagues is **autosomal recessive** — the pathogenic state is biallelic. A single heterozygous germline MBD4 variant with an intact second allele is not, on this evidence, a predisposition finding, and reporting it as one risks the same over-call that monoallelic MUTYH reporting produced. Second, the two routes to biallelic loss both exist: constitutional homozygosity or compound heterozygosity in the recessive families, and germline heterozygosity plus a somatic second hit in the uveal melanoma and colorectal cases ([PMID:29760383](https://pubmed.ncbi.nlm.nih.gov/29760383/), [PMID:31322271](https://pubmed.ncbi.nlm.nih.gov/31322271/)). A setting that requires the variant to be retained with loss of the wild-type allele captures the second route and will also fire on a constitutionally homozygous carrier; blanket germline reporting captures both routes and also fires on a plain heterozygote. Neither setting distinguishes monoallelic from biallelic, which is the distinction that actually determines whether the finding means anything.
 
-`reportGermlineAmplification=TRUE` on Hartwig 3.0.0 is the one germline sub-flag with nothing behind it. No publication reporting germline MBD4 amplification in any setting was found, and amplifying a glycosylase whose pathogenic state is absence is not a coherent mechanism.
+Germline amplification, added in the latest adult solid revision, is the one germline sub-event with nothing behind it. No publication reporting germline MBD4 amplification in any setting was found, and amplifying a glycosylase whose pathogenic state is absence is not a coherent mechanism.
 
 ### truncating — supporting (high)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -75,7 +87,7 @@ Direction is `supporting` because truncation is unambiguously loss of function a
 
 ### deletion — supporting (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -91,7 +103,7 @@ Confidence is `moderate` rather than `high` because the published deletions are 
 
 ### missense — mixed (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -105,7 +117,7 @@ Flags: `reportMissense` · Groups: adult_solid
 
 ### hotspot — refuting (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -121,7 +133,7 @@ No recurrent MBD4 hotspot residue under positive selection has been published. W
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -169,7 +181,7 @@ Citation metadata from PubMed.
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-03",
-  "verdict": "likely",
+  "verdict": "established",
   "summary": "MBD4 is a genuine autosomal-recessive cancer predisposition gene: biallelic germline loss of this methyl-CpG glycosylase produces a CpG>TpG hypermutator and predisposes to adenomatous polyposis, early-onset AML and uveal melanoma, with the mechanism confirmed in knockout mice. Its effect is mutational rather than growth-promoting, so the useful output is the signature and TMB; the somatic hotspot flag, by contrast, is unsupported and most likely fires on a poly(A) tract that MMR deficiency mutates without selection.",
   "cancer_types": [
     {
@@ -213,13 +225,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "germline",
-      "panel_columns": [
-        "reportGermlineVariant",
-        "reportGermlineHotspot",
-        "reportGermlineDisruption",
-        "reportGermlineDeletion",
-        "reportGermlineAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -234,14 +239,10 @@ Citation metadata from PubMed.
         "PMID:31322271"
       ],
       "refuting": [],
-      "note": "The best-supported flag on the gene, and the reason MBD4 belongs on a panel at all: biallelic germline loss causes a replicated multi-organ predisposition syndrome of adenomatous polyposis, early-onset AML and uveal melanoma. The syndrome is autosomal recessive and both routes to biallelic loss are published, but neither panel's setting distinguishes monoallelic from biallelic, so a heterozygous variant with an intact second allele can be reported as a risk finding when the evidence does not make it one. reportGermlineAmplification=TRUE has no literature behind it and is not a coherent mechanism for a glycosylase whose pathogenic state is absence."
+      "note": "The best-supported flag on the gene, and the reason MBD4 belongs on a panel at all: biallelic germline loss causes a replicated multi-organ predisposition syndrome of adenomatous polyposis, early-onset AML and uveal melanoma. The syndrome is autosomal recessive and both routes to biallelic loss are published, but neither panel's setting distinguishes monoallelic from biallelic, so a heterozygous variant with an intact second allele can be reported as a risk finding when the evidence does not make it one. germline has no literature behind it and is not a coherent mechanism for a glycosylase whose pathogenic state is absence."
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -259,9 +260,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -277,9 +275,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -295,9 +290,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -313,9 +305,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -326,133 +315,136 @@ Citation metadata from PubMed.
       "note": "No publication reporting a structural rearrangement disrupting MBD4 in cancer was found. Such an event would be mechanistically coherent, since any route to biallelic loss should give the same hypermutator phenotype, but nothing has reported one."
     }
   ],
-  "panel_claims": {
-    "gene": "MBD4",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          },
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "VARIANT_NOT_LOST",
-              "reportGermlineHotspot": "VARIANT_NOT_LOST",
-              "reportGermlineDisruption": "VARIANT_NOT_LOST",
-              "reportGermlineDeletion": "WILDTYPE_LOST",
-              "reportGermlineAmplification": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "ANY",
-              "reportGermlineHotspot": "ANY",
-              "reportGermlineDisruption": "ANY",
-              "reportGermlineDeletion": "ANY"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion",
-          "germline"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          "germline"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned (on the germline panel's source list)",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:35460607",

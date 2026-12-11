@@ -1,19 +1,31 @@
 # AIP — evidence as a cancer driver
 
-AIP encodes the aryl-hydrocarbon-receptor-interacting protein, a co-chaperone of HSP90. As a **germline** tumour suppressor it is beyond serious doubt: heterozygous loss-of-function variants cause pituitary adenoma predisposition, principally growth-hormone-secreting adenomas presenting in childhood, adolescence or early adult life, and this has been replicated in independent cohorts in Finland, France, the UK, Australia/New Zealand and China. The panels in this repository get that part right. What they also claim is harder to defend: Hartwig_AS 3.0.0 — the only panel that lists AIP in adult solid tumours, and the version in which it was added — turns on the full somatic suite, `reportSomaticHotspot`, `reportMissense`, `reportNonsense`, `reportSplice`, `reportDisruption` and `reportDeletion`. Somatic AIP events are very sparsely documented outside one unusual tumour type (hibernoma), no AIP somatic hotspot has been described, and a 766-patient study of sporadic pituitary adenomas found no biallelic AIP defects at all. The single most important caveat: the evidence here is germline evidence, and it is being used to justify somatic reporting flags.
+AIP encodes the aryl-hydrocarbon-receptor-interacting protein, a co-chaperone of HSP90. As a **germline** tumour suppressor it is beyond serious doubt: heterozygous loss-of-function variants cause pituitary adenoma predisposition, principally growth-hormone-secreting adenomas presenting in childhood, adolescence or early adult life, and this has been replicated in independent cohorts in Finland, France, the UK, Australia/New Zealand and China. That part is settled. Harder to defend is the full somatic suite — hotspot, missense, nonsense, splice, disruption and deletion — applied to this gene in adult solid tumours. Somatic AIP events are very sparsely documented outside one unusual tumour type (hibernoma), no AIP somatic hotspot has been described, and a 766-patient study of sporadic pituitary adenomas found no biallelic AIP defects at all. The single most important caveat: the evidence here is germline evidence, and it is being used to justify somatic reporting.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-02 · **Panels listing it:** 2
+**Verdict:** `established` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds AIP in two cancer type groups. Both call it TSG + germline and agree on the class; they disagree sharply about how much somatic reporting that justifies.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 3.0.0 | Germline, TSG | hotspot, missense, truncating, disruption, deletion, germline |
-| `paediatric` | ITCC_PEAD 1.0.0 | Germline, TSG | germline |
-
-AIP appears in no other Hartwig version and not in TSO500_AS 2.3.0, so 3.0.0 is where it entered the adult solid panel. The ITCC paediatric panel is the more conservative of the two: germline reporting only, with `ANY` thresholds, and no somatic flags.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 3 entries, best 3 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | listed | — | ClinVar pathogenic: 48 locus/loci (p.A2fs, p.Q14, p.R22, p.G23_E24, ...) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO/TSG | Gene Type: ONCOGENE_AND_TSG |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | listed | — | listed, no role assigned (on the germline panel's source list) |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -37,7 +49,7 @@ ClinGen has published no gene-disease validity curation for AIP: the page states
 
 ### germline — supporting (high)
 
-Flags: `reportGermlineVariant`, `reportGermlineHotspot`, `reportGermlineDisruption`, `reportGermlineDeletion`, `reportGermlineAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -51,11 +63,11 @@ Flags: `reportGermlineVariant`, `reportGermlineHotspot`, `reportGermlineDisrupti
 
 - None found for the germline claim itself. Prevalence in unselected sporadic series is low (see *missense* below), which bears on yield rather than on validity.
 
-The germline flag is the best-supported claim either panel makes about this gene, in both the adult and the paediatric group. Note that `reportGermlineDeletion=WILDTYPE_LOST` in Hartwig 3.0.0 is consistent with two-hit tumour suppressor behaviour, and that large AIP deletions and duplications are real enough to have been screened for explicitly [PMID:22319033](https://pubmed.ncbi.nlm.nih.gov/22319033/).
+Germline reporting is the best-supported claim about this gene, in both the adult and the paediatric group. Note that requiring the wild-type allele to be lost before a germline deletion is reported is consistent with two-hit tumour suppressor behaviour, and that large AIP deletions and duplications are real enough to have been screened for explicitly [PMID:22319033](https://pubmed.ncbi.nlm.nih.gov/22319033/).
 
 ### deletion — supporting (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -70,7 +82,7 @@ Moderate rather than high because the evidence comes from one benign tumour type
 
 ### missense — mixed (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -86,7 +98,7 @@ Mixed, and the split is not about whether AIP missense variants matter but about
 
 ### truncating — mixed (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -101,7 +113,7 @@ Truncating is unambiguously the right variant class for this gene: the pathogeni
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -115,7 +127,7 @@ No AIP somatic hotspot has been described in the literature. Pathogenic AIP vari
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -131,7 +143,7 @@ The nearest published relative is the 11q13 translocation in hibernoma, but that
 
 Searched deliberately: PubMed for AIP with `passenger`, `artefact`, `artifact`, `reappraisal` and `revisited` in the title (no hits); AIP with `somatic`, `heterozygosity`, `tumour suppressor` and `tumor suppressor` in the title (three hits, all cited above); and AIP with `colorectal`, `lymphoma` and `expression` in the title, which surfaced the "double agent" argument for AIP.
 
-The genuine negative findings are two. First, the oncogene-direction reports summarised above, which are weak but real and which explain why a curated database disagrees with the panels. Second — and more directly relevant to what these panels do — the finding that somatic AIP inactivation is essentially absent even in pituitary adenoma: no biallelic AIP defects were detected in 766 unselected sporadic pituitary adenomas of all histotypes [PMID:26792934](https://pubmed.ncbi.nlm.nih.gov/26792934/), and the rate of germline AIP mutations in apparently sporadic adenomas before age 40 is low [PMID:25184284](https://pubmed.ncbi.nlm.nih.gov/25184284/). AIP earns its place on a panel as a germline predisposition gene. The somatic flags in Hartwig_AS 3.0.0 are not supported by anything this review could find, with the single exception of deletion in hibernoma.
+The genuine negative findings are two. First, the oncogene-direction reports summarised above, which are weak but real and which explain why curated sources disagree. Second — and more directly relevant to reporting — the finding that somatic AIP inactivation is essentially absent even in pituitary adenoma: no biallelic AIP defects were detected in 766 unselected sporadic pituitary adenomas of all histotypes [PMID:26792934](https://pubmed.ncbi.nlm.nih.gov/26792934/), and the rate of germline AIP mutations in apparently sporadic adenomas before age 40 is low [PMID:25184284](https://pubmed.ncbi.nlm.nih.gov/25184284/). AIP earns its place as a germline predisposition gene. Somatic reporting is not supported by anything this review could find, with the single exception of deletion in hibernoma.
 
 No publication arguing that AIP is not a cancer gene was found; the germline evidence is not seriously disputed by anyone.
 
@@ -176,7 +188,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-02",
   "verdict": "established",
-  "summary": "AIP is an established germline tumour suppressor: heterozygous loss-of-function variants cause pituitary adenoma predisposition, replicated across independent cohorts and presenting in childhood or early adulthood. The somatic flags Hartwig_AS 3.0.0 adds are far less supported — somatic AIP deletion is documented only in hibernoma, no somatic hotspot exists, and 766 sporadic pituitary adenomas showed no biallelic AIP defects.",
+  "summary": "AIP is an established germline tumour suppressor: heterozygous loss-of-function variants cause pituitary adenoma predisposition, replicated across independent cohorts and presenting in childhood or early adulthood. Somatic reporting is far less supported — somatic AIP deletion is documented only in hibernoma, no somatic hotspot exists, and 766 sporadic pituitary adenomas showed no biallelic AIP defects.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -221,13 +233,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "germline",
-      "panel_columns": [
-        "reportGermlineVariant",
-        "reportGermlineHotspot",
-        "reportGermlineDisruption",
-        "reportGermlineDeletion",
-        "reportGermlineAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -242,13 +247,10 @@ Citation metadata from PubMed.
         "PMID:19684062"
       ],
       "refuting": [],
-      "note": "The best-supported claim either panel makes about this gene, in both groups. reportGermlineDeletion=WILDTYPE_LOST matches two-hit tumour suppressor behaviour, and large AIP deletions and duplications are real enough to have been screened for explicitly. reportGermlineAmplification=TRUE is the exception and has no published basis."
+      "note": "The best-supported claim about this gene, in both groups. Requiring the wild-type allele to be lost before a germline deletion is reported matches two-hit tumour suppressor behaviour, and large AIP deletions and duplications are real enough to have been screened for explicitly. Germline amplification is the exception and has no published basis."
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -263,10 +265,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -283,9 +281,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -303,9 +298,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -317,9 +309,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -330,133 +319,136 @@ Citation metadata from PubMed.
       "note": "The nearest published relative is the 11q13 translocation in hibernoma, but that work frames the event as deletion of AIP and MEN1 rather than breakpoint disruption of the AIP gene body. No study of intragenic structural disruption of AIP in tumours was found."
     }
   ],
-  "panel_claims": {
-    "gene": "AIP",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          },
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "VARIANT_NOT_LOST",
-              "reportGermlineHotspot": "VARIANT_NOT_LOST",
-              "reportGermlineDisruption": "VARIANT_NOT_LOST",
-              "reportGermlineDeletion": "WILDTYPE_LOST",
-              "reportGermlineAmplification": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "ANY",
-              "reportGermlineHotspot": "ANY",
-              "reportGermlineDisruption": "ANY",
-              "reportGermlineDeletion": "ANY"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion",
-          "germline"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          "germline"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 3 entries, best 3 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "ClinVar pathogenic: 48 locus/loci (p.A2fs, p.Q14, p.R22, p.G23_E24, ...)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Gene Type: ONCOGENE_AND_TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned (on the germline panel's source list)",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:16728643",

@@ -1,19 +1,31 @@
 # KNSTRN — evidence as a cancer driver
 
-KNSTRN encodes the kinetochore-localised astrin/SPAG5-binding protein, a mitotic spindle component. It carries a genuine, functionally validated, recurrent somatic hotspot — but in one place only: ultraviolet-exposed keratinocyte skin. The Stanford group found p.Ser24Phe at a UV signature hotspot in 19% of cutaneous squamous cell carcinomas, showed it disrupts chromatid cohesion, correlates with aneuploidy, and enhances tumorigenesis in vivo. Four Hartwig adult solid panels and the ITCC paediatric panel flag KNSTRN hotspot and missense pan-solid. A targeted screen of other solid tumours and leukaemias for that same mutation found none, and the authors titled the paper accordingly. The flags overreach the setting the evidence covers. Separately, `reportHighExpression` on Hartwig_AS 3.0.0 rests on a different and much weaker literature — a stack of TCGA-mining prognostic papers — which is real but is not the hotspot evidence and should not inherit its confidence.
+KNSTRN encodes the kinetochore-localised astrin/SPAG5-binding protein, a mitotic spindle component. It carries a genuine, functionally validated, recurrent somatic hotspot — but in one place only: ultraviolet-exposed keratinocyte skin. The Stanford group found p.Ser24Phe at a UV signature hotspot in 19% of cutaneous squamous cell carcinomas, showed it disrupts chromatid cohesion, correlates with aneuploidy, and enhances tumorigenesis in vivo. KNSTRN hotspot and missense are reported pan-solid in both adult and paediatric settings. A targeted screen of other solid tumours and leukaemias for that same mutation found none, and the authors titled the paper accordingly. The flags overreach the setting the evidence covers. Separately, `expression` in the latest adult solid revision rests on a different and much weaker literature — a stack of TCGA-mining prognostic papers — which is real but is not the hotspot evidence and should not inherit its confidence.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-03 · **Panels listing it:** 5
+**Verdict:** `likely` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds KNSTRN in two groups, both calling it ONCO, with the paediatric panel adding disruption and deletion.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | hotspot, missense, amplification, expression (3.0.0 only) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification, deletion |
-
-KNSTRN is absent from Hartwig_AS 5.34 and from TSO500_AS 2.3.0 — it was dropped between 3.0.0 and 5.34. Nothing in the literature reviewed here argues it should come back pan-solid in that form.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 2 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 3 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| CACAO hotspots | listed | — | cancerhotspots v2: codon V12 q=2.11e-05; codon C22 q=0.045; codon S24 q=1.47e-10; codon P28 q=0.0152 |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | — | Gene Type: INSUFFICIENT_EVIDENCE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -37,7 +49,7 @@ No paediatric cohort reporting KNSTRN as a driver was found. Cutaneous SCC and a
 
 ### hotspot — mixed (high)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -53,7 +65,7 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
 
 ### missense — mixed (high)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -63,11 +75,11 @@ Flags: `reportMissense` · Groups: adult_solid, paediatric
 
 - Absent in other solid tumours and leukaemias — [PMID:26433880](https://pubmed.ncbi.nlm.nih.gov/26433880/)
 
-`reportMissense` is broader than `reportSomaticHotspot` and so overreaches further: the evidence is for two specific residues in one tissue, not for missense variants in KNSTRN generally. Note also that one of those residues was detected in 2/29 normal skin samples, so a KNSTRN missense call outside a cSCC context is as likely to be clonal field mutation as a driver.
+`missense` is broader than `hotspot` and so overreaches further: the evidence is for two specific residues in one tissue, not for missense variants in KNSTRN generally. Note also that one of those residues was detected in 2/29 normal skin samples, so a KNSTRN missense call outside a cSCC context is as likely to be clonal field mutation as a driver.
 
 ### amplification — supporting (low)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -82,7 +94,7 @@ Two reports, both candidate-level, both in cutaneous or mucosal melanocytic/derm
 
 ### expression — supporting (low)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -101,7 +113,7 @@ This is a large and consistent body of work and it is still only `low` confidenc
 
 ### disruption — untested (moderate)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -111,7 +123,7 @@ No cancer cohort reporting recurrent structural disruption of KNSTRN was found. 
 
 ### deletion — untested (moderate)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -161,8 +173,8 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     "KINASTRIN"
   ],
   "generated": "2026-12-03",
-  "verdict": "likely",
-  "summary": "KNSTRN carries a genuine, functionally validated recurrent UV-signature hotspot (p.Ser24Phe, p.Ala40Glu) in cutaneous squamous cell carcinoma and its precursor lesions, but a screen of other solid tumours and leukaemias specifically reported that mutation absent — so the pan-solid hotspot and missense flags overreach the setting the evidence covers. The separate reportHighExpression claim rests on a much weaker body of TCGA-correlation work for what is, mechanistically, a proliferation gene.",
+  "verdict": "established",
+  "summary": "KNSTRN carries a genuine, functionally validated recurrent UV-signature hotspot (p.Ser24Phe, p.Ala40Glu) in cutaneous squamous cell carcinoma and its precursor lesions, but a screen of other solid tumours and leukaemias specifically reported that mutation absent — so the pan-solid hotspot and missense flags overreach the setting the evidence covers. The separate expression claim rests on a much weaker body of TCGA-correlation work for what is, mechanistically, a proliferation gene.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -204,9 +216,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -225,9 +234,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -241,13 +247,10 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
       "refuting": [
         "PMID:26433880"
       ],
-      "note": "The driver events in cutaneous SCC are missense substitutions, so the flag is supported there, but reportMissense is broader than the evidence: what is established concerns two specific residues in one tissue. It overreaches further than the hotspot flag does, and one of those residues was detected in 6.9% of histologically normal skin samples, so a KNSTRN missense call outside a cutaneous context may reflect clonal field mutation rather than a driver."
+      "note": "The driver events in cutaneous SCC are missense substitutions, so the flag is supported there, but missense is broader than the evidence: what is established concerns two specific residues in one tissue. It overreaches further than the hotspot flag does, and one of those residues was detected in 6.9% of histologically normal skin samples, so a KNSTRN missense call outside a cutaneous context may reflect clonal field mutation rather than a driver."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -263,9 +266,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -286,9 +286,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -300,9 +297,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -310,251 +304,139 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "No cohort reporting recurrent KNSTRN deletion in cancer was found. A deletion flag is hard to reconcile with likelihoodType=ONCO on the same panel row that also sets reportAmplification, and the only published human consequence of complete KNSTRN loss is a non-malignant immunodeficiency and developmental syndrome."
+      "note": "No cohort reporting recurrent KNSTRN deletion in cancer was found. A deletion flag is hard to reconcile with likelihoodType=ONCO on the same panel row that also sets amplification, and the only published human consequence of complete KNSTRN loss is a non-malignant immunodeficiency and developmental syndrome."
     }
   ],
-  "panel_claims": {
-    "gene": "KNSTRN",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification",
-          "expression"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 2 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 3 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "cancerhotspots v2: codon V12 q=2.11e-05; codon C22 q=0.045; codon S24 q=1.47e-10; codon P28 q=0.0152",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "the two Census mirrors disagree: absent from the OncoKB CGC v99 column, present in the ICGC Census export -- neither settles it, so open the Census entry",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "",
+      "detail": "Gene Type: INSUFFICIENT_EVIDENCE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:25194279",

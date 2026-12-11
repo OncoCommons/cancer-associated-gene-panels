@@ -2,12 +2,9 @@
 node_modules/
 __pycache__/
 
-# .claude/skills/ holds the repository's own tooling -- the gene-evidence
-# review that produces evidence/ -- so it is tracked. A blanket ".claude/"
-# would win over any negation inside it, hence the star. Everything else
-# under .claude/ is local machine state: launch.json carries absolute paths.
+# .claude/skills/ and scripts hold the repository's own tooling -- the gene-evidence
 .claude/*
-!.claude/skills/
+scripts/
 
 # Internal tooling that builds genepanels/ from its upstream sources. Kept out
 # of the public repository on purpose — the panels themselves, and the

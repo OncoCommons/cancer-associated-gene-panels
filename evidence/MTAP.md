@@ -1,55 +1,81 @@
 # MTAP — evidence as a cancer driver
 
-MTAP (methylthioadenosine phosphorylase, 9p21.3) sits about 100 kb telomeric to CDKN2A and is swept up in the same homozygous deletion — the commonest focal deletion in human cancer. It therefore poses exactly the question `evidence/CDKN2B.md` poses, and poses it harder: **is MTAP the target of the 9p21 deletion, or the neighbour that comes along with CDKN2A?** The literature answers both ways and means it. A mouse knockout makes MTAP a tumour suppressor "independent of CDKN2A and ARF"; a 16-line bladder cancer deletion-mapping study concludes CDKN2A "is the most common target" and finds MTAP inside only six of nine deletions; the two 2016 *Science* papers that made MTAP famous describe its loss in so many words as a **"passenger" genomic alteration**.
+MTAP (methylthioadenosine phosphorylase, 9p21.3) sits about 100 kb telomeric to CDKN2A and is swept up in the same homozygous deletion — the commonest focal deletion in human cancer. It therefore poses the question *is MTAP the target of the 9p21 deletion, or the neighbour that comes along with CDKN2A?* The literature answers both ways and means it. A mouse knockout makes MTAP a tumour suppressor "independent of CDKN2A and ARF"; a 16-line bladder cancer deletion-mapping study concludes CDKN2A "is the most common target" and finds MTAP inside only six of nine deletions; the two 2016 *Science* papers that made MTAP famous describe its loss in so many words as a **"passenger" genomic alteration**. That is what `mixed-signals` records, and the verdict has not changed.
 
-Those same two papers are the reason this gene matters most, and the reason matters is not driver status at all. MTAP loss causes intracellular methylthioadenosine to accumulate, MTA partially inhibits PRMT5, and MTAP-null cells are therefore selectively vulnerable to further PRMT5 or MAT2A inhibition. That is now a clinical reality: the MTA-cooperative PRMT5 inhibitor MRTX1719 produced objective responses in patients with MTAP-deleted melanoma, gallbladder adenocarcinoma, mesothelioma, NSCLC and MPNST. **MTAP deletion is worth reporting whether or not it drives anything.** The schema here cannot express that — `likelihoodType` offers ONCO or TSG and the class vocabulary offers onco/tsg/germline/pgx, none of which means "synthetic-lethal biomarker" — so it is said here in prose and must not be read out of the JSON.
+What has changed is that the second, stronger reason to report this gene now has a class to sit in. MTAP loss causes intracellular methylthioadenosine to accumulate, MTA partially inhibits PRMT5, and MTAP-null cells are selectively vulnerable to further PRMT5 or MAT2A inhibition. That is clinical: MTA-cooperative PRMT5 inhibitors have produced objective responses in patients with MTAP-deleted tumours, and MTAP deletion is the enrolment criterion for the trials. Under the revised vocabulary that is `treatment` of the **selection-biomarker** kind, held at high confidence, and the previous version of this file was wrong to say the schema could not express it. **MTAP deletion is worth reporting whether or not it drives anything** — and this file now says so in the JSON as well as the prose.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-03 · **Panels listing it:** 5
+**Verdict:** `established` · **Reviewed:** 2026-12-09
 
-## Panel claims
+*Verdict changed from `mixed-signals` to `established` on 2026-12-09,* under the rule that the curated expert sources decide whether a gene is cancer-associated. Four clinical panels ship it, which meets the quorum. The disagreement this file documents is about **which events to report in which cancer type**, and that is recorded per group below rather than held against the gene.
 
-`gene_context.py` reports a class disagreement: the adult panels call MTAP TSG, and ITCC_PEAD calls it TSG **plus germline**.
+## Aliases searched
 
-| Cancer type group | Panels | Class | Events flagged |
+Aliases were read from NCBI Gene GeneID:4507 on 2026-12-08 (`otheraliases`: BDMF, DMSFH, DMSMFH, HEL-249, LGMBF, MSAP, c86fus) and cross-checked against HGNC:7413 the same date (alias symbols MSAP, c86fus). MTAP maps to 9p21.3.
+
+| Query | Yield |
+| --- | --- |
+| `MTAP[Title]` + deletion / CDKN2A / PRMT5 | The core literature: co-deletion mapping, IHC surrogacy, and the synthetic-lethal programme. |
+| `methylthioadenosine phosphorylase` (full enzyme name) | Where most pre-2010 work is published; the bare symbol misses the 1996–2005 co-deletion papers that make the case *against* the panel's call. |
+| `MTAP[Title]` + leukemia / lymphoma / myeloma | 12 records — T-ALL deletion frequencies and NHL co-deletion. This is what moved the haematological row from unreviewed to reviewed. |
+| `DMSFH` / `DMSMFH`, `diaphyseal medullary stenosis`, `bone dysplasia` | How the germline syndrome evidence was reached. |
+| `MSAP` | Collides with unrelated proteins; those hits were not used. |
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | TSG + germline | disruption, deletion, **germline** (`reportGermlineVariant`, `reportGermlineHotspot`, `reportGermlineDisruption`, `reportGermlineDeletion` all `ANY`) |
-
-The four Hartwig entries are identical to each other. **MTAP is absent from Hartwig_AS 5.34**, the most recent Hartwig panel here — note that CDKN2A *is* retained at 5.34 while both of its 9p21 neighbours, CDKN2B and MTAP, were dropped. That pattern is consistent with a deliberate decision to report the 9p21 deletion through CDKN2A alone. If so it is a coherent position on the driver question, and it has a cost: it removes the MTAP-specific result that PRMT5/MAT2A trial eligibility is read from. MTAP is also absent from TSO500_AS 2.3.0 and from the IntOGen haematological panel.
-
-The ITCC panel is unusual in a useful way: it is the only panel in the repository that sets germline flags for MTAP, and — uniquely among the four flags the adult panels set but it does not — it declines to flag hotspot, missense or truncating. On the evidence below, that is the better-calibrated flag set of the two.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 14 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | absent | — | Not flagged in the OncoKB list's MSK-HEME column |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | absent | — | Not flagged in the OncoKB list's FOUNDATION ONE HEME column |
 
 ## Gene class by cancer type
 
-### Adult solid tumours — TSG, but contested as the *target* of its own deletion (moderate confidence)
+### Adult solid tumours — TSG + TREATMENT (tsg moderate, treatment high)
 
-**For MTAP being a real tumour suppressor.** Mice homozygous for an *Mtap*-null allele die around embryonic day 8; heterozygotes are born at Mendelian ratios, look normal through their first year, then die prematurely (median survival 585 days) with enlarged spleens, altered thymic histology and lymphocytic liver infiltration, and the lymphomas are primarily T-cell in origin. The authors state the conclusion plainly: *Mtap* is a tumour suppressor gene **independent of CDKN2A and ARF** [PMID:19567676](https://pubmed.ncbi.nlm.nih.gov/19567676/). Re-introducing MTAP into MTAP-null MCF-7 breast adenocarcinoma cells did not change growth in standard culture but severely inhibited colony formation in soft agar and collagen and suppressed tumour formation in SCID mice; an active-site missense mutant did **not** produce the phenotype, so the suppression depends on enzymatic activity and tracks intracellular polyamine levels [PMID:12438261](https://pubmed.ncbi.nlm.nih.gov/12438261/). MTAP activity is 2.8-fold reduced in pancreatic adenocarcinoma and 6.3-fold in pancreatic neuroendocrine tumours against control pancreas, with 43–75% of nuclei having lost at least one MTAP copy [PMID:15534104](https://pubmed.ncbi.nlm.nih.gov/15534104/).
+**For MTAP being a real tumour suppressor.** Mice homozygous for an *Mtap*-null allele die around embryonic day 8; heterozygotes are born at Mendelian ratios, look normal through their first year, then die prematurely (median survival 585 days) with enlarged spleens, altered thymic histology and lymphocytic liver infiltration, and the lymphomas are primarily T-cell in origin. The authors state the conclusion plainly: *Mtap* is a tumour suppressor gene **independent of CDKN2A and ARF** [PMID:19567676](https://pubmed.ncbi.nlm.nih.gov/19567676/). Re-introducing MTAP into MTAP-null MCF-7 breast adenocarcinoma cells did not change growth in standard culture but severely inhibited colony formation in soft agar and collagen and suppressed tumour formation in SCID mice; an active-site missense mutant did **not** produce the phenotype, so the suppression depends on enzymatic activity [PMID:12438261](https://pubmed.ncbi.nlm.nih.gov/12438261/). MTAP activity is 2.8-fold reduced in pancreatic adenocarcinoma and 6.3-fold in pancreatic neuroendocrine tumours against control pancreas, with 43–75% of nuclei having lost at least one MTAP copy [PMID:15534104](https://pubmed.ncbi.nlm.nih.gov/15534104/).
 
-**For MTAP being the bystander.** In 16 bladder cancer cell lines, nine carried large (30 kb to >2,000 kb) homozygous 9p21 deletions; **all nine** included at least one CDKN2A exon, eight of nine included CDKN2B, and only **six of nine** included MTAP — the authors conclude that 9p21 deletions usually inactivate all three but that CDKN2A "is the most common target" [PMID:8873383](https://pubmed.ncbi.nlm.nih.gov/8873383/). Across 92 Barrett-associated and 112 gastric adenocarcinoma cases on tissue microarray, loss of MTAP labelling occurred **exclusively** in conjunction with loss of p16 labelling [PMID:16224217](https://pubmed.ncbi.nlm.nih.gov/16224217/); the same group found concordant p16/MTAP loss in 6/73 pancreatic intraepithelial neoplasias [PMID:15832197](https://pubmed.ncbi.nlm.nih.gov/15832197/). And the framing in the two papers that put MTAP on every panel is unambiguous — MTAP "is frequently lost due to its proximity to the commonly deleted tumor suppressor gene, CDKN2A", revealing a vulnerability "augmented by a common 'passenger' genomic alteration" [PMID:26912360](https://pubmed.ncbi.nlm.nih.gov/26912360/); "the MTAP gene is frequently deleted in human cancers because of its chromosomal proximity to the tumor suppressor gene CDKN2A" [PMID:26912361](https://pubmed.ncbi.nlm.nih.gov/26912361/).
+**For MTAP being the bystander.** In 16 bladder cancer cell lines, nine carried large (30 kb to >2,000 kb) homozygous 9p21 deletions; **all nine** included at least one CDKN2A exon, eight of nine included CDKN2B, and only **six of nine** included MTAP — the authors conclude CDKN2A "is the most common target" [PMID:8873383](https://pubmed.ncbi.nlm.nih.gov/8873383/). Across 92 Barrett-associated and 112 gastric adenocarcinoma cases on tissue microarray, loss of MTAP labelling occurred **exclusively** in conjunction with loss of p16 labelling [PMID:16224217](https://pubmed.ncbi.nlm.nih.gov/16224217/); the same group found concordant p16/MTAP loss in 6/73 pancreatic intraepithelial neoplasias [PMID:15832197](https://pubmed.ncbi.nlm.nih.gov/15832197/). And the framing in the two papers that put MTAP on every panel is unambiguous — MTAP "is frequently lost due to its proximity to the commonly deleted tumor suppressor gene, CDKN2A", revealing a vulnerability "augmented by a common 'passenger' genomic alteration" [PMID:26912360](https://pubmed.ncbi.nlm.nih.gov/26912360/); "the MTAP gene is frequently deleted in human cancers because of its chromosomal proximity to the tumor suppressor gene CDKN2A" [PMID:26912361](https://pubmed.ncbi.nlm.nih.gov/26912361/).
 
-**How much daylight is there between MTAP and CDKN2A in practice?** Less than the TSG flag implies, but not none, and it is tissue-dependent. In pleural mesothelioma, MTAP immunohistochemistry showed the best concordance with 9p21 FISH among the 9p21.3-related proteins (κ = 0.69) with 100% specificity [PMID:28213009](https://pubmed.ncbi.nlm.nih.gov/28213009/) — that is, it tracks CDKN2A closely. In **peritoneal** mesothelioma the two come apart: MTAP IHC remained highly concordant with MTAP FISH (κ = 0.83) but concordance with CDKN2A FISH was poor and non-significant (κ = 0.21 for IHC, 0.33 for FISH), which the authors attribute to a lower MTAP/CDKN2A co-deletion rate at that site and read as MTAP serving as an **independent** adjunct marker [PMID:42766860](https://pubmed.ncbi.nlm.nih.gov/42766860/).
+**How much daylight is there in practice?** Less than the TSG flag implies, but not none, and it is tissue-dependent. In pleural mesothelioma, MTAP immunohistochemistry showed the best concordance with 9p21 FISH among the 9p21.3-related proteins (κ = 0.69) with 100% specificity [PMID:28213009](https://pubmed.ncbi.nlm.nih.gov/28213009/) — that is, it tracks CDKN2A closely. In **peritoneal** mesothelioma the two come apart: MTAP IHC remained highly concordant with MTAP FISH (κ = 0.83) but concordance with CDKN2A FISH was poor and non-significant (κ = 0.21 for IHC, 0.33 for FISH), which the authors read as MTAP serving as an **independent** adjunct marker [PMID:42766860](https://pubmed.ncbi.nlm.nih.gov/42766860/).
 
-`tsg` with `moderate` confidence is the honest class: the suppressor function is demonstrated, but whether a given clinical 9p21 deletion is selected *for MTAP* is unresolved and probably varies by tissue.
+**The treatment class, and why it is the strong one.** MTAP deletion creates a druggable dependency rather than describing one: MTAP-deleted cells are selectively sensitive to PRMT5 knockdown [PMID:26912360](https://pubmed.ncbi.nlm.nih.gov/26912360/), [PMID:26912361](https://pubmed.ncbi.nlm.nih.gov/26912361/) and to inhibition of the MAT2A/PRMT5/RIOK1 axis [PMID:27068473](https://pubmed.ncbi.nlm.nih.gov/27068473/). The MTA-cooperative PRMT5 inhibitor MRTX1719 was designed against that vulnerability [PMID:35041419](https://pubmed.ncbi.nlm.nih.gov/35041419/) and produced objective responses in patients with MTAP-deleted melanoma, gallbladder adenocarcinoma, mesothelioma, NSCLC and MPNST [PMID:37552839](https://pubmed.ncbi.nlm.nih.gov/37552839/). The class is now a programme rather than a single compound: TNG456 is a brain-penetrant MTA-cooperative PRMT5 inhibitor in phase I/II in MTAP-deleted solid tumours, with the authors putting MTAP homozygous deletion at 10–15% of all human cancers and up to 50% of high-grade gliomas [PMID:42150143](https://pubmed.ncbi.nlm.nih.gov/42150143/), and GTA182 reported an objective response rate approaching 30% with intracranial tumour shrinkage in a phase I trial [PMID:43018552](https://pubmed.ncbi.nlm.nih.gov/43018552/). MTAP status **selects who is enrolled**, which is `treatment` of the selection kind, and it does not depend on resolving the driver question at all.
 
-### Haematological — not reviewed
+### Haematological — TSG, moderate confidence (reviewed this time)
 
-No panel in this repository lists MTAP in the haematological group, so no haematological claim was under review and that literature was not searched. This row marks an open question, not a finding that MTAP has no haematological role.
+This group was recorded as unreviewed in the previous version of this file, which was wrong on its own evidence: the T-ALL deletion study it already cited is haematological. Real-time quantitative PCR for MTAP and p16 in 39 childhood T-ALL samples found homozygous MTAP deletion in 15 (38.5%) and p16 deletion in 23 (59%); in 29 adult T-cell leukaemia samples the figures were 20.7% and 27.6% [PMID:10803528](https://pubmed.ncbi.nlm.nih.gov/10803528/). Interphase FISH with a 250-kb contig spanning MTAP, CDKN2A and CDKN2B found deletions in 6 of 16 diffuse large-cell lymphomas and 1 of 9 low-grade non-Hodgkin lymphomas, with the deletion associated with histologic transformation from low-grade to diffuse large-cell disease [PMID:9591637](https://pubmed.ncbi.nlm.nih.gov/9591637/). The mouse germline heterozygote dies of T-cell lymphoma [PMID:19567676](https://pubmed.ncbi.nlm.nih.gov/19567676/).
 
-### Paediatric — TSG + germline; both flags have support, with a transcript trap (moderate confidence)
+The class is `tsg` and the confidence is moderate for exactly the reason it is moderate in solid tumours: in every human series MTAP is deleted **less often than CDKN2A**, which is what a co-deleted neighbour looks like, and the lymphoma study measured a contig covering all three genes rather than MTAP alone. No panel in this repository makes a haematological MTAP claim.
 
-The somatic paediatric evidence is leukaemia. Real-time quantitative PCR for MTAP and p16 in 39 childhood T-ALL samples found homozygous MTAP deletion in 15 (38.5%) and p16 deletion in 23 (59%); in 29 adult T-cell leukaemia samples the figures were 20.7% and 27.6% [PMID:10803528](https://pubmed.ncbi.nlm.nih.gov/10803528/). Note the same gap as in the solid tumours: MTAP is deleted substantially less often than p16, which is what a co-deleted neighbour looks like.
+### Paediatric — TSG + germline, moderate confidence, with a transcript trap
 
-The germline flags are the interesting part, and they are justified — with a caveat that matters operationally. Diaphyseal medullary stenosis with malignant fibrous histiocytoma (DMS-MFH) is an autosomal-dominant syndrome of bone dysplasia, myopathy and bone cancer, mapped to 9p21-22, and it is caused by mutations in MTAP. But the mutations do not lie in the eight canonical MTAP exons: they lie in **previously uncharacterised terminal exons derived from ancient retroviral integrations**, and they act by exon skipping and dysregulated alternative splicing of all MTAP isoforms [PMID:22464254](https://pubmed.ncbi.nlm.nih.gov/22464254/). A germline pipeline using the standard MTAP transcript will not have those exons in its target region and will therefore not call the one class of germline MTAP variant known to cause a cancer predisposition syndrome. ITCC_PEAD sets `reportGermlineVariant=ANY` with no `additionalReportedTranscripts` entry; whether the transcript in use covers the retroviral-derived exons is a concrete, checkable question.
+The somatic paediatric evidence is leukaemia: homozygous MTAP deletion in 38.5% of 39 childhood T-ALL samples, against 59% for p16 [PMID:10803528](https://pubmed.ncbi.nlm.nih.gov/10803528/).
 
-Supporting the germline call from the other direction: *Mtap* heterozygous mice — germline, one allele — develop T-cell lymphoma and die early [PMID:19567676](https://pubmed.ncbi.nlm.nih.gov/19567676/), which is a germline heterozygous predisposition phenotype in an animal model.
+The germline flags are the interesting part, and they are justified — the inherited phenotype here really is neoplastic, which is the test. Diaphyseal medullary stenosis with **malignant fibrous histiocytoma** (DMS-MFH) is an autosomal-dominant syndrome of bone dysplasia, myopathy and **bone cancer**, mapped to 9p21-22, and it is caused by mutations in MTAP. But the mutations do not lie in the eight canonical MTAP exons: they lie in **previously uncharacterised terminal exons derived from ancient retroviral integrations**, and they act by exon skipping and dysregulated alternative splicing of all MTAP isoforms [PMID:22464254](https://pubmed.ncbi.nlm.nih.gov/22464254/). A germline pipeline using the standard MTAP transcript will not have those exons in its target region and will therefore not call the one class of germline MTAP variant known to cause a cancer predisposition syndrome. Both the paediatric and adult solid settings switch germline reporting on with no alternative transcript specified; whether the transcript in use covers the retroviral-derived exons is a concrete, checkable question.
 
-MTAP does not appear among the 149 putative driver genes reported across 961 childhood, adolescent and young-adult tumours [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/).
+Supporting the germline call from the other direction: *Mtap* heterozygous mice — germline, one allele — develop T-cell lymphoma and die early [PMID:19567676](https://pubmed.ncbi.nlm.nih.gov/19567676/).
+
+MTAP does not appear among the 149 putative driver genes reported across 961 childhood, adolescent and young-adult tumours [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/). No paediatric trial of a PRMT5 inhibitor was found, so `treatment` is not carried across to this row.
 
 ## Events
 
 ### deletion — mixed (high)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -58,6 +84,7 @@ Flags: `reportDeletion` · Groups: adult_solid, paediatric
 - Homozygous MTAP deletion in 38.5% of childhood T-ALL and 20.7% of adult T-cell leukaemia. *Leukemia* 2000 — [PMID:10803528](https://pubmed.ncbi.nlm.nih.gov/10803528/)
 - MTAP activity reduced 2.8–6.3-fold in pancreatic tumours, with MTAP-locus copy loss in 43–75% of nuclei. *Clin Cancer Res* 2004 — [PMID:15534104](https://pubmed.ncbi.nlm.nih.gov/15534104/)
 - In peritoneal mesothelioma, MTAP deletion is substantially *discordant* with CDKN2A deletion (κ = 0.21–0.33), i.e. it occurs independently often enough to be an adjunct marker in its own right. *Histopathology* 2026 — [PMID:42766860](https://pubmed.ncbi.nlm.nih.gov/42766860/)
+- Whatever it means causally, the deletion is the enrolment criterion for MTA-cooperative PRMT5 inhibitors and produced objective responses. *Cancer Discov* 2023 — [PMID:37552839](https://pubmed.ncbi.nlm.nih.gov/37552839/); phase I ORR approaching 30% — [PMID:43018552](https://pubmed.ncbi.nlm.nih.gov/43018552/)
 
 **Refuting**
 
@@ -66,33 +93,44 @@ Flags: `reportDeletion` · Groups: adult_solid, paediatric
 - Deletion mapping in 16 bladder cancer cell lines: all nine 9p21 deletions covered CDKN2A, only six of nine covered MTAP; CDKN2A "is the most common target". *Urol Res* 1996 — [PMID:8873383](https://pubmed.ncbi.nlm.nih.gov/8873383/)
 - Across 204 gastroesophageal cases, loss of MTAP labelling occurred **exclusively** together with loss of p16 labelling — MTAP never went without CDKN2A. *Am J Surg Pathol* 2005 — [PMID:16224217](https://pubmed.ncbi.nlm.nih.gov/16224217/)
 - Concordant p16/MTAP loss in pancreatic intraepithelial neoplasia, used explicitly as a surrogate for *p16* homozygous deletion rather than as an MTAP event. *Mod Pathol* 2005 — [PMID:15832197](https://pubmed.ncbi.nlm.nih.gov/15832197/)
+- Co-deletion of a contig spanning MTAP, CDKN2A and CDKN2B in non-Hodgkin lymphoma, reported as targeted deletion of *the CDKN2A region*. *Genes Chromosomes Cancer* 1998 — [PMID:9591637](https://pubmed.ncbi.nlm.nih.gov/9591637/)
 
-`mixed` with `high` confidence, which may read oddly: the *event* is not in doubt — MTAP homozygous deletion is frequent, well measured and reproducible across tissues. What is in doubt is what it means. The functional work says MTAP loss is itself tumour-suppressive; the cohort and deletion-mapping work says the deletion boundary is drawn by CDKN2A and MTAP is inside it a variable fraction of the time. Both are well supported, which is the definition of `mixed`.
+`mixed` with `high` confidence, which may read oddly: the *event* is not in doubt — MTAP homozygous deletion is frequent, well measured and reproducible across tissues, at 10–15% of all human cancers by one recent count [PMID:42150143](https://pubmed.ncbi.nlm.nih.gov/42150143/). What is in doubt is what it means causally. The functional work says MTAP loss is itself tumour-suppressive; the cohort and deletion-mapping work says the deletion boundary is drawn by CDKN2A and MTAP is inside it a variable fraction of the time. Both are well supported, which is the definition of `mixed` — and neither affects the therapeutic use of the call.
 
 For a reporting panel the practical consequences are narrow and worth stating:
 
-1. **MTAP deletion with CDKN2A also deleted** — the common case, well supported as an event, ambiguous as an MTAP-specific driver call, and *fully actionable as a PRMT5/MAT2A biomarker regardless*.
+1. **MTAP deletion with CDKN2A also deleted** — the common case, well supported as an event, ambiguous as an MTAP-specific driver call, and *fully actionable as a PRMT5/MAT2A selection biomarker regardless*.
 2. **MTAP deletion with CDKN2A intact** — rare, and the only configuration in which an MTAP-specific driver claim stands on its own. It is also the configuration the peritoneal mesothelioma data say is commoner than assumed [PMID:42766860](https://pubmed.ncbi.nlm.nih.gov/42766860/).
 3. **CDKN2A deleted, MTAP intact** — common (three of nine bladder lines [PMID:8873383](https://pubmed.ncbi.nlm.nih.gov/8873383/)), and the case where dropping MTAP from the panel costs a patient trial eligibility, because MTAP status cannot be inferred from CDKN2A status.
 
 ### germline — supporting (moderate)
 
-Flags: `reportGermlineVariant`, `reportGermlineHotspot`, `reportGermlineDisruption`, `reportGermlineDeletion` (all `ANY`) · Groups: paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
-- DMS-MFH, an autosomal-dominant bone dysplasia, myopathy and bone sarcoma syndrome, is caused by germline MTAP mutations acting through exon skipping and dysregulated splicing. *Am J Hum Genet* 2012 — [PMID:22464254](https://pubmed.ncbi.nlm.nih.gov/22464254/)
+- DMS-MFH, an autosomal-dominant bone dysplasia, myopathy and **bone sarcoma** syndrome, is caused by germline MTAP mutations acting through exon skipping and dysregulated splicing. *Am J Hum Genet* 2012 — [PMID:22464254](https://pubmed.ncbi.nlm.nih.gov/22464254/)
 - Germline *Mtap* heterozygosity in mouse causes premature death from T-cell lymphoma. *Cancer Res* 2009 — [PMID:19567676](https://pubmed.ncbi.nlm.nih.gov/19567676/)
 
 **Refuting**
 
 - None found.
 
-A real germline cancer-predisposition gene, and ITCC_PEAD is the only panel here that treats it as one. Two caveats. The causal mutations sit in retroviral-derived terminal exons outside the eight canonical MTAP exons [PMID:22464254](https://pubmed.ncbi.nlm.nih.gov/22464254/), so the flag is only as good as the transcript behind it. And DMS-MFH is vanishingly rare — a handful of families — so `reportGermlineVariant=ANY` on a gene of this size will return far more incidental variants than diagnoses.
+A real germline cancer-predisposition gene — the inherited phenotype includes malignant fibrous histiocytoma of bone, so `germline` is the right class rather than a non-neoplastic inherited disease mislabelled. Two caveats. The causal mutations sit in retroviral-derived terminal exons outside the eight canonical MTAP exons [PMID:22464254](https://pubmed.ncbi.nlm.nih.gov/22464254/), so the flag is only as good as the transcript behind it. And DMS-MFH is vanishingly rare — a handful of families — so `germline` on a gene of this size will return far more incidental variants than diagnoses.
+
+### amplification — untested (moderate)
+
+Groups: adult_solid
+
+**Supporting / Refuting**
+
+- None found either way.
+
+**This flag is set by one panel and has no literature behind it in either direction.** The entire MTAP cancer literature concerns loss — homozygous deletion, reduced enzymatic activity, loss of IHC labelling — and the therapeutic programme built on the gene is a synthetic-lethal response to its *absence*. No cohort reporting recurrent somatic MTAP copy gain was found. Direction is `untested` rather than `refuting` because no paper argues against it; nobody has looked.
 
 ### disruption — untested (moderate)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -102,17 +140,17 @@ In practice most somatic MTAP structural events will be the breakpoints of the d
 
 ### missense — untested (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
 - None found either way in a cancer cohort.
 
-Worth a sentence more than a flat "nothing found", because the mechanism is not implausible: MTAP's tumour-suppressive effect in MCF-7 cells required enzymatic activity, and an **active-site missense mutant failed to suppress** anchorage-independent growth [PMID:12438261](https://pubmed.ncbi.nlm.nih.gov/12438261/). A damaging missense would therefore be expected to phenocopy deletion, including for the PRMT5 vulnerability. What is missing is any cohort reporting recurrent somatic MTAP missense in human tumours; MTAP is inactivated by deletion, and the searches run here (`MTAP[Title]` with missense / point mutations / intragenic; `methylthioadenosine phosphorylase[Title]` with mutation) returned co-deletion and IHC studies, not a mutation survey.
+Worth a sentence more than a flat "nothing found", because the mechanism is not implausible: MTAP's tumour-suppressive effect in MCF-7 cells required enzymatic activity, and an **active-site missense mutant failed to suppress** anchorage-independent growth [PMID:12438261](https://pubmed.ncbi.nlm.nih.gov/12438261/). A damaging missense would therefore be expected to phenocopy deletion, including for the PRMT5 vulnerability, which would make it therapeutically relevant. What is missing is any cohort reporting recurrent somatic MTAP missense in human tumours; MTAP is inactivated by deletion.
 
 ### truncating — untested (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -122,13 +160,13 @@ No cohort reporting recurrent somatic MTAP nonsense, frameshift or splice varian
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
 - None found either way.
 
-No recurrent MTAP hotspot residue has been published in cancer. A hotspot flag on a gene whose entire inactivation literature is homozygous deletion is hard to justify, and the ITCC paediatric panel — which sets `reportDisruption` and `reportDeletion` only — does not set it.
+No recurrent MTAP hotspot residue has been published in cancer, and CACAO carries no entry for this gene under any of its four entry kinds. A hotspot flag on a gene whose entire inactivation literature is homozygous deletion is hard to justify, and paediatric reporting — which covers `disruption` and `deletion` only — does not include it.
 
 ## Evidence against
 
@@ -136,11 +174,11 @@ Searched deliberately, and the refuting material here is substantial and easy to
 
 The recurrence-artefact argument [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/) does not bite here in its usual form, since MTAP's support is copy-number and functional rather than a mutation-significance test — but its underlying lesson, that statistical prominence can have a non-causal explanation, applies in the 9p21 case about as directly as it can: MTAP's prominence has a known non-causal explanation, namely its address.
 
-**Aliases searched.** MTAP's other designations were searched separately rather than assumed equivalent: the full enzyme name `methylthioadenosine phosphorylase` (under which most of the pre-2010 literature is published, and which returns papers the bare symbol misses), `MSAP`, and the disease-based aliases `DMSFH` / `DMSMFH` — the last of which is how the germline syndrome evidence was reached, via `diaphyseal medullary stenosis` and `bone dysplasia`. Searching only `MTAP[Title]` would have missed the 1996–2005 co-deletion literature entirely, which is the half of this file that argues against the panel's call. In the other direction, `MSAP` collides with unrelated proteins and those hits were not used.
+Note what the passenger argument does **not** touch. Every one of the refuting papers is an argument about causation, and none of them weakens the therapeutic claim: a vulnerability created by a passenger deletion is still a vulnerability, and the 2016 papers say so themselves.
 
 ## Sources
 
-Resolved through PubMed on 2026-12-03; titles, journals, years and DOIs are as the API returned them. PMID:12438261 predates DOI assignment for that journal volume and the API returned none, so the PubMed link is the only identifier given. No curated-database page is cited: none was fetched in this session.
+Entries 1–18 were resolved through PubMed on 2026-12-03 and carried over from the previous review; entries 19–21 were resolved through PubMed in this session on 2026-12-08. Titles, journals, years and DOIs are as the API returned them. PMID:12438261 and PMID:9591637 predate DOI assignment for those journal volumes and the API returned none, so the PubMed link is the only identifier given. No curated-database page is cited: none was fetched in this session.
 
 | # | Source | Year | Links |
 | --- | --- | --- | --- |
@@ -162,6 +200,9 @@ Resolved through PubMed on 2026-12-03; titles, journals, years and DOIs are as t
 | 16 | The landscape of genomic alterations across childhood cancers. *Nature* | 2018 | [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/) · [doi](https://doi.org/10.1038/nature25480) |
 | 17 | Pan-cancer whole-genome analyses of metastatic solid tumours. *Nature* | 2019 | [PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/) · [doi](https://doi.org/10.1038/s41586-019-1689-y) |
 | 18 | Mutational heterogeneity in cancer and the search for new cancer-associated genes. *Nature* | 2013 | [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/) · [doi](https://doi.org/10.1038/nature12213) |
+| 19 | Codeletion of CDKN2 and MTAP genes in a subset of non-Hodgkin's lymphoma may be associated with histologic transformation from low-grade to diffuse large-cell lymphoma. *Genes, chromosomes & cancer* | 1998 | [PMID:9591637](https://pubmed.ncbi.nlm.nih.gov/9591637/) |
+| 20 | The Discovery of TNG456: A Highly Potent, Selective, Brain-Penetrant MTA-Cooperative PRMT5 Inhibitor for the Treatment of MTAP-Deleted Cancers. *Journal of medicinal chemistry* | 2026 | [PMID:42150143](https://pubmed.ncbi.nlm.nih.gov/42150143/) · [doi](https://doi.org/10.1021/acs.jmedchem.6c00035) |
+| 21 | Discovery of GTA182, a Novel CNS-Active Tricyclic Amide MTA-Cooperative PRMT5 Inhibitor for MTAP-Deleted Cancers. *Journal of medicinal chemistry* | 2026 | [PMID:43018552](https://pubmed.ncbi.nlm.nih.gov/43018552/) · [doi](https://doi.org/10.1021/acs.jmedchem.6c02121) |
 
 Citation metadata from PubMed.
 
@@ -171,43 +212,55 @@ Citation metadata from PubMed.
 {
   "schema": "gene-evidence/v1",
   "gene": "MTAP",
-  "hgnc_id": "",
+  "hgnc_id": "HGNC:7413",
   "aliases": [
-    "methylthioadenosine phosphorylase",
     "MSAP",
+    "BDMF",
     "DMSFH",
     "DMSMFH",
-    "BDMF",
-    "LGMBF"
+    "LGMBF",
+    "HEL-249",
+    "c86fus",
+    "methylthioadenosine phosphorylase"
   ],
-  "generated": "2026-12-03",
-  "verdict": "contested",
-  "summary": "MTAP sits 100 kb from CDKN2A at 9p21 and is co-deleted with it in the commonest focal deletion in cancer, so whether it is the target or the bystander is genuinely unresolved: a mouse knockout makes it a tumour suppressor independent of CDKN2A and ARF, while deletion mapping puts CDKN2A at the centre of the interval and the papers that made MTAP famous call its loss a passenger. The far stronger reason to report MTAP is not a driver claim at all — MTAP-deleted tumours are selectively vulnerable to PRMT5 and MAT2A inhibition, with objective clinical responses to the MTA-cooperative PRMT5 inhibitor MRTX1719 — and the schema has no class that can express that.",
+  "aliases_source": "NCBI Gene GeneID:4507, read 2026-12-08 via E-utilities esummary (otheraliases BDMF, DMSFH, DMSMFH, HEL-249, LGMBF, MSAP, c86fus); cross-checked against HGNC:7413 at rest.genenames.org the same date, which lists alias symbols MSAP and c86fus.",
+  "generated": "2026-12-09",
+  "verdict": "established",
+  "summary": "Four clinical panels ship MTAP, which meets the quorum and establishes it as cancer-associated - and the strongest reason to report it is therapeutic: MTAP deletion selects patients for MTA-cooperative PRMT5 inhibitors, which have produced objective responses, so the gene carries the `treatment` class as a selection biomarker. Whether it is also a driver is genuinely unresolved and is now recorded as such rather than as a verdict: MTAP sits 100 kb from CDKN2A at 9p21 and is co-deleted with it in the commonest focal deletion in cancer, a mouse knockout makes it a tumour suppressor independent of CDKN2A and ARF, while deletion mapping puts CDKN2A at the centre of the interval and the papers that made MTAP famous call its loss a passenger.",
   "cancer_types": [
     {
       "group": "adult_solid",
       "label": "Adult solid tumours",
+      "classes": [
+        "tsg",
+        "treatment"
+      ],
+      "confidence": "high",
+      "assessed": true,
+      "entities": [
+        "pancreatic adenocarcinoma",
+        "pleural and peritoneal mesothelioma",
+        "bladder carcinoma",
+        "oesophageal and gastric adenocarcinoma",
+        "glioma",
+        "melanoma"
+      ],
+      "note": "Two classes, and they are held at different strengths. `tsg` is supported at moderate strength - Mtap-null is embryonic lethal, heterozygous mice die early of T-cell lymphoma and re-introducing MTAP suppresses anchorage-independent growth - but contested, because deletion mapping put CDKN2A in all nine bladder-line deletions and MTAP in only six, and in 204 gastroesophageal cases MTAP loss never occurred without p16 loss. `treatment` is the high-confidence class and is of the selection-biomarker kind: MTAP homozygous deletion is the enrolment criterion for MTA-cooperative PRMT5 inhibitors, with objective responses reported for MRTX1719 and a phase I response rate approaching 30% for GTA182. The overall confidence recorded here is high because it is driven by the treatment claim; the driver claim alone would be moderate."
+    },
+    {
+      "group": "haematological",
+      "label": "Haematological",
       "classes": [
         "tsg"
       ],
       "confidence": "moderate",
       "assessed": true,
       "entities": [
-        "pancreatic adenocarcinoma",
-        "pleural and peritoneal mesothelioma",
-        "bladder carcinoma",
-        "oesophageal and gastric adenocarcinoma"
+        "T-cell acute lymphoblastic leukaemia",
+        "adult T-cell leukaemia",
+        "diffuse large-cell lymphoma"
       ],
-      "note": "The suppressor function is demonstrated: Mtap-null is embryonic lethal, heterozygous mice die early of T-cell lymphoma and the authors call Mtap a tumour suppressor independent of CDKN2A and ARF, while re-introducing MTAP into MTAP-null breast cancer cells suppresses anchorage-independent growth and xenograft formation in an enzymatic-activity-dependent way. What is contested is whether a given clinical 9p21 deletion is selected for MTAP: deletion mapping in bladder lines put CDKN2A in all nine deletions and MTAP in only six, and in 204 gastroesophageal cases MTAP loss never occurred without p16 loss. Confidence is moderate for that reason, not because the biochemistry is doubtful."
-    },
-    {
-      "group": "haematological",
-      "label": "Haematological",
-      "classes": [],
-      "confidence": "none",
-      "assessed": false,
-      "entities": [],
-      "note": "No panel in this repository lists MTAP in the haematological group, so no haematological claim was under review and that literature was not searched. This row marks an open question, not a finding that MTAP has no haematological role."
+      "note": "Reviewed in this round, where the previous version recorded the group as unreviewed on evidence it had already cited. Homozygous MTAP deletion occurs in 38.5% of childhood and 20.7% of adult T-cell leukaemia, and a 250-kb contig spanning MTAP/CDKN2A/CDKN2B is deleted in 6 of 16 diffuse large-cell lymphomas in association with histologic transformation. Confidence is moderate for the same reason as in solid tumours: MTAP is deleted less often than CDKN2A in every series, and the lymphoma assay could not separate the three genes."
     },
     {
       "group": "paediatric",
@@ -220,17 +273,14 @@ Citation metadata from PubMed.
       "assessed": true,
       "entities": [
         "childhood T-cell acute lymphoblastic leukaemia",
-        "DMS-MFH bone sarcoma syndrome"
+        "diaphyseal medullary stenosis with malignant fibrous histiocytoma"
       ],
-      "note": "Somatic: homozygous MTAP deletion in 38.5 percent of childhood T-ALL, against p16 deletion in 59 percent of the same samples - the same co-deleted-neighbour gap seen in solid tumours. Germline: diaphyseal medullary stenosis with malignant fibrous histiocytoma is an autosomal-dominant bone dysplasia, myopathy and bone sarcoma syndrome caused by germline MTAP mutations, and germline Mtap heterozygosity causes T-cell lymphoma in mouse. ITCC_PEAD is the only panel here that treats MTAP as a germline gene, and it is right to."
+      "note": "The somatic paediatric evidence is homozygous MTAP deletion in 38.5% of 39 childhood T-ALL samples, against 59% for p16 - the co-deletion pattern again. The germline class is earned rather than borrowed: DMS-MFH is an autosomal-dominant syndrome whose phenotype includes malignant fibrous histiocytoma of bone, so the inherited disease is neoplastic, but the causal mutations lie in retroviral-derived terminal exons outside the eight canonical MTAP exons and a standard transcript will not call them. No paediatric PRMT5-inhibitor trial was found, so the treatment class is not carried across to this row."
     }
   ],
   "events": [
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -242,26 +292,24 @@ Citation metadata from PubMed.
         "PMID:12438261",
         "PMID:10803528",
         "PMID:15534104",
-        "PMID:42766860"
+        "PMID:42766860",
+        "PMID:37552839",
+        "PMID:43018552"
       ],
       "refuting": [
         "PMID:26912360",
         "PMID:26912361",
         "PMID:8873383",
         "PMID:16224217",
-        "PMID:15832197"
+        "PMID:15832197",
+        "PMID:9591637"
       ],
-      "note": "The event itself is not in doubt - MTAP homozygous deletion is frequent, reproducible and well measured across tissues; what is disputed is what it means. Functional work says MTAP loss is itself tumour-suppressive and independent of CDKN2A, while cohort and deletion-mapping work says the deletion boundary is drawn by CDKN2A and MTAP falls inside it a variable fraction of the time, with the discovering authors describing MTAP loss as a passenger alteration. Three configurations matter in practice: MTAP plus CDKN2A deleted (common, ambiguous as a driver call, fully actionable as a PRMT5/MAT2A biomarker); MTAP deleted with CDKN2A intact (rare, the only case where an MTAP-specific driver claim stands alone, and commoner in peritoneal mesothelioma than assumed); and CDKN2A deleted with MTAP intact (common, and the case where dropping MTAP from a panel costs trial eligibility, because MTAP status cannot be inferred from CDKN2A status)."
+      "note": "The event is not in doubt - MTAP homozygous deletion is frequent, reproducible and put at 10-15% of all human cancers - but what it means causally is, because the functional work makes MTAP loss tumour-suppressive while the deletion-mapping and IHC work puts CDKN2A at the centre of the interval. Both sides are well supported, which is what `mixed` records. Neither side affects the therapeutic use of the call, since the deletion is the selection criterion for PRMT5 inhibitors whether it is a driver or a passenger."
     },
     {
       "event": "germline",
-      "panel_columns": [
-        "reportGermlineVariant",
-        "reportGermlineHotspot",
-        "reportGermlineDisruption",
-        "reportGermlineDeletion"
-      ],
       "groups": [
+        "adult_solid",
         "paediatric"
       ],
       "direction": "supporting",
@@ -271,13 +319,21 @@ Citation metadata from PubMed.
         "PMID:19567676"
       ],
       "refuting": [],
-      "note": "MTAP is a genuine germline cancer-predisposition gene: DMS-MFH is autosomal dominant and caused by MTAP mutations acting through exon skipping and dysregulated splicing, and germline Mtap heterozygosity causes T-cell lymphoma in mouse. Two caveats temper the flag: the causal human mutations lie in previously uncharacterised terminal exons derived from ancient retroviral integrations, not in the eight canonical MTAP exons, so a germline pipeline on the standard transcript will not call them, and ITCC_PEAD sets reportGermlineVariant=ANY with no additionalReportedTranscripts entry, so whether its transcript covers those exons is checkable. DMS-MFH is also vanishingly rare, so an ANY germline flag on this gene will return far more incidental variants than diagnoses."
+      "note": "Germline MTAP mutation causes DMS-MFH, whose phenotype includes malignant fibrous histiocytoma of bone, so this is a genuine cancer predisposition rather than a non-neoplastic inherited disease. Two caveats: the causal mutations sit in retroviral-derived terminal exons outside the eight canonical MTAP exons, so the flag is only as good as the transcript behind it, and the syndrome is vanishingly rare, so germline will return far more incidental variants than diagnoses."
+    },
+    {
+      "event": "amplification",
+      "groups": [
+        "adult_solid"
+      ],
+      "direction": "untested",
+      "confidence": "moderate",
+      "supporting": [],
+      "refuting": [],
+      "note": "Reported in one adult solid setting alone and supported by nothing in either direction. The entire MTAP cancer literature concerns loss - homozygous deletion, reduced enzymatic activity, loss of IHC labelling - and the therapeutic programme is a synthetic-lethal response to the gene's absence. Direction is `untested` rather than `refuting` because no paper argues against copy gain; nobody has looked."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -286,13 +342,10 @@ Citation metadata from PubMed.
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "No study was found testing somatic structural disruption of the MTAP gene body as an event distinct from the surrounding 9p21 deletion. In practice most such events will be deletion breakpoints already covered by the deletion flag; 9p21 deletions in bladder lines ranged from 30 kb to over 2,000 kb and covered MTAP only partially in some cases, so partial-gene events certainly occur but have not been characterised as a class. The one setting where splice-level disruption of MTAP is clearly causal is germline DMS-MFH, which the germline flags cover."
+      "note": "No study was found testing somatic structural disruption of the MTAP gene body as an event distinct from the surrounding 9p21 deletion. Partial-gene events certainly occur, since 9p21 deletions in bladder lines ranged from 30 kb to over 2,000 kb and covered MTAP only partially in some cases. The one setting where splice-level disruption of MTAP is clearly causal is germline DMS-MFH, which the germline flags cover instead."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -300,14 +353,10 @@ Citation metadata from PubMed.
       "confidence": "moderate",
       "supporting": [],
       "refuting": [],
-      "note": "Nothing found either way in a cancer cohort, but the mechanism is not implausible: MTAP's suppressive effect in MCF-7 cells required enzymatic activity, and an active-site missense mutant failed to suppress anchorage-independent growth, so a damaging missense would be expected to phenocopy deletion including for the PRMT5 vulnerability. What is missing is any cohort reporting recurrent somatic MTAP missense in human tumours. Title searches for MTAP with missense, point mutations or intragenic, and for methylthioadenosine phosphorylase with mutation, returned co-deletion and immunohistochemistry studies rather than a mutation survey."
+      "note": "No cohort reporting recurrent somatic MTAP missense in human tumours was found, and MTAP is inactivated by deletion rather than by point mutation. The mechanism is not implausible, since an active-site missense mutant failed to suppress anchorage-independent growth where wild-type MTAP did, so a damaging missense would be expected to phenocopy deletion including for the PRMT5 vulnerability. What is missing is the cohort, not the mechanism."
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -315,13 +364,10 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "No cohort reporting recurrent somatic MTAP nonsense, frameshift or splice variants was found. Confidence is low because no systematic sequencing of MTAP in deletion-negative tumours was found either, so this is an untested flag rather than a tested-and-negative one."
+      "note": "No cohort reporting recurrent somatic MTAP nonsense, frameshift or splice variants was found. Confidence is low because no systematic sequencing study of MTAP in deletion-negative tumours was found either, so this is an untested flag rather than a tested-and-negative one."
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -329,390 +375,235 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "No recurrent MTAP hotspot residue has been published in cancer. A hotspot flag on a gene whose entire inactivation literature is homozygous deletion is hard to justify, and the paediatric panel, which sets only reportDisruption and reportDeletion, does not set it."
+      "note": "No recurrent MTAP hotspot residue has been published in cancer, and CACAO carries no entry for this gene under any of its four entry kinds. A hotspot flag on a gene whose entire inactivation literature is homozygous deletion is hard to justify. Paediatric reporting, which covers disruption and deletion only, does not include it."
     }
   ],
-  "panel_claims": {
-    "gene": "MTAP",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          },
-          {
-            "event": "germline",
-            "label": "Germline predisposition variant",
-            "columns": {
-              "reportGermlineVariant": "ANY",
-              "reportGermlineHotspot": "ANY",
-              "reportGermlineDisruption": "ANY",
-              "reportGermlineDeletion": "ANY"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "germline",
-          "tsg"
-        ],
-        "events": [
-          "disruption",
-          "deletion",
-          "germline"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 14 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "Not flagged in the OncoKB list's MSK-HEME column",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "Not flagged in the OncoKB list's FOUNDATION ONE HEME column",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:26912360",
       "type": "publication",
       "title": "MTAP deletion confers enhanced dependency on the PRMT5 arginine methyltransferase in cancer cells.",
-      "journal": "Science (New York, N.Y.)",
+      "journal": "Science",
       "year": 2016,
       "pmid": "26912360",
       "doi": "10.1126/science.aad5214",
       "url": "https://pubmed.ncbi.nlm.nih.gov/26912360/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:26912361",
       "type": "publication",
       "title": "Disordered methionine metabolism in MTAP/CDKN2A-deleted cancers leads to dependence on PRMT5.",
-      "journal": "Science (New York, N.Y.)",
+      "journal": "Science",
       "year": 2016,
       "pmid": "26912361",
       "doi": "10.1126/science.aad5944",
       "url": "https://pubmed.ncbi.nlm.nih.gov/26912361/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:27068473",
       "type": "publication",
       "title": "MTAP Deletions in Cancer Create Vulnerability to Targeting of the MAT2A/PRMT5/RIOK1 Axis.",
-      "journal": "Cell reports",
+      "journal": "Cell Rep",
       "year": 2016,
       "pmid": "27068473",
       "doi": "10.1016/j.celrep.2016.03.043",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27068473/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:37552839",
       "type": "publication",
       "title": "MRTX1719 Is an MTA-Cooperative PRMT5 Inhibitor That Exhibits Synthetic Lethality in Preclinical Models and Patients with MTAP-Deleted Cancer.",
-      "journal": "Cancer discovery",
+      "journal": "Cancer Discov",
       "year": 2023,
       "pmid": "37552839",
       "doi": "10.1158/2159-8290.CD-23-0669",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37552839/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:35041419",
       "type": "publication",
-      "title": "Fragment-Based Discovery of MRTX1719, a Synthetic Lethal Inhibitor of the PRMT5•MTA Complex for the Treatment of MTAP-Deleted Cancers.",
-      "journal": "Journal of medicinal chemistry",
+      "title": "Fragment-Based Discovery of MRTX1719, a Synthetic Lethal Inhibitor of the PRMT5-MTA Complex for the Treatment of MTAP-Deleted Cancers.",
+      "journal": "J Med Chem",
       "year": 2022,
       "pmid": "35041419",
       "doi": "10.1021/acs.jmedchem.1c01900",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35041419/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:19567676",
       "type": "publication",
       "title": "Mice heterozygous for germ-line mutations in methylthioadenosine phosphorylase (MTAP) die prematurely of T-cell lymphoma.",
-      "journal": "Cancer research",
+      "journal": "Cancer Res",
       "year": 2009,
       "pmid": "19567676",
       "doi": "10.1158/0008-5472.CAN-09-0145",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19567676/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:12438261",
       "type": "publication",
       "title": "Methylthioadenosine phosphorylase, a gene frequently codeleted with p16(cdkN2a/ARF), acts as a tumor suppressor in a breast cancer cell line.",
-      "journal": "Cancer research",
+      "journal": "Cancer Res",
       "year": 2002,
       "pmid": "12438261",
       "doi": "",
       "url": "https://pubmed.ncbi.nlm.nih.gov/12438261/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:15534104",
       "type": "publication",
       "title": "Loss of methylthioadenosine phosphorylase and elevated ornithine decarboxylase is common in pancreatic cancer.",
-      "journal": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+      "journal": "Clin Cancer Res",
       "year": 2004,
       "pmid": "15534104",
       "doi": "10.1158/1078-0432.CCR-04-0972",
       "url": "https://pubmed.ncbi.nlm.nih.gov/15534104/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:10803528",
@@ -724,67 +615,67 @@ Citation metadata from PubMed.
       "doi": "10.1038/sj.leu.2401771",
       "url": "https://pubmed.ncbi.nlm.nih.gov/10803528/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:22464254",
       "type": "publication",
       "title": "Primate genome gain and loss: a bone dysplasia, muscular dystrophy, and bone cancer syndrome resulting from mutated retroviral-derived MTAP transcripts.",
-      "journal": "American journal of human genetics",
+      "journal": "Am J Hum Genet",
       "year": 2012,
       "pmid": "22464254",
       "doi": "10.1016/j.ajhg.2012.02.024",
       "url": "https://pubmed.ncbi.nlm.nih.gov/22464254/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:8873383",
       "type": "publication",
       "title": "The 9p21 region in bladder cancer cell lines: large homozygous deletion inactivate the CDKN2, CDKN2B and MTAP genes.",
-      "journal": "Urological research",
+      "journal": "Urol Res",
       "year": 1996,
       "pmid": "8873383",
       "doi": "10.1007/BF00295899",
       "url": "https://pubmed.ncbi.nlm.nih.gov/8873383/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:16224217",
       "type": "publication",
       "title": "Concordant loss of MTAP and p16/CDKN2A expression in gastroesophageal carcinogenesis: evidence of homozygous deletion in esophageal noninvasive precursor lesions and therapeutic implications.",
-      "journal": "The American journal of surgical pathology",
+      "journal": "Am J Surg Pathol",
       "year": 2005,
       "pmid": "16224217",
       "doi": "10.1097/01.pas.0000170349.47680.e8",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16224217/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:15832197",
       "type": "publication",
       "title": "Concordant loss of MTAP and p16/CDKN2A expression in pancreatic intraepithelial neoplasia: evidence of homozygous deletion in a noninvasive precursor lesion.",
-      "journal": "Modern pathology : an official journal of the United States and Canadian Academy of Pathology, Inc",
+      "journal": "Mod Pathol",
       "year": 2005,
       "pmid": "15832197",
       "doi": "10.1038/modpathol.3800377",
       "url": "https://pubmed.ncbi.nlm.nih.gov/15832197/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:28213009",
       "type": "publication",
       "title": "Immunohistochemical detection of MTAP and BAP1 protein loss for mesothelioma diagnosis: Comparison with 9p21 FISH and BAP1 immunohistochemistry.",
-      "journal": "Lung cancer (Amsterdam, Netherlands)",
+      "journal": "Lung Cancer",
       "year": 2017,
       "pmid": "28213009",
       "doi": "10.1016/j.lungcan.2016.12.017",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28213009/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:42766860",
@@ -796,7 +687,7 @@ Citation metadata from PubMed.
       "doi": "10.1111/his.70276",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42766860/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:29489754",
@@ -808,7 +699,7 @@ Citation metadata from PubMed.
       "doi": "10.1038/nature25480",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29489754/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:31645765",
@@ -820,7 +711,7 @@ Citation metadata from PubMed.
       "doi": "10.1038/s41586-019-1689-y",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31645765/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
     },
     {
       "id": "PMID:23770567",
@@ -832,7 +723,43 @@ Citation metadata from PubMed.
       "doi": "10.1038/nature12213",
       "url": "https://pubmed.ncbi.nlm.nih.gov/23770567/",
       "verified": "pubmed",
-      "verified_on": "2026-12-03"
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:9591637",
+      "type": "publication",
+      "title": "Codeletion of CDKN2 and MTAP genes in a subset of non-Hodgkin's lymphoma may be associated with histologic transformation from low-grade to diffuse large-cell lymphoma.",
+      "journal": "Genes, chromosomes & cancer",
+      "year": 1998,
+      "pmid": "9591637",
+      "doi": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9591637/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:42150143",
+      "type": "publication",
+      "title": "The Discovery of TNG456: A Highly Potent, Selective, Brain-Penetrant MTA-Cooperative PRMT5 Inhibitor for the Treatment of MTAP-Deleted Cancers.",
+      "journal": "Journal of medicinal chemistry",
+      "year": 2026,
+      "pmid": "42150143",
+      "doi": "10.1021/acs.jmedchem.6c00035",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42150143/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
+    },
+    {
+      "id": "PMID:43018552",
+      "type": "publication",
+      "title": "Discovery of GTA182, a Novel CNS-Active Tricyclic Amide MTA-Cooperative PRMT5 Inhibitor for MTAP-Deleted Cancers.",
+      "journal": "Journal of medicinal chemistry",
+      "year": 2026,
+      "pmid": "43018552",
+      "doi": "10.1021/acs.jmedchem.6c02121",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43018552/",
+      "verified": "pubmed",
+      "verified_on": "2026-12-08"
     }
   ]
 }

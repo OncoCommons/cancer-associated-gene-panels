@@ -95,7 +95,7 @@
       "file": "adult_solid/umccr/umccr-cancer-genes-26.03.0.DriverGenePanel.tsv",
       "refGenome": "GRCh38",
       "created": "2026-03-27",
-      "description": "UMCCR somatic cancer gene panel, taken from umccr/gene_panels release v26.03.0 (somatic_panel/4_panel_data/output/hmftools/DriverGenePanel.38.tsv). A core panel is assembled automatically from multiple sources -- Bushman, CancerMine, CIViC, CPSR, HMF, IntOGen, NCG, OncoEnrichr, OncoKB, PMCC-FCC, ICGC, OncoVar, Sinkala, TCGA and TSO500 -- and then narrowed by expert review through maintained inclusion and exclusion lists. Gene rows are unmodified; this repository adds only the panel metadata columns.",
+      "description": "UMCCR somatic cancer gene panel, taken from umccr/gene_panels release v26.03.0 (somatic_panel/4_panel_data/output/hmftools/DriverGenePanel.38.tsv). A core panel is assembled automatically from multiple sources -- Bushman, CancerMine, CIViC, CPSR, HMF, IntOGen, NCG, OncoEnrichr, OncoKB, PMCC-FCC, ICGC, OncoVar, Sinkala, TCGA and TSO500 -- and then narrowed by expert review through maintained inclusion and exclusion lists. Gene rows are otherwise unmodified and this repository adds the panel metadata columns, with one correction: the upstream somatic export sets all four reportGermline* columns to ANY for every one of its 801 genes. Those columns are here restricted to the 84 genes that also appear on UMCCR’s own germline predisposition panel (germline_panel/2_final_panel/final_panel.tsv, 86 genes); the remaining 717 are set to NONE.",
       "vendor": "umccr"
     },
     {

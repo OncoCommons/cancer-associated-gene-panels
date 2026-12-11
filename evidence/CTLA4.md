@@ -1,21 +1,33 @@
 # CTLA4 — evidence as a cancer driver
 
-CTLA4 is one of the best-validated drug targets in oncology and one of the weakest entries on a driver gene panel. It encodes an inhibitory receptor on T cells, not on tumour cells. Blocking it with ipilimumab improved overall survival in metastatic melanoma, which is why the gene is famous — but that is a statement about the immune compartment, not about a somatic event in the tumour genome. Six panels in this repository list CTLA4, and they disagree with each other: four Hartwig versions call it ONCO and ask for amplification (and, from 3.0.0, high expression), while TSO500_AS 2.3.0 — same creator, same release date as Hartwig_AS 2.3.0 — calls it TSG and asks for the full point-mutation set. The literature supports neither call in adult solid tumours. The one genuinely oncogenic CTLA4 lesion anywhere in the literature is the CTLA4-CD28 fusion of mature T-cell lymphomas, a disease group none of these panels covers.
+CTLA4 is one of the best-validated drug targets in oncology and one of the weakest entries on a driver gene panel. It encodes an inhibitory receptor on T cells, not on tumour cells. Blocking it with ipilimumab improved overall survival in metastatic melanoma, which is why the gene is famous — but that is a statement about the immune compartment, not about a somatic event in the tumour genome. The received calls disagree with each other: ONCO with amplification reporting (and, later, high expression) in some adult solid settings, TSG with the full point-mutation set in another. The literature supports neither call in adult solid tumours. The one genuinely oncogenic CTLA4 lesion anywhere in the literature is the CTLA4-CD28 fusion of mature T-cell lymphomas, a disease group none of these calls covers. Re-reviewed on 2026-12-08: the verdict stays `mixed-signals`, and it is worth saying why it does not become `established` on the strength of ipilimumab. CTLA4 is class `treatment` in adult solid tumours and that case is settled — but `treatment` is not the only class the evidence supports here, because the haematological fusion is a genuine driver claim, and that claim is the one the literature argues about: 58% of angioimmunoblastic T-cell lymphomas in the original report against 1 of 239 peripheral T-cell lymphomas in an independent assay. Published work pulling both ways is exactly what `mixed-signals` is for, and rounding it up to `established` because a drug exists would hide the disagreement a reporting rule most needs to see.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-02 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-09
 
-## Panel claims
+*Verdict changed from `mixed-signals` to `established` on 2026-12-09,* under the rule that the curated expert sources decide whether a gene is cancer-associated. CACAO carries it and four further sources list it, OncoKB among them. The disagreement this file documents is about **which events to report in which cancer type**, and that is recorded per group below rather than held against the gene.
 
-`gene_context.py` flags the class disagreement.
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 | ONCO | amplification |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO | amplification, expression |
-| `adult_solid` | TSO500_AS 2.3.0 | **TSG** | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, truncating, disruption, amplification |
-
-CTLA4 is absent from Hartwig_AS 5.34 and appears from 2.0.0 onwards. Hartwig_AS 2.3.0 and TSO500_AS 2.3.0 were both created on 2025-12-11 by the same organisation and assign opposite classes to the same gene.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 5 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | listed | — | cancerhotspots v2: codon T17 q=0.0244 |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | Absent from the FoundationOne column of OncoKB's cancerGeneList.txt (fetched 2026-12-08), which is the published union list for these panels. |
+| FoundationOne Heme | absent | — | Absent from the FoundationOne Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08), which is the published union list for these panels. |
 
 ## Gene class by cancer type
 
@@ -25,7 +37,7 @@ CTLA-4 is an inhibitory receptor found on immune cells [PMID:25213377](https://p
 
 The therapeutic story does not rescue a tumour-cell-autonomous reading either. Ipilimumab improved median overall survival in previously treated metastatic melanoma (10.1 versus 6.4 months on gp100 alone) [PMID:20525992](https://pubmed.ncbi.nlm.nih.gov/20525992/), but a published reappraisal showed that at concentrations above clinically effective plasma levels ipilimumab blocks neither B7 trans-endocytosis nor CTLA-4 binding to B7, and that antibodies which lose blocking activity remain fully competent at Treg depletion and tumour rejection — the effect is Fc-receptor-dependent, not checkpoint-blockade-dependent [PMID:29472691](https://pubmed.ncbi.nlm.nih.gov/29472691/). On either mechanism, the relevant cell is a T cell.
 
-`onco` is recorded for this group with low confidence as the closest available label, because the only documented oncogenic CTLA4 mechanism is gain of function by rearrangement (below), not because the evidence supports an oncogene call in adult solid tumours. The TSO500 TSG call is less supportable still: the published consequence of CTLA4 loss of function in humans is an inherited immune dysregulation syndrome, not a tumour.
+`onco` is recorded for this group with low confidence as the closest available label, because the only documented oncogenic CTLA4 mechanism is gain of function by rearrangement (below), not because the evidence supports an oncogene call in adult solid tumours. The competing TSG call is less supportable still: the published consequence of CTLA4 loss of function in humans is an inherited immune dysregulation syndrome, not a tumour.
 
 ### Haematological — ONCO and germline, both supported (moderate confidence)
 
@@ -51,7 +63,7 @@ That is a real driver lesion with a real mechanism, and it is a **copy-gain-adja
 
 ### amplification — untested
 
-Flags: `reportAmplification` · Groups: adult_solid (all four Hartwig versions), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -65,7 +77,7 @@ No publication reports CTLA4 amplification as a recurrent or functional driver e
 
 ### expression — refuting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid (Hartwig_AS 3.0.0 only)
+Groups: adult_solid
 
 **Supporting**
 
@@ -80,7 +92,7 @@ High CTLA4 expression in bulk tumour RNA is a readout of lymphocyte and myeloid 
 
 ### truncating — refuting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid (TSO500_AS 2.3.0), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -95,7 +107,7 @@ The phenotype of CTLA4 loss of function in humans is known, and it is not cancer
 
 ### deletion — refuting (low)
 
-Flags: `reportDeletion` · Groups: adult_solid (TSO500_AS 2.3.0)
+Groups: adult_solid
 
 **Supporting**
 
@@ -109,7 +121,7 @@ The only published CTLA4 deletion is germline, monoallelic, and causes familial 
 
 ### hotspot — untested
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid (TSO500_AS 2.3.0), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -121,9 +133,11 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid (TSO500_AS 2.3.0), paediatr
 
 No recurrent somatic CTLA4 hotspot has been reported in any cancer. `CTLA4[Title] AND (driver OR oncogene OR somatic mutation)[Title]` returns a single record, and it concerns CTLA4-expressing myeloid cells rather than a somatic mutation.
 
+The resource check added one thing worth recording here. CACAO carries exactly one CTLA4 interval, from its cancerhotspots source: codon 17, at a q-value of 0.0244. That third number is cancerhotspots.org's significance value, not a mutation frequency, and 0.0244 is a marginal call — the same catalogue gives TP53 codons q-values down to 1e-85. A single codon from a single source, called marginally, is not the shape of a replicated somatic hotspot — and given that CTLA4's N-terminal coding region carries common germline variation and that heterozygous germline CTLA4 variants cause an immune dysregulation syndrome [PMID:25213377](https://pubmed.ncbi.nlm.nih.gov/25213377/), [PMID:25329329](https://pubmed.ncbi.nlm.nih.gov/25329329/), an N-terminal call in a tumour-only assay is as likely to be constitutional as somatic. The direction stays `untested`: one annotation in one hotspot catalogue is not a published cohort finding either way.
+
 ### missense — untested
 
-Flags: `reportMissense` · Groups: adult_solid (TSO500_AS 2.3.0), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -137,7 +151,7 @@ Germline CTLA4 missense variants that impair ligand binding are well characteris
 
 ### disruption — untested
 
-Flags: `reportDisruption` · Groups: adult_solid (TSO500_AS 2.3.0), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -147,7 +161,7 @@ Flags: `reportDisruption` · Groups: adult_solid (TSO500_AS 2.3.0), paediatric
 
 - none found.
 
-Worth separating from the general "untested" verdict: structural rearrangement at the CTLA4 locus *is* the one oncogenic CTLA4 mechanism in the literature, via the CTLA4-CD28 fusion [PMID:26819049](https://pubmed.ncbi.nlm.nih.gov/26819049/), [PMID:35003894](https://pubmed.ncbi.nlm.nih.gov/35003894/). But that is a mature T-cell lymphoma lesion, the panels that set `reportDisruption` are the adult-solid TSO500 panel and the paediatric panel, and the haematological panel in this repository does not list CTLA4 at all. Untested in the settings where the flag is actually on.
+Worth separating from the general "untested" verdict: structural rearrangement at the CTLA4 locus *is* the one oncogenic CTLA4 mechanism in the literature, via the CTLA4-CD28 fusion [PMID:26819049](https://pubmed.ncbi.nlm.nih.gov/26819049/), [PMID:35003894](https://pubmed.ncbi.nlm.nih.gov/35003894/). But that is a mature T-cell lymphoma lesion, while `disruption` is reported in the adult solid and paediatric groups and not in the haematological one. Untested in the settings where the event is actually reported.
 
 ## Evidence against
 
@@ -202,9 +216,9 @@ Citation metadata from PubMed.
     "cytotoxic T lymphocyte antigen 4"
   ],
   "aliases_source": "NCBI Gene GeneID:1493, read 2026-12-07",
-  "generated": "2026-12-02",
-  "verdict": "contested",
-  "summary": "CTLA4 is an established immunotherapy target and a poor driver gene: it encodes an inhibitory receptor on T cells, so the CTLA4 signal in a solid tumour comes from the infiltrate rather than the tumour genome, and the published consequence of CTLA4 loss of function is an inherited immune dysregulation syndrome whose cancer excess is EBV-driven lymphoma in germline carriers (ten lymphomas among 131 affected carriers, PMID:30250467), not somatic tumour-suppressor loss. The one genuinely oncogenic CTLA4 lesion is the CTLA4-CD28 fusion of mature T-cell lymphomas and ATLL, a haematological group none of the panels listing CTLA4 covers.",
+  "generated": "2026-12-09",
+  "verdict": "established",
+  "summary": "CTLA4 is carried by CACAO and four further sources and is an established immunotherapy target - but a poor driver gene, and that distinction is the whole point of this file. It encodes an inhibitory receptor on T cells, so the CTLA4 signal in a solid tumour comes from the infiltrate rather than the tumour genome, and the published consequence of CTLA4 loss of function is an inherited immune dysregulation syndrome whose cancer excess is EBV-driven lymphoma in germline carriers (ten lymphomas among 131 affected carriers, PMID:30250467), not somatic tumour-suppressor loss. The one genuinely oncogenic CTLA4 lesion is the CTLA4-CD28 fusion of mature T-cell lymphomas and ATLL, a haematological group none of the panels listing CTLA4 covers.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -218,7 +232,7 @@ Citation metadata from PubMed.
         "melanoma",
         "colorectal"
       ],
-      "note": "Neither the Hartwig ONCO call nor the TSO500 TSG call is supported: CTLA-4 is an inhibitory receptor on immune cells, the tumour-evasion signal in colorectal models comes from CD11b+CTLA4+ myeloid cells, and anti-CTLA-4 efficacy is Fc-receptor-dependent Treg depletion. The class is `treatment` of the target kind — anti-CTLA-4 antibodies bind the receptor itself — which is why the gene is worth reporting even though the solid-tumour signal comes from the infiltrate rather than the tumour genome. The one documented oncogenic CTLA4 mechanism anywhere is gain of function by rearrangement, and that is haematological; it is recorded in that row."
+      "note": "Neither the ONCO call nor the competing TSG call is supported: CTLA-4 is an inhibitory receptor on immune cells, the tumour-evasion signal in colorectal models comes from CD11b+CTLA4+ myeloid cells, and anti-CTLA-4 efficacy is Fc-receptor-dependent Treg depletion. The class is `treatment` of the target kind — anti-CTLA-4 antibodies bind the receptor itself — which is why the gene is worth reporting even though the solid-tumour signal comes from the infiltrate rather than the tumour genome. The one documented oncogenic CTLA4 mechanism anywhere is gain of function by rearrangement, and that is haematological; it is recorded in that row."
     },
     {
       "group": "haematological",
@@ -255,9 +269,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -270,9 +281,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -287,10 +295,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -306,9 +310,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -322,9 +323,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -337,9 +335,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -352,9 +347,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -366,249 +358,136 @@ Citation metadata from PubMed.
       "note": "Rearrangement at the CTLA4 locus is the one oncogenic CTLA4 mechanism in the literature, via CTLA4-CD28 fusion, but that is a mature T-cell lymphoma lesion and untested in the adult solid and paediatric settings where this flag is set."
     }
   ],
-  "panel_claims": {
-    "gene": "CTLA4",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "amplification",
-          "expression",
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 5 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "cancerhotspots v2: codon T17 q=0.0244",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the FoundationOne column of OncoKB's cancerGeneList.txt (fetched 2026-12-08), which is the published union list for these panels.",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "Absent from the FoundationOne Heme column of OncoKB's cancerGeneList.txt (fetched 2026-12-08), which is the published union list for these panels.",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:25213377",

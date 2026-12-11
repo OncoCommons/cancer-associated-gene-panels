@@ -1,18 +1,31 @@
 # JMJD4 — evidence as a cancer driver
 
-JMJD4 encodes a 2-oxoglutarate- and Fe(II)-dependent oxygenase that hydroxylates the invariant lysine of the eRF1 NIKS motif, a modification required for optimal translational termination. Four Hartwig adult solid panels, including the current 5.34, list it as a tumour suppressor with five flags: hotspot, missense, truncating, disruption and deletion. The entire JMJD4 literature is 18 papers, of which 8 touch cancer at all. None reports recurrent somatic JMJD4 mutation or deletion in any tumour cohort. What does exist points the other way or nowhere: Jmjd4-knockout mice are born at a normal Mendelian ratio and the gene is dispensable for murine development; high JMJD4 expression — not loss — is associated with shorter survival in colon adenocarcinoma and in clear cell renal cell carcinoma, with overexpression promoting proliferation and invasion in vitro; and in liver, JMJD4 demethylase activity on RIG-I is protective against hepatocarcinogenesis, which is the only result in the file that runs in a tumour-suppressor direction. This is not a gene where the evidence is balanced. It is a gene where there is almost no evidence, and a TSG call with five report flags is a confident claim built on nothing published.
+JMJD4 encodes a 2-oxoglutarate- and Fe(II)-dependent oxygenase that hydroxylates the invariant lysine of the eRF1 NIKS motif, a modification required for optimal translational termination. In adult solid tumours it is listed as a tumour suppressor with five reported events: hotspot, missense, truncating, disruption and deletion. The entire JMJD4 literature is 18 papers, of which 8 touch cancer at all. None reports recurrent somatic JMJD4 mutation or deletion in any tumour cohort. What does exist points the other way or nowhere: Jmjd4-knockout mice are born at a normal Mendelian ratio and the gene is dispensable for murine development; high JMJD4 expression — not loss — is associated with shorter survival in colon adenocarcinoma and in clear cell renal cell carcinoma, with overexpression promoting proliferation and invasion in vitro; and in liver, JMJD4 demethylase activity on RIG-I is protective against hepatocarcinogenesis, which is the only result in the file that runs in a tumour-suppressor direction. This is not a gene where the evidence is balanced. It is a gene where there is almost no evidence, and a TSG call with five report flags is a confident claim built on nothing published.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-03 · **Panels listing it:** 4
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds JMJD4 in one group only, with all four panels making the identical claim.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 5.34 | TSG | hotspot, missense, truncating (`reportNonsense` + `reportSplice`), disruption, deletion |
-
-The panels agree with each other, so there is no internal contradiction to adjudicate — which means the agenda for this file is simply: is any of this published? JMJD4 is absent from Hartwig_AS 3.0.0, from TSO500_AS 2.3.0, from the IntOGen haematological panel and from ITCC_PEAD. As with KANSL1, the gene went out at 3.0.0 and came back at 5.34 with the same five flags.
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -40,7 +53,7 @@ No panel in this repository lists JMJD4 in the paediatric group, so no paediatri
 
 ### truncating — refuting (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -52,11 +65,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
 - Higher JMJD4 expression, not loss, is associated with poor survival in colon adenocarcinoma — [PMID:30029884](https://pubmed.ncbi.nlm.nih.gov/30029884/)
 - Higher JMJD4 expression is associated with poorer overall survival in clear cell renal cell carcinoma, and overexpression promotes invasion and proliferation in vitro — [PMID:34980950](https://pubmed.ncbi.nlm.nih.gov/34980950/)
 
-No cancer cohort reporting recurrent somatic JMJD4 nonsense, frameshift or splice variants was found. `reportNonsense` and `reportSplice` under `likelihoodType=TSG` assert that a truncating JMJD4 variant means the loss of a tumour suppressor. The evidence available describes the opposite polarity of association in the two human tumour types where JMJD4 has been measured, and a complete germline knockout that produces a normal mouse. The direction is recorded as `refuting` rather than `untested` because these publications are informative against the claim, not merely silent — but confidence is `low`, because none of them is a direct test of somatic JMJD4 truncation in a tumour cohort.
+No cancer cohort reporting recurrent somatic JMJD4 nonsense, frameshift or splice variants was found. `nonsense` and `splice` under `likelihoodType=TSG` assert that a truncating JMJD4 variant means the loss of a tumour suppressor. The evidence available describes the opposite polarity of association in the two human tumour types where JMJD4 has been measured, and a complete germline knockout that produces a normal mouse. The direction is recorded as `refuting` rather than `untested` because these publications are informative against the claim, not merely silent — but confidence is `low`, because none of them is a direct test of somatic JMJD4 truncation in a tumour cohort.
 
 ### deletion — refuting (low)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -71,7 +84,7 @@ No cohort reporting recurrent somatic JMJD4 deletion in cancer was found. A homo
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -81,7 +94,7 @@ No recurrent somatic JMJD4 hotspot residue has been published. `JMJD4` as a free
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -91,7 +104,7 @@ No cancer cohort reporting recurrent somatic JMJD4 missense was found. The only 
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -105,7 +118,7 @@ Searched deliberately, and this gene is small enough that the search was exhaust
 
 No paper was found arguing explicitly that JMJD4 is a passenger, because no paper was found arguing it is a driver — there is no claim in the literature for anyone to have rebutted. The Lawrence 2013 argument ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)) is the right general frame for a gene whose only support is recurrence in a single cohort, and it is the frame to apply here, because the panel's TSG call appears to rest on exactly that kind of inference and no published cohort has replicated it. JMJD4 is not notably long, which removes one of Lawrence's covariates, but the general caution about genes reaching significance in a single large cohort without independent support applies directly.
 
-JMJD4 does not appear among the findings reported for the Hartwig metastatic whole-genome cohort ([PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/)), the cohort from which these panels derive, nor among the TCGA consensus driver genes ([PMID:29625053](https://pubmed.ncbi.nlm.nih.gov/29625053/)).
+JMJD4 does not appear among the findings reported for the metastatic whole-genome cohort ([PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/)), nor among the TCGA consensus driver genes ([PMID:29625053](https://pubmed.ncbi.nlm.nih.gov/29625053/)).
 
 ## Sources
 
@@ -135,7 +148,7 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
   ],
   "generated": "2026-12-03",
   "verdict": "insufficient",
-  "summary": "The entire JMJD4 literature is 18 papers and none reports recurrent somatic JMJD4 mutation or deletion in any tumour cohort, so the TSG call with five report flags on four Hartwig adult solid panels has no published basis. What evidence exists mostly runs the other way: Jmjd4-knockout mice are born at normal Mendelian ratios, and high rather than low JMJD4 expression marks worse survival in colon adenocarcinoma and clear cell renal cell carcinoma, with overexpression promoting proliferation and invasion.",
+  "summary": "The entire JMJD4 literature is 18 papers and none reports recurrent somatic JMJD4 mutation or deletion in any tumour cohort, so the adult solid TSG call with five reported events has no published basis. What evidence exists mostly runs the other way: Jmjd4-knockout mice are born at normal Mendelian ratios, and high rather than low JMJD4 expression marks worse survival in colon adenocarcinoma and clear cell renal cell carcinoma, with overexpression promoting proliferation and invasion.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -170,10 +183,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
   "events": [
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -185,13 +194,10 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
         "PMID:30029884",
         "PMID:34980950"
       ],
-      "note": "No cancer cohort reporting recurrent somatic JMJD4 nonsense, frameshift or splice variants was found. reportNonsense and reportSplice under likelihoodType=TSG assert that a truncating JMJD4 variant means loss of a tumour suppressor, but the complete germline knockout produces a developmentally normal mouse born at Mendelian ratios, and in both human tumour types where JMJD4 has been measured it is elevated rather than lost in tumours and elevation marks worse survival. Recorded as refuting rather than untested because these results are informative against the claim, with low confidence because none is a direct test of somatic JMJD4 truncation in a cohort."
+      "note": "No cancer cohort reporting recurrent somatic JMJD4 nonsense, frameshift or splice variants was found. nonsense and splice under likelihoodType=TSG assert that a truncating JMJD4 variant means loss of a tumour suppressor, but the complete germline knockout produces a developmentally normal mouse born at Mendelian ratios, and in both human tumour types where JMJD4 has been measured it is elevated rather than lost in tumours and elevation marks worse survival. Recorded as refuting rather than untested because these results are informative against the claim, with low confidence because none is a direct test of somatic JMJD4 truncation in a cohort."
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -207,9 +213,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -221,9 +224,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -235,9 +235,6 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -248,236 +245,136 @@ Resolved through PubMed on 2026-12-02; titles, journals, years and DOIs are as t
       "note": "No cohort reporting recurrent structural disruption of JMJD4 in cancer was found, and no JMJD4 fusion has been described in any setting."
     }
   ],
-  "panel_claims": {
-    "gene": "JMJD4",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-5.34"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:24486019",

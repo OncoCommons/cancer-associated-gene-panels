@@ -2,29 +2,42 @@
 
 PIK3R4 (VPS15/p150) is the obligate serine/threonine-kinase regulatory subunit of the
 class III PI3K (VPS34) complex, and its literature is overwhelmingly about autophagy,
-endosomal trafficking and Golgi-to-cilium transport rather than about cancer. One
-Hartwig panel — and only the newest one, Hartwig_AS v5.34 — lists it as a tumour
-suppressor in adult solid tumours and turns on hotspot, missense, truncating,
+endosomal trafficking and Golgi-to-cilium transport rather than about cancer. Only
+the newest adult solid revision lists it as a tumour
+suppressor and turns on hotspot, missense, truncating,
 disruption and deletion reporting. **No publication retrieved in this review reports
 PIK3R4 as a recurrently mutated or deleted driver in any tumour type.** The only two
 somatic reports are non-recurrent missense calls in small cohorts, one of which
 places PIK3R4 among genes enriched in the hypermutated NRAS-driven melanoma subgroup
 — the pattern Lawrence 2013 described for long, highly expressed passenger genes.
 The single cancer paper with PIK3R4 in its title reports the gene **up-regulated** in
-DLBCL, the opposite sign to a tumour-suppressor call, and in a cancer type group the
-panel does not list.
+DLBCL, the opposite sign to a tumour-suppressor call, and in a cancer type group that is not
+covered for this gene.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-04 · **Panels listing it:** 1
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-04
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds PIK3R4 on exactly one panel, in one cancer type group. It is
-absent from Hartwig_AS v2.0.0–v3.0.0, from TSO500_AS and from ITCC_PEAD, so this is a
-recent, single-source addition rather than a long-standing call.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| adult_solid | Hartwig_AS #v5.34 | TSG | hotspot, missense, truncating, disruption, deletion |
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 2 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -68,7 +81,7 @@ No panel in this repository lists PIK3R4 in the paediatric group, so no paediatr
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -86,7 +99,7 @@ behind it. For a gene the same panel calls a TSG, it is also internally odd.
 
 ### missense — untested (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -110,7 +123,7 @@ specifically; Lawrence 2013 supplies the framework, not a PIK3R4 result.
 
 ### truncating — untested (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -130,7 +143,7 @@ unsupported by any tumour data.
 
 ### disruption — untested (moderate)
 
-Flags: `reportDisruption` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -151,7 +164,7 @@ report the wrong gene.
 
 ### deletion — untested (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -196,7 +209,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:30849 (otheraliases), read 2026-12-04; cross-checked against HGNC:8982 alias_symbol",
   "generated": "2026-12-04",
   "verdict": "insufficient",
-  "summary": "PIK3R4 (VPS15) is the regulatory subunit of the class III PI3K complex and its literature is about autophagy and membrane trafficking, not cancer: no retrieved publication reports it as a recurrently mutated, deleted or disrupted driver in any tumour type. The single Hartwig_AS v5.34 TSG call, with five event flags, rests on no source this review could find, and the only cancer-specific paper reports PIK3R4 over-expressed in DLBCL — the opposite sign.",
+  "summary": "PIK3R4 (VPS15) is the regulatory subunit of the class III PI3K complex and its literature is about autophagy and membrane trafficking, not cancer: no retrieved publication reports it as a recurrently mutated, deleted or disrupted driver in any tumour type. The single adult solid TSG call, with five reported events, rests on no source this review could find, and the only cancer-specific paper reports PIK3R4 over-expressed in DLBCL — the opposite sign.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -207,7 +220,7 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "The class is `none`: Hartwig_AS v5.34 asserts TSG, but the retrieved literature supplies no somatic cohort or functional study establishing PIK3R4 loss as a driver. The nearest mechanistic paper attributes the tumour-suppressive role in the VPS15 complex to Beclin-1, UVRAG and BIF-1 rather than to VPS15 itself."
+      "note": "The class is `none`: the newest adult solid revision asserts TSG, but the retrieved literature supplies no somatic cohort or functional study establishing PIK3R4 loss as a driver. The nearest mechanistic paper attributes the tumour-suppressive role in the VPS15 complex to Beclin-1, UVRAG and BIF-1 rather than to VPS15 itself."
     },
     {
       "group": "haematological",
@@ -231,9 +244,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -245,9 +255,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -259,10 +266,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -274,9 +277,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -288,9 +288,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -301,80 +298,136 @@ Citation metadata from PubMed.
       "note": "No homozygous deletion of PIK3R4 is reported as a driver event in any retrieved publication, and none was found when searching against it either."
     }
   ],
-  "panel_claims": {
-    "gene": "PIK3R4",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-5.34"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 2 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:23770567",

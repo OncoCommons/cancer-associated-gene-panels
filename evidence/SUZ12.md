@@ -2,23 +2,11 @@
 
 SUZ12 is a core subunit of Polycomb repressive complex 2 (PRC2), the complex that writes H3K27me3; it is the structural scaffold of PRC2, distinct from the catalytic subunit EZH2 and from EED, which binds the H3K27me3 product. That it is a cancer driver is not in doubt. Loss-of-function alterations of EED or SUZ12 inactivate PRC2 in **92% of sporadic, 70% of NF1-associated and 90% of radiotherapy-associated malignant peripheral nerve sheath tumours** ([PMID:25240281](https://pubmed.ncbi.nlm.nih.gov/25240281/)), and loss-of-function mutations and deletions of EZH2 and SUZ12 occur in **25% of T-cell acute lymphoblastic leukaemias** ([PMID:22237151](https://pubmed.ncbi.nlm.nih.gov/22237151/)). Both are loss-of-function. Seven panels list the gene and six of them get the sign right.
 
-The seventh does not, and it is the one that matters most for the diseases where SUZ12 loss is best documented. **ITCC_PEAD calls SUZ12 `ONCO` in paediatric cancer and, consequently, sets no `reportNonsense`/`reportSplice` flag.** T-ALL and NF1-associated MPNST are paediatric diseases, and in both the driving lesion is truncating loss of function. The paediatric panel is the only one of the seven that cannot report it, and it instead flags `reportAmplification`, for which no literature was found at all.
+The seventh does not, and it is the one that matters most for the diseases where SUZ12 loss is best documented. **Paediatric curation calls SUZ12 `ONCO` and, consequently, reports no `nonsense`/`splice` event.** T-ALL and NF1-associated MPNST are paediatric diseases, and in both the driving lesion is truncating loss of function. Paediatric reporting is the only one of the seven settings that cannot capture it, and it instead flags `amplification`, for which no literature was found at all.
 
-A second, separate problem affects every panel. SUZ12 sits at 17q11.2 inside the NF1 microdeletion region, immediately beside its own pseudogene **SUZ12P**, and SUZ12/SUZ12P harbour the breakpoints of the type-2 1.2-Mb NF1 deletions ([PMID:24385046](https://pubmed.ncbi.nlm.nih.gov/24385046/)). The real first hit in NF1-associated MPNST is therefore often a *heterozygous* deletion of SUZ12 carried along with NF1, germline or somatic. No panel here sets `reportGermline`, `reportHetDeletion` or `reportLOH` for SUZ12, so that event is invisible, while the paralogue makes the locus a known alignment hazard.
+A second, separate problem affects every panel. SUZ12 sits at 17q11.2 inside the NF1 microdeletion region, immediately beside its own pseudogene **SUZ12P**, and SUZ12/SUZ12P harbour the breakpoints of the type-2 1.2-Mb NF1 deletions ([PMID:24385046](https://pubmed.ncbi.nlm.nih.gov/24385046/)). The real first hit in NF1-associated MPNST is therefore often a *heterozygous* deletion of SUZ12 carried along with NF1, germline or somatic. No panel here sets `germline`, `heterozygous deletion` or `LOH` for SUZ12, so that event is invisible, while the paralogue makes the locus a known alignment hazard.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-04 · **Panels listing it:** 7
-
-## Panel claims
-
-`gene_context.py` finds SUZ12 in all three cancer type groups, and reports that **the panels do not agree on this gene's class**.
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0, TSO500_AS 2.3.0 | TSG | hotspot, missense, **truncating**, disruption, deletion |
-| `haematological` | IntOGen haematological 1.0.0 | TSG | hotspot, missense, **truncating**, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | **ONCO** | hotspot, missense, disruption, **amplification**, deletion |
-
-The event sets are not just differently labelled — they are differently *shaped*. The paediatric panel trades `truncating` for `amplification`. That is the direct consequence of the ONCO class, and it is the wrong trade for this gene.
+**Verdict:** `established` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -34,6 +22,29 @@ Aliases read from NCBI Gene on 2026-12-04, not recalled.
 | `SUZ12[Title] AND overgrowth` / `AND germline` | 11 / 7 records: Imagawa-Matsumoto syndrome, Weaver-like syndrome, 17q11.2 haploinsufficiency. Germline, not neoplastic. |
 | `SUZ12 AND (amplification OR overexpression OR copy number)[Title]` | 10 records. **Not one reports SUZ12 amplification.** All are protein over-expression (IHC) or NF1-region copy-number work. |
 
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 14 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 5 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | listed | — | cancerhotspots v2: codon R101 q=0.000128 |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
+
 ## Gene class by cancer type
 
 ### Adult solid tumours — TSG, high confidence; ONCO on a separate over-expression axis
@@ -42,13 +53,13 @@ The TSG call is as well evidenced as this field gets. Comprehensive genomic prof
 
 A review of PRC2 in prostate cancer states the asymmetry plainly: mutating EZH2 can be oncogenic or tumour-suppressive, whereas **mutations of SUZ12 and EED are reported to have tumour-suppressive functions** ([PMID:27000413](https://pubmed.ncbi.nlm.nih.gov/27000413/)). For the *mutational* events the adult panels flag, `tsg` is the right label.
 
-The oncogenic arm is real but runs through protein abundance, not sequence. Combined high expression of EZH2 with SUZ12/EED marks short survival in cholangiocarcinoma ([PMID:31126817](https://pubmed.ncbi.nlm.nih.gov/31126817/)); SUZ12 over-expression by IHC in 72 tongue squamous carcinomas associated with cervical node metastasis and unfavourable prognosis ([PMID:28228691](https://pubmed.ncbi.nlm.nih.gov/28228691/)); and PRC2 protein expression carries prognostic weight across 105 sarcomas ([PMID:29415665](https://pubmed.ncbi.nlm.nih.gov/29415665/)). None of these is a DNA event, and none of the adult panels sets `reportHighExpression` for SUZ12, so this axis is unreportable here — which is the correct outcome, but worth stating so nobody reads a SUZ12 mutation call as a proxy for it.
+The oncogenic arm is real but runs through protein abundance, not sequence. Combined high expression of EZH2 with SUZ12/EED marks short survival in cholangiocarcinoma ([PMID:31126817](https://pubmed.ncbi.nlm.nih.gov/31126817/)); SUZ12 over-expression by IHC in 72 tongue squamous carcinomas associated with cervical node metastasis and unfavourable prognosis ([PMID:28228691](https://pubmed.ncbi.nlm.nih.gov/28228691/)); and PRC2 protein expression carries prognostic weight across 105 sarcomas ([PMID:29415665](https://pubmed.ncbi.nlm.nih.gov/29415665/)). None of these is a DNA event, and none of the adult panels sets `expression` for SUZ12, so this axis is unreportable here — which is the correct outcome, but worth stating so nobody reads a SUZ12 mutation call as a proxy for it.
 
 **The endometrial stromal sarcoma exception.** The recurrent t(7;17)(p15;q21) fuses JAZF1 to SUZ12, and the fusion is present in all types of endometrial stromal tumour ([PMID:11371647](https://pubmed.ncbi.nlm.nih.gov/11371647/)); JAZF1/SUZ12 is the defining and diagnostically used rearrangement of low-grade ESS ([PMID:26879382](https://pubmed.ncbi.nlm.nih.gov/26879382/)). Mechanistically, loss of the SUZ12 N-terminus in the fusion protein abrogates interaction with PRC2 accessory factors, reduces occupancy at PRC2 targets and diminishes H3K27me3 ([PMID:35649353](https://pubmed.ncbi.nlm.nih.gov/35649353/)). So the fusion is *also* a PRC2-hypomorph — the sign is consistent — but the clinically actionable fact is that this is a **named diagnostic fusion**, not a generic tumour-suppressor disruption, and reporting it as "SUZ12 disrupted, TSG" loses the diagnosis.
 
 ### Haematological — TSG, high confidence
 
-The IntOGen haematological panel's TSG call is correct and well supported. Loss-of-function mutations and deletions of EZH2 and SUZ12 occur in 25% of T-ALL, and the work showed activating NOTCH1 and PRC2 loss converge on the same epigenetic programme ([PMID:22237151](https://pubmed.ncbi.nlm.nih.gov/22237151/)). Across 419 T-ALL cases, SUZ12 mutations associate significantly with JAK3 mutations, and CRISPR inactivation of *Suz12* cooperated with mutant JAK3 to drive T-cell transformation and T-ALL in vivo ([PMID:31492675](https://pubmed.ncbi.nlm.nih.gov/31492675/)) — cohort association plus functional cooperation, the pairing that settles a direction. PRC2 loss also has a therapy-relevant consequence: in T-ALL clinical specimens, loss-of-function mutations of EZH2, EED or SUZ12 were associated with mitochondrial apoptosis resistance and chemoresistance ([PMID:30404791](https://pubmed.ncbi.nlm.nih.gov/30404791/)).
+The haematological TSG call is correct and well supported. Loss-of-function mutations and deletions of EZH2 and SUZ12 occur in 25% of T-ALL, and the work showed activating NOTCH1 and PRC2 loss converge on the same epigenetic programme ([PMID:22237151](https://pubmed.ncbi.nlm.nih.gov/22237151/)). Across 419 T-ALL cases, SUZ12 mutations associate significantly with JAK3 mutations, and CRISPR inactivation of *Suz12* cooperated with mutant JAK3 to drive T-cell transformation and T-ALL in vivo ([PMID:31492675](https://pubmed.ncbi.nlm.nih.gov/31492675/)) — cohort association plus functional cooperation, the pairing that settles a direction. PRC2 loss also has a therapy-relevant consequence: in T-ALL clinical specimens, loss-of-function mutations of EZH2, EED or SUZ12 were associated with mitochondrial apoptosis resistance and chemoresistance ([PMID:30404791](https://pubmed.ncbi.nlm.nih.gov/30404791/)).
 
 The opposite sign exists here too but again at the protein level: in adult T-cell leukaemia/lymphoma, EZH2 is up-regulated with correlated SUZ12 expression by IHC ([PMID:38339397](https://pubmed.ncbi.nlm.nih.gov/38339397/)). That is a different disease and a different measurement from the LOF mutations the panel flags.
 
@@ -67,13 +78,13 @@ The paediatric pan-cancer landscape papers do not report SUZ12 amplification ([P
 
 ### Germline — not a predisposition call
 
-Rare heterozygous SUZ12 variants cause a Weaver-like overgrowth phenotype, now named Imagawa-Matsumoto syndrome ([PMID:31736240](https://pubmed.ncbi.nlm.nih.gov/31736240/)), and SUZ12 haploinsufficiency from a 1.4-Mb 17q11.2 deletion produces overgrowth with intellectual disability ([PMID:36544348](https://pubmed.ncbi.nlm.nih.gov/36544348/)). This is useful corroboration that SUZ12 hypofunction is tolerated and consequential, and it is **not** grounds for a germline cancer flag: no established tumour risk for Imagawa-Matsumoto syndrome was found. No panel sets `reportGermline` on SUZ12, which is the right call on current evidence. NF1-region deletions are a separate matter, where a germline event does matter for a different reason.
+Rare heterozygous SUZ12 variants cause a Weaver-like overgrowth phenotype, now named Imagawa-Matsumoto syndrome ([PMID:31736240](https://pubmed.ncbi.nlm.nih.gov/31736240/)), and SUZ12 haploinsufficiency from a 1.4-Mb 17q11.2 deletion produces overgrowth with intellectual disability ([PMID:36544348](https://pubmed.ncbi.nlm.nih.gov/36544348/)). This is useful corroboration that SUZ12 hypofunction is tolerated and consequential, and it is **not** grounds for a germline cancer flag: no established tumour risk for Imagawa-Matsumoto syndrome was found. No panel sets `germline` on SUZ12, which is the right call on current evidence. NF1-region deletions are a separate matter, where a germline event does matter for a different reason.
 
 ## Events
 
 ### truncating — supporting (high)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, haematological — **not paediatric**
+Groups: adult_solid, haematological — **not paediatric**
 
 **Supporting**
 
@@ -89,11 +100,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, haematological �
 - None found. Searched for passenger/artefact/reappraisal framings and for the loss-of-a-negative-regulator trap (where deleting a repressive element reads as LOF but is activating). The trap does **not** apply: PRC2 is itself a repressor, so losing SUZ12 *derepresses* its targets — the literature establishes the direction directly through H3K27me3 loss and target derepression ([PMID:25240281](https://pubmed.ncbi.nlm.nih.gov/25240281/)) rather than by inference from the variant class. SUZ12 is also not a Lawrence-2013-style long-gene artefact candidate; its support is functional, not recurrence-only ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)).
 - The one genuine counter-signal is therapeutic rather than aetiological: PRC2-loss T-ALL is chemoresistant ([PMID:30404791](https://pubmed.ncbi.nlm.nih.gov/30404791/)), so a truncating SUZ12 call carries prognostic weight that a "tumour suppressor lost" report does not convey.
 
-**The paediatric gap.** ITCC_PEAD does not set these flags. Every citation above that bears on a childhood cancer is a truncating or deletion event, so the paediatric panel is blind to SUZ12's actual paediatric lesion.
+**The paediatric gap.** Paediatric reporting does not cover these events. Every citation above that bears on a childhood cancer is a truncating or deletion event, so paediatric reporting is blind to SUZ12's actual paediatric lesion.
 
 ### deletion — supporting (high)
 
-Flags: `reportDeletion` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting**
 
@@ -106,7 +117,7 @@ Flags: `reportDeletion` · Groups: adult_solid, haematological, paediatric
 
 ### disruption — mixed (high)
 
-Flags: `reportDisruption` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting**
 
@@ -117,12 +128,12 @@ Flags: `reportDisruption` · Groups: adult_solid, haematological, paediatric
 
 **Refuting**
 
-- `reportDisruption` reports gene-body breakage as loss of function. For SUZ12 the clinically dominant structural event is a **named, diagnostic fusion** that classifies the tumour as low-grade ESS ([PMID:26879382](https://pubmed.ncbi.nlm.nih.gov/26879382/)). A disruption call at the SUZ12 breakpoint is not wrong about the sign, but it reports the wrong fact — a fusion flag is what this gene needs.
+- `disruption` reports gene-body breakage as loss of function. For SUZ12 the clinically dominant structural event is a **named, diagnostic fusion** that classifies the tumour as low-grade ESS ([PMID:26879382](https://pubmed.ncbi.nlm.nih.gov/26879382/)). A disruption call at the SUZ12 breakpoint is not wrong about the sign, but it reports the wrong fact — a fusion flag is what this gene needs.
 - Breakpoints in the 17q11.2 paralogous region recur for architectural reasons ([PMID:24385046](https://pubmed.ncbi.nlm.nih.gov/24385046/)), so not every SUZ12 structural call is a selected driver event.
 
 ### missense — supporting (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting**
 
@@ -136,7 +147,7 @@ Flags: `reportMissense` · Groups: adult_solid, haematological, paediatric
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, haematological, paediatric
+Groups: adult_solid, haematological, paediatric
 
 **Supporting**
 
@@ -148,7 +159,7 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid, haematological, paediatric
 
 ### amplification — untested (low)
 
-Flags: `reportAmplification` · Groups: paediatric only
+Groups: paediatric only
 
 **Supporting**
 
@@ -207,7 +218,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:23512, read 2026-12-04",
   "generated": "2026-12-04",
   "verdict": "established",
-  "summary": "SUZ12 is an established tumour suppressor: loss-of-function inactivates PRC2 in up to 92% of malignant peripheral nerve sheath tumours and in 25% of T-ALL. Six of seven panels get the sign right; ITCC_PEAD calls it ONCO in paediatric cancer and therefore sets no truncating flag, so the paediatric panel cannot report the loss-of-function event that defines SUZ12 in childhood T-ALL and NF1-associated MPNST, while flagging an amplification for which no literature exists.",
+  "summary": "SUZ12 is an established tumour suppressor: loss-of-function inactivates PRC2 in up to 92% of malignant peripheral nerve sheath tumours and in 25% of T-ALL. Six of the seven curated calls get the sign right; paediatric curation calls it ONCO and therefore reports no truncating event, so paediatric reporting cannot capture the loss-of-function event that defines SUZ12 in childhood T-ALL and NF1-associated MPNST, while flagging an amplification for which no literature exists.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -254,10 +265,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "haematological"
@@ -275,13 +282,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:30404791"
       ],
-      "note": "Strongly supported in adult solid and haematological settings; the negative-regulator trap does not apply because PRC2 is itself a repressor and the direction is established directly through H3K27me3 loss. ITCC_PEAD does not set these flags, which is the central finding of this review."
+      "note": "Strongly supported in adult solid and haematological settings; the negative-regulator trap does not apply because PRC2 is itself a repressor and the direction is established directly through H3K27me3 loss. Paediatric reporting does not cover these events, which is the central finding of this review."
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -300,9 +304,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -323,9 +324,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -344,9 +342,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "haematological",
@@ -360,9 +355,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -382,421 +374,136 @@ Citation metadata from PubMed.
       "note": "A dedicated search returned no report of SUZ12 amplification in any tumour; every pro-tumour finding is IHC protein over-expression rather than a copy-number gain, and the paediatric direction in T-ALL and MPNST is loss."
     }
   ],
-  "panel_claims": {
-    "gene": "SUZ12",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "intogen-haematological",
-        "name": "IntOGen haematological drivers",
-        "version": "1.0.0",
-        "group": "haematological",
-        "vendor": "oncocommons",
-        "creator": "OncoCommons",
-        "file": "haematological/oncocommons/intogen-haematological.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "haematological",
-        "panels": [
-          "intogen-haematological"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 14 entries, best 2 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 5 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "cancerhotspots v2: codon R101 q=0.000128",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:25240281",

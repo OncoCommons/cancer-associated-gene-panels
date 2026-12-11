@@ -1,20 +1,31 @@
 # FGF19 — evidence as a cancer driver
 
-FGF19 is a secreted FGF19-subfamily ligand at 11q13.3, the hormone that signals through FGFR4/β-Klotho to repress hepatic bile acid synthesis. It sits a few hundred kilobases from CCND1, inside one of the most frequently amplified regions in human cancer, which makes the obvious question the right one: when 11q13 is amplified, is FGF19 a driver or a passenger? The answer turns out to depend entirely on the tumour type, and it is unusually well settled. In hepatocellular carcinoma FGF19 is a genuine, clinically validated driver — an RNAi screen placed it alongside CCND1 as a driver of the same amplicon, transgenic expression causes liver tumours in mice, amplification in a 989-patient cohort is independently prognostic, and an FGFR4 inhibitor produced responses in FGF19-positive patients and none at all in FGF19-negative ones. Outside the liver the picture inverts: in oral squamous cell carcinoma the 11q13 amplicon overexpresses almost every gene it contains *except* FGF3, FGF4 and FGF19. The flag that most needs attention is not the amplification call — it is TSO500_AS, which classifies FGF19 as a tumour suppressor and asks for hotspots, truncating variants and deletions. Nothing in the literature supports that.
+FGF19 is a secreted FGF19-subfamily ligand at 11q13.3, the hormone that signals through FGFR4/β-Klotho to repress hepatic bile acid synthesis. It sits a few hundred kilobases from CCND1, inside one of the most frequently amplified regions in human cancer, which makes the obvious question the right one: when 11q13 is amplified, is FGF19 a driver or a passenger? The answer turns out to depend entirely on the tumour type, and it is unusually well settled. In hepatocellular carcinoma FGF19 is a genuine, clinically validated driver — an RNAi screen placed it alongside CCND1 as a driver of the same amplicon, transgenic expression causes liver tumours in mice, amplification in a 989-patient cohort is independently prognostic, and an FGFR4 inhibitor produced responses in FGF19-positive patients and none at all in FGF19-negative ones. Outside the liver the picture inverts: in oral squamous cell carcinoma the 11q13 amplicon overexpresses almost every gene it contains *except* FGF3, FGF4 and FGF19. The claim that most needs attention is not the amplification call — it is a competing tumour-suppressor classification, asking for hotspots, truncating variants and deletions. Nothing in the literature supports that.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-02 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports a class disagreement, and it is the central finding of this file.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | amplification, expression (3.0.0 only) |
-| `adult_solid` | TSO500_AS 2.3.0 | **TSG** | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | amplification |
-
-Two further facts from the panel files matter here. First, FGF19 is **absent from Hartwig_AS 5.34** and present from 2.0.0 onward, while **FGF3 is present in 5.34 and gone from 2.0.0 onward** — Hartwig swapped one 11q13 FGF ligand for the other, and (as the FGF3 file in this folder argues) swapped the unsupported one out for the supported one. CCND1 is on every panel throughout. Second, TSO500_AS and ITCC_PEAD carry CCND1, FGF3, FGF4 *and* FGF19, so a single 11q13 amplification will raise four genes on those panels.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 9 entries, best 11 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 2 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -32,13 +43,13 @@ No panel in this repository lists FGF19 in the haematological group, so no haema
 
 ### Paediatric — ONCO, low confidence (hepatoblastoma, functional only)
 
-There is real paediatric evidence, and it is not about amplification. Secretome mass spectrometry of a hepatoblastoma cell line identified FGF19 as a specific secreted product; silencing it with shRNA, neutralising it with antibody, or blocking FGFR kinase each inhibited hepatoblastoma growth, and FGF19 pathway activity correlated with tumour aggressiveness — an autocrine loop rather than a copy-number event [PMID:27382436](https://pubmed.ncbi.nlm.nih.gov/27382436/). Hepatoblastoma is the commonest childhood liver cancer, so the mechanism is credible in the setting, but the panel flag is `reportAmplification` and nobody has reported FGF19 amplification frequency in a paediatric cohort.
+There is real paediatric evidence, and it is not about amplification. Secretome mass spectrometry of a hepatoblastoma cell line identified FGF19 as a specific secreted product; silencing it with shRNA, neutralising it with antibody, or blocking FGFR kinase each inhibited hepatoblastoma growth, and FGF19 pathway activity correlated with tumour aggressiveness — an autocrine loop rather than a copy-number event [PMID:27382436](https://pubmed.ncbi.nlm.nih.gov/27382436/). Hepatoblastoma is the commonest childhood liver cancer, so the mechanism is credible in the setting, but the panel flag is `amplification` and nobody has reported FGF19 amplification frequency in a paediatric cohort.
 
 ## Events
 
 ### amplification — mixed (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -53,11 +64,11 @@ Flags: `reportAmplification` · Groups: adult_solid, paediatric
 - The 11q13-q14 amplicon has multiple cores and several competing candidate drivers; which gene is driving cannot be assumed from co-amplification. *Genes Chromosomes Cancer* 2013 — [PMID:23225572](https://pubmed.ncbi.nlm.nih.gov/23225572/)
 - In breast cancer the amplicon resolves into three cores, with oestrogen receptor status tracking the central CCND1 core and co-amplification with 8p12 implicating S6K2 and 4EBP1 rather than the FGF ligands. *Genes Chromosomes Cancer* 2011 — [PMID:21748818](https://pubmed.ncbi.nlm.nih.gov/21748818/)
 
-This is the entry the panel maintainers should read twice. Both sides are solid; they simply describe different tumours. A `reportAmplification=TRUE` flag applied across all adult solid tumours is correct for hepatocellular carcinoma and, on the published evidence, wrong for squamous head and neck and oral cancer, where the same amplicon raises FGF19 copy number without raising its expression.
+This is the entry the panel maintainers should read twice. Both sides are solid; they simply describe different tumours. A `amplification` flag applied across all adult solid tumours is correct for hepatocellular carcinoma and, on the published evidence, wrong for squamous head and neck and oral cancer, where the same amplicon raises FGF19 copy number without raising its expression.
 
 ### expression — supporting (high)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -69,11 +80,11 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found.
 
-Of all the flags on this gene across all the panels, `reportHighExpression` (Hartwig_AS 3.0.0 only) is the best match to how FGF19 is actually used clinically. The ligand acts in trans — the transgenic mouse makes FGF19 in muscle and gets liver tumours — so expression level, not copy number, is the quantity that maps to biology and to drug response.
+Of all the events reported on this gene, `expression` is the best match to how FGF19 is actually used clinically. The ligand acts in trans — the transgenic mouse makes FGF19 in muscle and gets liver tumours — so expression level, not copy number, is the quantity that maps to biology and to drug response.
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -81,7 +92,7 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -89,7 +100,7 @@ Flags: `reportMissense` · Groups: adult_solid
 
 ### truncating — untested (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -97,7 +108,7 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -105,7 +116,7 @@ Flags: `reportDisruption` · Groups: adult_solid
 
 ### deletion — refuting (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -156,7 +167,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-02",
   "verdict": "established",
-  "summary": "FGF19 is an established oncogenic driver in hepatocellular carcinoma — amplification at 11q13.3 drives FGFR4 signalling, transgenic expression causes liver tumours, and an FGFR4 inhibitor produced responses only in FGF19-positive patients. Outside the liver it behaves like a passenger of the CCND1 amplicon, and TSO500_AS's tumour-suppressor classification has no support at all.",
+  "summary": "FGF19 is an established oncogenic driver in hepatocellular carcinoma — amplification at 11q13.3 drives FGFR4 signalling, transgenic expression causes liver tumours, and an FGFR4 inhibitor produced responses only in FGF19-positive patients. Outside the liver it behaves like a passenger of the CCND1 amplicon, and a competing tumour-suppressor classification has no support at all.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -197,9 +208,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -221,9 +229,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -239,9 +244,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -253,9 +255,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -267,10 +266,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -282,9 +277,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -296,9 +288,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -312,216 +301,136 @@ Citation metadata from PubMed.
       "note": "Homozygous deletion inverts the gene's established mode of action: knocking FGF19 down suppresses amplified HCC cells and blocking the pathway is the therapy, so loss is not the oncogenic event."
     }
   ],
-  "panel_claims": {
-    "gene": "FGF19",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "amplification",
-          "expression",
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 9 entries, best 11 citation(s), 1 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 2 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:12057932",

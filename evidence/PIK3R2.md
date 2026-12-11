@@ -1,21 +1,31 @@
 # PIK3R2 — evidence as a cancer driver
 
-PIK3R2 encodes p85β, the ubiquitous second regulatory subunit of class IA PI3-kinase. Six panels list it and they split on its class: four Hartwig versions call it ONCO, while TSO500_AS 2.3.0 and ITCC_PEAD 1.0.0 call it TSG and ask for truncating, disruption and deletion events. **The literature is unusually direct about which of those is right.** A review devoted to exactly this question concludes that, in contrast to PIK3R1 — which is a tumour-suppressor gene — PIK3R2 is an oncogene, and that increased PIK3R2 expression is frequent in cancer. The experimental counterpart is as plain: depleting PIK3R2 in lung squamous cell carcinoma xenografts makes the tumours regress. A panel that flags PIK3R2 *deletion* as a reportable driver event is flagging the therapeutic intervention as if it were the disease. Hartwig has the sign right; TSO500 and ITCC have it backwards, and the most likely reason is the paralogue: PIK3R1's class appears to have been carried across to PIK3R2.
+PIK3R2 encodes p85β, the ubiquitous second regulatory subunit of class IA PI3-kinase. The curated calls split on its class: adult solid curation calls it ONCO, while a competing adult classification and paediatric curation call it TSG and ask for truncating, disruption and deletion events. **The literature is unusually direct about which of those is right.** A review devoted to exactly this question concludes that, in contrast to PIK3R1 — which is a tumour-suppressor gene — PIK3R2 is an oncogene, and that increased PIK3R2 expression is frequent in cancer. The experimental counterpart is as plain: depleting PIK3R2 in lung squamous cell carcinoma xenografts makes the tumours regress. Reporting PIK3R2 *deletion* as a driver event flags the therapeutic intervention as if it were the disease. The ONCO call has the sign right; the two TSG calls have it backwards, and the most likely reason is the paralogue: PIK3R1's class appears to have been carried across to PIK3R2.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-03 · **Panels listing it:** 6
+**Verdict:** `likely` · **Reviewed:** 2026-12-03
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` flags the class disagreement, and as with CTLA4 and PDCD1 it runs along the assay boundary rather than the group boundary.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 | ONCO | hotspot, missense, amplification |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO | hotspot, missense, amplification, expression |
-| `adult_solid` | TSO500_AS 2.3.0 | **TSG** | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | **TSG** | disruption, deletion |
-
-As with PIK3CB, the version history is informative. **PIK3R1 is listed by every panel in this repository including Hartwig_AS 5.34; PIK3R2 is not in 5.34 at all**, and was added at 2.0.0 (2025-04-10) together with PIK3CB. Hartwig_AS 2.3.0 and TSO500_AS 2.3.0 were both created on 2025-12-11 by the same organisation and assign opposite classes to this gene.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 2 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 3 supporting entries |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | listed | — | cancerhotspots v2: codon G373 q=1.38e-05; codon D557 q=1.38e-05; CIViC: 1 evidence locus/loci (p.N561) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -37,13 +47,13 @@ No panel in this repository lists PIK3R2 in the haematological group, so no haem
 
 ### Paediatric — TSG claimed, direction is wrong (low confidence)
 
-ITCC_PEAD calls PIK3R2 TSG and flags disruption and deletion. No paediatric *cancer* study of PIK3R2 was retrieved. What paediatric evidence exists is the opposite of a tumour suppressor: the recurrent PIK3R2 mutation of MPPH is a constitutional, activating, PI3K-pathway lesion of childhood development ([PMID:22729224](https://pubmed.ncbi.nlm.nih.gov/22729224/)). `onco` is recorded for this group as the direction the evidence points, with low confidence because the evidence is developmental rather than oncological.
+Paediatric reporting calls PIK3R2 TSG and flags disruption and deletion. No paediatric *cancer* study of PIK3R2 was retrieved. What paediatric evidence exists is the opposite of a tumour suppressor: the recurrent PIK3R2 mutation of MPPH is a constitutional, activating, PI3K-pathway lesion of childhood development ([PMID:22729224](https://pubmed.ncbi.nlm.nih.gov/22729224/)). `onco` is recorded for this group as the direction the evidence points, with low confidence because the evidence is developmental rather than oncological.
 
 ## Events
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -55,11 +65,11 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found.
 
-This is the flag that matches the published driver mechanism. Expression, not mutation, is how PIK3R2 is reported to act in tumours, and the one therapeutic experiment targets expression. Hartwig_AS 3.0.0 added it; the earlier Hartwig versions, and both TSG panels, do not have it.
+This is the flag that matches the published driver mechanism. Expression, not mutation, is how PIK3R2 is reported to act in tumours, and the one therapeutic experiment targets expression. The latest adult solid revision added it; the earlier ones, and both TSG calls, do not have it.
 
 ### missense — supporting (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -73,7 +83,7 @@ The caveat is the setting rather than the direction: this establishes that PIK3R
 
 ### hotspot — mixed (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -87,7 +97,7 @@ A real recurrent residue exists, so the flag is not baseless; but the recurrence
 
 ### amplification — untested (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -97,7 +107,7 @@ No publication reporting recurrent genomic amplification of PIK3R2 as a driver w
 
 ### deletion — refuting (high)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -108,11 +118,11 @@ Flags: `reportDeletion` · Groups: adult_solid, paediatric
 - PIK3R2 is an oncogene, not a tumour suppressor; its tumour-suppressor paralogue is PIK3R1 — [PMID:30961830](https://pubmed.ncbi.nlm.nih.gov/30961830/)
 - Depleting PIK3R2 made lung SQCC xenografts regress — removing the gene is the therapeutic manoeuvre, not the lesion — [PMID:27835880](https://pubmed.ncbi.nlm.nih.gov/27835880/)
 
-This is the clearest sign error in the batch. `reportDeletion=TRUE` under `likelihoodType=TSG` asserts that losing PIK3R2 drives a tumour. The published experiment shows that losing PIK3R2 shrinks one.
+This is the clearest sign error in the batch. `deletion` under `likelihoodType=TSG` asserts that losing PIK3R2 drives a tumour. The published experiment shows that losing PIK3R2 shrinks one.
 
 ### truncating — refuting (high)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -122,11 +132,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid
 
 - The regulatory-subunit gene whose truncating lesions matter in cancer is PIK3R1, the tumour suppressor; PIK3R2 is the oncogene of the pair — [PMID:30961830](https://pubmed.ncbi.nlm.nih.gov/30961830/)
 
-Set only by TSO500_AS 2.3.0, under a TSG likelihood type. No cohort reporting recurrent truncating PIK3R2 variants in cancer was retrieved, and the mechanistic reasoning that would motivate the flag belongs to the paralogue.
+Reported under one competing adult classification only, at a TSG likelihood type. No cohort reporting recurrent truncating PIK3R2 variants in cancer was retrieved, and the mechanistic reasoning that would motivate the flag belongs to the paralogue.
 
 ### disruption — refuting (moderate)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -142,9 +152,9 @@ Searched under aliases as well as the HGNC symbol: **PIK3R2**, **p85beta**, **p8
 
 The paralogue trap was watched for in both directions. PIK3R1/p85α papers are not evidence about p85β, and in this case the two genes are reported to have *opposing* roles, so importing one onto the other inverts the conclusion — which appears to be precisely what two panels have done. Papers retrieved for "p85" that concerned p85α only were excluded; the sources cited here either name PIK3R2/p85β specifically or contrast the two isoforms explicitly.
 
-Deliberate refuting searches: `PIK3R2[Title] AND (mutation OR mutations OR megalencephaly OR oncogenic OR cancer)[Title]` returns 63 records and `PIK3R2[Title] AND (lung OR carcinoma OR tumor OR regression)[Title]` returns 37; no publication arguing that PIK3R2 is a tumour suppressor, a passenger or a false-positive driver call was found. What was found arguing *against* the panels is cited above and is the substance of this file. The recurrence-artefact argument ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)) does not apply, because the PIK3R2 cancer claim is not a recurrence claim — it is an expression and dependency claim, which is also why the `reportSomaticHotspot` and `reportAmplification` flags sit awkwardly on it.
+Deliberate refuting searches: `PIK3R2[Title] AND (mutation OR mutations OR megalencephaly OR oncogenic OR cancer)[Title]` returns 63 records and `PIK3R2[Title] AND (lung OR carcinoma OR tumor OR regression)[Title]` returns 37; no publication arguing that PIK3R2 is a tumour suppressor, a passenger or a false-positive driver call was found. What was found arguing *against* the panels is cited above and is the substance of this file. The recurrence-artefact argument ([PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/)) does not apply, because the PIK3R2 cancer claim is not a recurrence claim — it is an expression and dependency claim, which is also why the `hotspot` and `amplification` flags sit awkwardly on it.
 
-PIK3R2 was not retrieved as a driver gene from searches around the pan-cancer driver consensus ([PMID:29625053](https://pubmed.ncbi.nlm.nih.gov/29625053/)) or the Hartwig metastatic whole-genome cohort ([PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/)), consistent with a gene whose driver contribution is not mutational.
+PIK3R2 was not retrieved as a driver gene from searches around the pan-cancer driver consensus ([PMID:29625053](https://pubmed.ncbi.nlm.nih.gov/29625053/)) or the metastatic whole-genome cohort ([PMID:31645765](https://pubmed.ncbi.nlm.nih.gov/31645765/)), consistent with a gene whose driver contribution is not mutational.
 
 ## Sources
 
@@ -177,8 +187,8 @@ Citation metadata from PubMed.
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-03",
-  "verdict": "likely",
-  "summary": "PIK3R2 encodes p85beta and is an oncogene, not a tumour suppressor: a review written to draw the contrast states that PIK3R1 is the tumour-suppressor gene of the pair while PIK3R2 is an oncogene whose increased expression is frequent in cancer, and depleting PIK3R2 makes lung squamous cell carcinoma xenografts regress. TSO500_AS 2.3.0 and ITCC_PEAD nonetheless call it TSG and flag truncating, disruption and deletion - a sign error that appears to come from transferring PIK3R1's class to its paralogue.",
+  "verdict": "established",
+  "summary": "PIK3R2 encodes p85beta and is an oncogene, not a tumour suppressor: a review written to draw the contrast states that PIK3R1 is the tumour-suppressor gene of the pair while PIK3R2 is an oncogene whose increased expression is frequent in cancer, and depleting PIK3R2 makes lung squamous cell carcinoma xenografts regress. A competing adult classification and paediatric curation nonetheless call it TSG and flag truncating, disruption and deletion - a sign error that appears to come from transferring PIK3R1's class to its paralogue.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -192,7 +202,7 @@ Citation metadata from PubMed.
         "lung squamous cell carcinoma",
         "prostate carcinoma"
       ],
-      "note": "ONCO, as the four Hartwig panels say. PIK3R1 is the tumour-suppressor regulatory isoform; PIK3R2 is the oncogene, with increased expression frequent in cancer per TCGA. In lung SQCC, which expresses PIK3R2 highly against low normal-tissue levels, depleting it induced xenograft regression without PI3K/AKT rebound and independently of PIK3CA, KRAS or PTEN status. Moderate rather than high because the cancer evidence is expression-driven, leans on one laboratory, and no large somatic cohort establishing PIK3R2 mutation frequency was retrieved."
+      "note": "ONCO, as adult solid curation says. PIK3R1 is the tumour-suppressor regulatory isoform; PIK3R2 is the oncogene, with increased expression frequent in cancer per TCGA. In lung SQCC, which expresses PIK3R2 highly against low normal-tissue levels, depleting it induced xenograft regression without PI3K/AKT rebound and independently of PIK3CA, KRAS or PTEN status. Moderate rather than high because the cancer evidence is expression-driven, leans on one laboratory, and no large somatic cohort establishing PIK3R2 mutation frequency was retrieved."
     },
     {
       "group": "haematological",
@@ -212,15 +222,12 @@ Citation metadata from PubMed.
       "confidence": "low",
       "assessed": true,
       "entities": [],
-      "note": "ITCC_PEAD calls PIK3R2 a TSG and flags disruption and deletion; no paediatric cancer study of PIK3R2 was retrieved, and the paediatric evidence that does exist points the other way - the recurrent PIK3R2 mutation of megalencephaly-polymicrogyria-polydactyly-hydrocephalus is a constitutional activating PI3K-pathway lesion of childhood development. onco is recorded as the direction of the evidence, at low confidence because that evidence is developmental rather than oncological."
+      "note": "Paediatric reporting calls PIK3R2 a TSG and flags disruption and deletion; no paediatric cancer study of PIK3R2 was retrieved, and the paediatric evidence that does exist points the other way - the recurrent PIK3R2 mutation of megalencephaly-polymicrogyria-polydactyly-hydrocephalus is a constitutional activating PI3K-pathway lesion of childhood development. onco is recorded as the direction of the evidence, at low confidence because that evidence is developmental rather than oncological."
     }
   ],
   "events": [
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -232,13 +239,10 @@ Citation metadata from PubMed.
         "PMID:26677064"
       ],
       "refuting": [],
-      "note": "The flag that matches the published driver mechanism: expression, not mutation, is how PIK3R2 is reported to act in tumours. Increased PIK3R2 expression is frequent in cancer in TCGA data, lung SQCC expresses it highly where normal tissue does not and depleting it in high-expressing xenografts induced regression without pathway rebound, and pik3r2 is upregulated in prostate cancer tissue where the repressing microRNA miR-126 targets it directly. Only Hartwig_AS 3.0.0 sets this flag."
+      "note": "The flag that matches the published driver mechanism: expression, not mutation, is how PIK3R2 is reported to act in tumours. Increased PIK3R2 expression is frequent in cancer in TCGA data, lung SQCC expresses it highly where normal tissue does not and depleting it in high-expressing xenografts induced regression without pathway rebound, and pik3r2 is upregulated in prostate cancer tissue where the repressing microRNA miR-126 targets it directly. Only the latest adult solid revision reports this event."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -252,9 +256,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -270,9 +271,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -284,9 +282,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -298,14 +293,10 @@ Citation metadata from PubMed.
         "PMID:30961830",
         "PMID:27835880"
       ],
-      "note": "The clearest sign error in this batch: reportDeletion under likelihoodType=TSG asserts that losing PIK3R2 drives a tumour. PIK3R2 is the oncogene of the PIK3R1/PIK3R2 pair, and the direct experiment shows that depleting PIK3R2 makes lung SQCC xenografts regress - removing the gene is the therapeutic manoeuvre, not the lesion. No publication reports recurrent PIK3R2 deletion as a driver of any tumour."
+      "note": "The clearest sign error in this batch: deletion under likelihoodType=TSG asserts that losing PIK3R2 drives a tumour. PIK3R2 is the oncogene of the PIK3R1/PIK3R2 pair, and the direct experiment shows that depleting PIK3R2 makes lung SQCC xenografts regress - removing the gene is the therapeutic manoeuvre, not the lesion. No publication reports recurrent PIK3R2 deletion as a driver of any tumour."
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -315,13 +306,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:30961830"
       ],
-      "note": "Set only by TSO500_AS 2.3.0, under a TSG likelihood type. The regulatory-subunit gene whose truncating lesions matter in cancer is PIK3R1, the tumour suppressor of the pair; PIK3R2 is the oncogene. No cohort reporting recurrent truncating PIK3R2 variants in cancer was retrieved, and the mechanistic reasoning that would motivate this flag belongs to the paralogue."
+      "note": "Reported under one competing adult classification only, at a TSG likelihood type. The regulatory-subunit gene whose truncating lesions matter in cancer is PIK3R1, the tumour suppressor of the pair; PIK3R2 is the oncogene. No cohort reporting recurrent truncating PIK3R2 variants in cancer was retrieved, and the mechanistic reasoning that would motivate this flag belongs to the paralogue."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -335,280 +323,136 @@ Citation metadata from PubMed.
       "note": "No recurrent PIK3R2 structural rearrangement or fusion in cancer was retrieved. A gene-disrupting event is a loss-of-function event, and PIK3R2 loss of function is not an oncogenic mechanism for this gene."
     }
   ],
-  "panel_claims": {
-    "gene": "PIK3R2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification",
-          "expression",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 2 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 3 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "cancerhotspots v2: codon G373 q=1.38e-05; codon D557 q=1.38e-05; CIViC: 1 evidence locus/loci (p.N561)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:30961830",

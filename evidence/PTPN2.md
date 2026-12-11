@@ -1,19 +1,8 @@
 # PTPN2 — evidence as a cancer driver
 
-PTPN2 (protein tyrosine phosphatase non-receptor type 2, published almost everywhere as **TC-PTP**) is a cytosolic phosphatase that dephosphorylates JAK1, JAK3, STAT1/5/6 and several receptor tyrosine kinases. Its cancer role is uncontested and it runs in one direction: **loss of PTPN2 releases JAK/STAT signalling, and loss is the oncogenic event.** Focal deletion of the locus was found in T-cell acute lymphoblastic leukaemia and then confirmed in a 430-patient adult and paediatric cohort at 8% incidence, co-occurring with TLX1 deregulation and gain-of-function alterations in the IL7R/JAK-STAT pathway; copy loss is also present in 15-18% of breast cancers. This is a genuine case where a tumour suppressor is doing exactly what the label says, so the usual trap in this repository — a truncation that removes a negative regulatory element and therefore *activates* a gene — does not apply here. The single most important caveat is the opposite one: the ITCC paediatric panel sets `reportAmplification=TRUE` on a gene it simultaneously classifies as a TSG, and nothing in the literature supports reporting PTPN2 copy gain.
+PTPN2 (protein tyrosine phosphatase non-receptor type 2, published almost everywhere as **TC-PTP**) is a cytosolic phosphatase that dephosphorylates JAK1, JAK3, STAT1/5/6 and several receptor tyrosine kinases. Its cancer role is uncontested and it runs in one direction: **loss of PTPN2 releases JAK/STAT signalling, and loss is the oncogenic event.** Focal deletion of the locus was found in T-cell acute lymphoblastic leukaemia and then confirmed in a 430-patient adult and paediatric cohort at 8% incidence, co-occurring with TLX1 deregulation and gain-of-function alterations in the IL7R/JAK-STAT pathway; copy loss is also present in 15-18% of breast cancers. This is a genuine case where a tumour suppressor is doing exactly what the label says, so the usual trap in this repository — a truncation that removes a negative regulatory element and therefore *activates* a gene — does not apply here. The single most important caveat is the opposite one: paediatric reporting sets `amplification` on a gene it simultaneously classifies as a TSG, and nothing in the literature supports reporting PTPN2 copy gain.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-04 · **Panels listing it:** 5
-
-## Panel claims
-
-Five panels list PTPN2 across two cancer type groups, and they agree on the class (TSG) while disagreeing sharply on which events to report.
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0, 2.2.0, 2.3.0, 3.0.0 | TSG | deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | TSG | hotspot, missense, truncating, disruption, amplification, deletion |
-
-All four Hartwig versions are identical: `reportDeletion` and nothing else. ITCC_PEAD turns on everything.
+**Verdict:** `established` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -35,11 +24,34 @@ The unrestricted search maps through the `ptpn2 protein human` supplementary con
 
 OncoKB carries PTPN2 in its curated gene list but annotates it **neither oncogene nor TSG**, with no therapeutic level — read from `allCuratedGenes` on 2026-12-04. COSMIC Cancer Gene Census and IntOGen gene pages could not be retrieved programmatically in this environment, so this review rests on the primary literature plus OncoKB.
 
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 8 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | TSG | Gene Type: TSG |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
+
 ## Gene class by cancer type
 
 ### Adult solid tumours — TSG, moderate confidence
 
-PTPN2 behaves as a tumour suppressor in solid tissue, but the evidence is expression- and copy-number-based rather than driver-discovery-based. In a pre-menopausal breast cancer cohort, low PTPN2 protein was found in 110 of 219 tumours (50.2%) and gene copy loss in 33 of 214 (15.4%), with low protein associated with higher relapse in Luminal A and HER2-positive but not triple-negative disease; knockdown altered Met, Akt, Erk and STAT3 phosphorylation in a subtype-dependent way ([PMID:31025094](https://pubmed.ncbi.nlm.nih.gov/31025094/)). No adult solid-tumour driver-discovery cohort I could find names PTPN2 as a significantly mutated gene, which is consistent with the Hartwig panels reporting deletion alone and nothing else.
+PTPN2 behaves as a tumour suppressor in solid tissue, but the evidence is expression- and copy-number-based rather than driver-discovery-based. In a pre-menopausal breast cancer cohort, low PTPN2 protein was found in 110 of 219 tumours (50.2%) and gene copy loss in 33 of 214 (15.4%), with low protein associated with higher relapse in Luminal A and HER2-positive but not triple-negative disease; knockdown altered Met, Akt, Erk and STAT3 phosphorylation in a subtype-dependent way ([PMID:31025094](https://pubmed.ncbi.nlm.nih.gov/31025094/)). No adult solid-tumour driver-discovery cohort I could find names PTPN2 as a significantly mutated gene, which is consistent with adult solid reporting covering deletion alone and nothing else.
 
 A context-dependent complication deserves recording rather than hiding: myeloid-specific PTPN2 deletion in mice *protects* from colitis-associated tumour formation through IL-1β-dependent inflammasome activation ([PMID:29444435](https://pubmed.ncbi.nlm.nih.gov/29444435/)). That is a stromal/immune-compartment effect, not a statement about tumour-cell PTPN2 copy number, and it does not change the somatic call — but it does mean "PTPN2 loss is bad" is not universally true across compartments.
 
@@ -49,13 +61,13 @@ No panel in this repository lists PTPN2 in the haematological group, so no haema
 
 ### Paediatric — TSG, moderate confidence
 
-The paediatric evidence is T-ALL and it is good. Multiplex ligation-dependent probe amplification across 430 patients — 216 adults on GRAALL03/05 and 214 children on FRALLE2000 — found PTPN2 deletion in 8% overall, 9% of adults and 6% of children, associated with αβ lineage and TLX1 deregulation, positively correlated with gain-of-function alterations in IL7R/JAK-STAT and with PHF6 and WT1 mutations, and mutually exclusive with PTEN deletion ([PMID:31270080](https://pubmed.ncbi.nlm.nih.gov/31270080/)). The paediatric rate is measured directly in children, so this is not an adult call carried across. What *is* carried across without support is the rest of the ITCC flag set.
+The paediatric evidence is T-ALL and it is good. Multiplex ligation-dependent probe amplification across 430 patients — 216 adults on GRAALL03/05 and 214 children on FRALLE2000 — found PTPN2 deletion in 8% overall, 9% of adults and 6% of children, associated with αβ lineage and TLX1 deregulation, positively correlated with gain-of-function alterations in IL7R/JAK-STAT and with PHF6 and WT1 mutations, and mutually exclusive with PTEN deletion ([PMID:31270080](https://pubmed.ncbi.nlm.nih.gov/31270080/)). The paediatric rate is measured directly in children, so this is not an adult call carried across. What *is* carried across without support is the rest of the paediatric event set.
 
 ## Events
 
 ### deletion — supporting (high)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -70,7 +82,7 @@ Flags: `reportDeletion` · Groups: adult_solid, paediatric
 
 ### truncating — supporting (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -85,7 +97,7 @@ Truncating change is a genuine but minority route to PTPN2 loss. 2 of 39 is thin
 
 ### missense — supporting (low)
 
-Flags: `reportMissense` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -99,7 +111,7 @@ Low confidence on purpose. The mutations are dispersed, nobody has defined a fun
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -113,7 +125,7 @@ No publication found describes a recurrent somatic hotspot position in PTPN2 in 
 
 ### disruption — supporting (low)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -128,7 +140,7 @@ Flagged as supporting but at low confidence, and the reason is worth stating pla
 
 ### amplification — refuting (moderate)
 
-Flags: `reportAmplification` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -180,7 +192,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:5771, read 2026-12-04 (otheraliases via E-utilities esummary); cross-checked against HGNC:9650 via rest.genenames.org on 2026-12-04",
   "generated": "2026-12-04",
   "verdict": "established",
-  "summary": "PTPN2 (TC-PTP) is an established tumour suppressor: focal deletion of the locus removes a negative regulator of JAK/STAT and is recurrent in T-cell malignancy (8% of 430 T-ALL patients, comparably in adults and children), with copy loss also documented in breast cancer. Loss is the oncogenic event, so the ITCC panel's reportAmplification flag is the wrong sign.",
+  "summary": "PTPN2 (TC-PTP) is an established tumour suppressor: focal deletion of the locus removes a negative regulator of JAK/STAT and is recurrent in T-cell malignancy (8% of 430 T-ALL patients, comparably in adults and children), with copy loss also documented in breast cancer. Loss is the oncogenic event, so the paediatric amplification event is the wrong sign.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -222,9 +234,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -242,10 +251,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -260,9 +265,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -276,9 +278,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -290,9 +289,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -307,9 +303,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -324,191 +317,136 @@ Citation metadata from PubMed.
       "note": "Wrong sign. Every cohort and functional study points to loss of PTPN2 as the oncogenic event; gain of copy number has no published support as a driver event in any cancer, paediatric or adult."
     }
   ],
-  "panel_claims": {
-    "gene": "PTPN2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 8 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "TSG",
+      "detail": "Gene Type: TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:20473312",
@@ -621,7 +559,7 @@ Citation metadata from PubMed.
     {
       "id": "DB:oncokb-PTPN2",
       "type": "database",
-      "title": "OncoKB \u2014 PTPN2 is in the curated gene list (entrezGeneId 5771) but is annotated neither as oncogene nor as TSG (oncogene: null, tsg: null), with no sensitive or resistance therapeutic level. Read from allCuratedGenes on 2026-12-04.",
+      "title": "OncoKB — PTPN2 is in the curated gene list (entrezGeneId 5771) but is annotated neither as oncogene nor as TSG (oncogene: null, tsg: null), with no sensitive or resistance therapeutic level. Read from allCuratedGenes on 2026-12-04.",
       "journal": "",
       "year": 2026,
       "pmid": "",

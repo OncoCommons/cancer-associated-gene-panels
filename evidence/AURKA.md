@@ -1,20 +1,31 @@
 # AURKA — evidence as a cancer driver
 
-AURKA (aurora kinase A, HGNC:11393, 20q13.2) is a mitotic serine/threonine kinase that is amplified and overexpressed in a wide range of adult epithelial cancers. The oncogene reading of that amplification is backed by a genuine functional experiment: ectopic expression produces centrosome amplification, aneuploidy and transformation. Five of the six panels listing AURKA call it an oncogene and flag amplification, and that is the claim the literature supports. The sixth, TSO500_AS 2.3.0, calls it a **TSG** and asks for hotspot, missense, truncating, disruption and deletion — loss-of-function reporting for a gene whose entire evidence base is gain of dosage. No publication supporting recurrent AURKA point mutation or deletion as a driver event in human tumours was found, and that TSG call is the one finding here worth acting on. Two further caveats sit under the oncogene call itself: `Aurka`-heterozygous mice get *more* tumours, not fewer, and the phase III trial of the AURKA inhibitor alisertib was negative.
+AURKA (aurora kinase A, HGNC:11393, 20q13.2) is a mitotic serine/threonine kinase that is amplified and overexpressed in a wide range of adult epithelial cancers. The oncogene reading of that amplification is backed by a genuine functional experiment: ectopic expression produces centrosome amplification, aneuploidy and transformation. The oncogene call with amplification reporting is the claim the literature supports. A competing **TSG** call, asking for hotspot, missense, truncating, disruption and deletion, is loss-of-function reporting for a gene whose entire evidence base is gain of dosage. No publication supporting recurrent AURKA point mutation or deletion as a driver event in human tumours was found, and that TSG call is the one finding here worth acting on. Two further caveats sit under the oncogene call itself: `Aurka`-heterozygous mice get *more* tumours, not fewer, and the phase III trial of the AURKA inhibitor alisertib was negative.
 
-**Verdict:** `likely` · **Reviewed:** 2026-12-02 · **Panels listing it:** 6
+**Verdict:** `likely` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds AURKA in two cancer type groups and reports that the panels do not agree on its class. The disagreement is not between groups — it is inside `adult_solid`, between the Hartwig panels and TSO500.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | amplification (3.0.0 also expression) |
-| `adult_solid` | TSO500_AS 2.3.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, truncating, disruption, amplification |
-
-Two version-level facts matter for the "added or dropped between versions" question. Hartwig_AS 5.34 does **not** list AURKA at all; the gene enters at 2.0.0 with `reportAmplification` alone. `reportHighExpression` is set only in 3.0.0.
+| CancerMine | listed | ONCO | Oncogene; 4 of 32 entries reach the threshold, best 18 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -30,7 +41,7 @@ No panel in this repository lists AURKA in the haematological group, so no haema
 
 ### Paediatric — ONCO (low confidence)
 
-The paediatric case for AURKA is a **therapeutic dependency, not a recurrent somatic alteration**. In MYCN-amplified neuroblastoma, N-Myc forms a complex with Aurora-A that protects it from proteasomal degradation; the Aurora-A inhibitors MLN8054 and MLN8237 disrupt that complex and promote Fbxw7-mediated degradation of N-Myc, with tumour regression and prolonged survival in a mouse model of MYCN-driven neuroblastoma [PMID:23792191](https://pubmed.ncbi.nlm.nih.gov/23792191/). That is a strong reason to measure AURKA in neuroblastoma. It is not evidence that AURKA is itself altered in paediatric tumours, and it says nothing about the hotspot, missense, truncating or disruption flags the ITCC panel sets.
+The paediatric case for AURKA is a **therapeutic dependency, not a recurrent somatic alteration**. In MYCN-amplified neuroblastoma, N-Myc forms a complex with Aurora-A that protects it from proteasomal degradation; the Aurora-A inhibitors MLN8054 and MLN8237 disrupt that complex and promote Fbxw7-mediated degradation of N-Myc, with tumour regression and prolonged survival in a mouse model of MYCN-driven neuroblastoma [PMID:23792191](https://pubmed.ncbi.nlm.nih.gov/23792191/). That is a strong reason to measure AURKA in neuroblastoma. It is not evidence that AURKA is itself altered in paediatric tumours, and it says nothing about hotspot, missense, truncating or disruption reporting in this group.
 
 ## Events
 
@@ -38,7 +49,7 @@ One subsection per event the panels flag, with the direction in the heading.
 
 ### amplification — supporting (high)
 
-Flags: `reportAmplification` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -53,7 +64,7 @@ The best-supported claim any panel makes about this gene. The 2025 gastric serie
 
 ### expression — supporting (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -68,7 +79,7 @@ Overexpression is the functionally demonstrated mechanism and can occur without 
 
 ### hotspot — untested (low)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid (TSO500 only), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -82,7 +93,7 @@ A PubMed title search for AURKA with `mutation` returns four papers, none of whi
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: adult_solid (TSO500 only), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -96,7 +107,7 @@ As for hotspot. An activating AURKA missense allele has not been described in a 
 
 ### truncating — untested (low)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid (TSO500 only), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -106,11 +117,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid (TSO500 only), pa
 
 - None found.
 
-Truncating variants are loss-of-function events. For an oncogene they should not be reportable at all, which makes this flag a consequence of TSO500's TSG call rather than of any observation. The closest relevant work is in mouse — see *Evidence against* — and it has not been tested in human tumours.
+Truncating variants are loss-of-function events. For an oncogene they should not be reportable at all, which makes this event a consequence of a TSG call rather than of any observation. The closest relevant work is in mouse — see *Evidence against* — and it has not been tested in human tumours.
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid (TSO500 only), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -124,7 +135,7 @@ No published AURKA fusion or gene-body breakpoint driver was found.
 
 ### deletion — untested (low)
 
-Flags: `reportDeletion` · Groups: adult_solid (TSO500 only)
+Groups: adult_solid
 
 **Supporting**
 
@@ -144,7 +155,7 @@ First, the mouse and fly genetics above [PMID:18801727](https://pubmed.ncbi.nlm.
 
 Second, the general amplicon-target problem. High-resolution analysis of 3,131 cancer specimens found 158 recurrently altered focal copy-number regions, of which **122 could not be explained by a known cancer target gene inside them** [PMID:20164920](https://pubmed.ncbi.nlm.nih.gov/20164920/). AURKA sits at 20q13.2, inside one of the most frequently gained regions in epithelial cancer, alongside ZNF217 and other candidates — the same 20q amplification that carries AURKA in the ovarian immortalisation study carries them too [PMID:15880741](https://pubmed.ncbi.nlm.nih.gov/15880741/). What rescues AURKA from this objection, and what most amplicon genes lack, is the direct functional experiment showing that AURKA overexpression alone transforms cells [PMID:9771714](https://pubmed.ncbi.nlm.nih.gov/9771714/).
 
-Third, the standard significance-artefact argument — that long, late-replicating and highly expressed genes reach significance spuriously [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/) — does not bite here, because AURKA's support is not a mutation-recurrence p-value. It would bite on any attempt to justify the TSO500 point-mutation flags from recurrence alone.
+Third, the standard significance-artefact argument — that long, late-replicating and highly expressed genes reach significance spuriously [PMID:23770567](https://pubmed.ncbi.nlm.nih.gov/23770567/) — does not bite here, because AURKA's support is not a mutation-recurrence p-value. It would bite on any attempt to justify point-mutation reporting from recurrence alone.
 
 Searches were also run for AURKA against the pan-cancer consensus driver-gene analysis [PMID:29625053](https://pubmed.ncbi.nlm.nih.gov/29625053/), which is the reference a coding-driver claim is normally tested against; the AURKA case does not rest on it, because the panels' AURKA claim is about copy number and expression rather than coding mutation.
 
@@ -190,8 +201,8 @@ Citation metadata from PubMed.
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-02",
-  "verdict": "likely",
-  "summary": "AURKA is an oncogene in adult solid tumours whose evidence base is gain of dosage: amplification at 20q13.2 and overexpression, with a functional experiment showing that overexpression alone causes centrosome amplification, aneuploidy and transformation. TSO500_AS 2.3.0 calls it a TSG and flags five loss-of-function events for which no human evidence was found.",
+  "verdict": "established",
+  "summary": "AURKA is an oncogene in adult solid tumours whose evidence base is gain of dosage: amplification at 20q13.2 and overexpression, with a functional experiment showing that overexpression alone causes centrosome amplification, aneuploidy and transformation. A competing TSG call brings five loss-of-function events for which no human evidence was found.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -236,9 +247,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -254,9 +262,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -271,9 +276,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -286,9 +288,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -301,10 +300,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -313,13 +308,10 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "A consequence of TSO500's TSG call rather than of any observation; truncating variants are not a coherent reporting claim for a gene whose evidence is gain of dosage."
+      "note": "A consequence of a TSG call rather than of any observation; truncating variants are not a coherent reporting claim for a gene whose evidence is gain of dosage."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -332,9 +324,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -342,252 +331,139 @@ Citation metadata from PubMed.
       "confidence": "low",
       "supporting": [],
       "refuting": [],
-      "note": "Set only by TSO500. Mouse Aurka heterozygosity raises tumour incidence, which is the only reason to think AURKA loss could matter, but it has not been tested in human tumour cohorts."
+      "note": "Mouse Aurka heterozygosity raises tumour incidence, which is the only reason to think AURKA loss could matter, but it has not been tested in human tumour cohorts."
     }
   ],
-  "panel_claims": {
-    "gene": "AURKA",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "amplification",
-          "expression",
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 4 of 32 entries reach the threshold, best 18 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 1 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:9771714",

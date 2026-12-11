@@ -1,20 +1,33 @@
 # NOTCH3 — evidence as a cancer driver
 
-NOTCH3 is a real cancer gene whose sign depends on the tissue, and the panels in this repository have encoded both signs without saying so. Four Hartwig adult panels call it ONCO and flag hotspot, missense and amplification. TSO500_AS, in the same `adult_solid` group and from the same creator, calls it TSG and flags nonsense, splice, disruption and deletion. The literature supports both — amplification and PEST-domain mutations activate NOTCH3 in ovarian and triple-negative breast cancer, while inactivating NOTCH-family mutations occur in a quarter of small cell lung cancers and restoring Notch signalling *suppresses* SCLC. One `likelihoodType` per gene cannot be right for NOTCH3. On top of that sits the specific trap this review was asked to test, and NOTCH3 is the textbook case of it: **a truncation that removes the C-terminal PEST domain is activating, not loss of function**, so `reportNonsense=TRUE` under `likelihoodType=TSG` can invert the meaning of the variant it reports. And NOTCH3 is the CADASIL gene, whose constitutional alleles are stereotyped recurrent missense changes — exactly what a tumour-only hotspot flag will pick up.
+NOTCH3 is a real cancer gene whose sign depends on the tissue, and both signs have been encoded here without saying so. Adult solid curation calls it ONCO and reports hotspot, missense and amplification. A competing classification in the same `adult_solid` group calls it TSG and reports nonsense, splice, disruption and deletion. The literature supports both — amplification and PEST-domain mutations activate NOTCH3 in ovarian and triple-negative breast cancer, while inactivating NOTCH-family mutations occur in a quarter of small cell lung cancers and restoring Notch signalling *suppresses* SCLC. One `likelihoodType` per gene cannot be right for NOTCH3. On top of that sits the specific trap this review was asked to test, and NOTCH3 is the textbook case of it: **a truncation that removes the C-terminal PEST domain is activating, not loss of function**, so `nonsense` under `likelihoodType=TSG` can invert the meaning of the variant it reports. And NOTCH3 is the CADASIL gene, whose constitutional alleles are stereotyped recurrent missense changes — exactly what a tumour-only hotspot flag will pick up.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-03 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-09
 
-## Panel claims
+*Verdict changed from `mixed-signals` to `established` on 2026-12-09.* The earlier value was inherited from the retired `contested` label and said the wrong thing: no publication was found arguing NOTCH3 is a passenger, and the two signs are the field's own reading, which OncoKB encodes directly as ONCOGENE_AND_TSG. The genuine problems with this gene are about which flag means what, and they are recorded per event.
 
-`gene_context.py` reports a class disagreement, and unusually it is *within* the adult solid group.
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | hotspot, missense, amplification; expression (`reportHighExpression`, 3.0.0 only) |
-| `adult_solid` | TSO500_AS 2.3.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, truncating, disruption, amplification, deletion |
-
-NOTCH3 is absent from Hartwig_AS 5.34 (created 2024-08-26) and present from 2.0.0 (2025-04-10) onwards, so it was **added**. It is absent from the IntOGen haematological panel — which matters, because the cleanest activating NOTCH3 evidence is in T-cell acute lymphoblastic leukaemia.
+| CancerMine | listed | ONCO/TSG | Oncogene/Tumor_Suppressor; 3 of 18 entries reach the threshold, best 4 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | in NCG as a CANDIDATE only -- 7 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | listed | — | ClinVar pathogenic: 106 locus/loci (p.Y2244, p.A2233fs, p.P2231fs, p.Y2221, ...) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO/TSG | Gene Type: ONCOGENE_AND_TSG |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | absent | — | — |
 
 ## Gene class by cancer type
 
@@ -40,11 +53,11 @@ That is not a weak contradiction to be averaged away. It is the same sign flip t
 
 **No myeloid evidence, and CADASIL is not a cancer predisposition.** NOTCH3 searched against the MDS, myeloproliferative and acute myeloid leukaemia MeSH terms returns four records, none of them a NOTCH3 driver claim; the only one naming NOTCH3 in a myeloid context is a single donor-cell-leukaemia report. On the germline side, the CADASIL alleles are cysteine-altering changes in the extracellular EGF repeats [PMID:11706120](https://pubmed.ncbi.nlm.nih.gov/11706120/), [PMID:8878478](https://pubmed.ncbi.nlm.nih.gov/8878478/) and that is a cerebral small-vessel arteriopathy, not a cancer predisposition syndrome: each of the NCBI Gene aliases (`CADASIL`, `CASIL`, `IMF2`, `CARASIL1`, `FPLD1`, `LMNS`) searched against leukaemia, lymphoma, myeloma and myelodysplasia terms returned zero records, and `CADASIL` with cancer-risk, malignancy, neoplasm or predisposition terms returns seven records, none of them a cancer-incidence study. No `germline` class is warranted here.
 
-No panel in this repository lists NOTCH3 in the haematological group — the IntOGen haematological panel omits it — so these classes describe what the literature supports rather than a claim under test. The gap is worth recording, because T-ALL is where NOTCH3 activation is best characterised structurally and the only setting with a NOTCH3-selective agent behind it.
+NOTCH3 is not listed in the haematological group here, so these classes describe what the literature supports rather than a claim under test. The gap is worth recording, because T-ALL is where NOTCH3 activation is best characterised structurally and the only setting with a NOTCH3-selective agent behind it.
 
 ### Paediatric — ONCO (moderate confidence), and the evidence is leukaemia evidence
 
-Transgenic mice expressing intracellular Notch3 under the lck promoter develop aggressive multicentric T-cell lymphomas with high penetrance, with sustained NF-kappaB activation [PMID:10880446](https://pubmed.ncbi.nlm.nih.gov/10880446/). In human disease, sequencing the negative regulatory region (NRR) and PEST coding regions of NOTCH3 identified tumour-associated mutations that activate signalling; inhibitory antibodies showed potent anti-leukaemic activity in cell lines and xenografts carrying NOTCH3 activating mutations; 2 of 40 primary T-ALL samples showed active NOTCH3 signalling, as did 12 of 24 patient-derived orthotopic xenograft models, two of them with NOTCH3 activation *without* NOTCH1 activation [PMID:27157619](https://pubmed.ncbi.nlm.nih.gov/27157619/). The ITCC ONCO call is right for this setting, and the activating mutations sit in two specific regions.
+Transgenic mice expressing intracellular Notch3 under the lck promoter develop aggressive multicentric T-cell lymphomas with high penetrance, with sustained NF-kappaB activation [PMID:10880446](https://pubmed.ncbi.nlm.nih.gov/10880446/). In human disease, sequencing the negative regulatory region (NRR) and PEST coding regions of NOTCH3 identified tumour-associated mutations that activate signalling; inhibitory antibodies showed potent anti-leukaemic activity in cell lines and xenografts carrying NOTCH3 activating mutations; 2 of 40 primary T-ALL samples showed active NOTCH3 signalling, as did 12 of 24 patient-derived orthotopic xenograft models, two of them with NOTCH3 activation *without* NOTCH1 activation [PMID:27157619](https://pubmed.ncbi.nlm.nih.gov/27157619/). The paediatric ONCO call is right for this setting, and the activating mutations sit in two specific regions.
 
 NOTCH3 does not appear among the findings reported for the 961-tumour paediatric solid and brain tumour landscape [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/); the paediatric evidence is T-ALL evidence.
 
@@ -52,7 +65,7 @@ NOTCH3 does not appear among the findings reported for the 961-tumour paediatric
 
 ### truncating — mixed (high)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid (TSO500_AS), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting (as an activating event)**
 
@@ -68,11 +81,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid (TSO500_AS), paed
 - a stop in or just upstream of the **C-terminal PEST domain** removes the degron that limits the half-life of the cleaved intracellular domain. More signalling. Gain of function. This is the classic NOTCH lesion, first characterised in NOTCH1, where over 50% of T-ALLs carry activating mutations of the heterodimerisation and/or PEST domains [PMID:15472075](https://pubmed.ncbi.nlm.nih.gov/15472075/);
 - a stop in the **extracellular EGF repeats or elsewhere upstream** destroys the receptor. Less signalling. Loss of function. This is what the SCLC and squamous literature describes.
 
-A boolean `reportNonsense` cannot express that, and `likelihoodType=TSG` on TSO500_AS 2.3.0 asserts the second reading for every NOTCH3 truncation it reports. For a PEST-domain stop in a breast or ovarian tumour, that is the wrong sign, and it is the actionable one — PEST-mutant tumours are the ones reported as gamma-secretase-inhibitor sensitive.
+A boolean `nonsense` cannot express that, and a `likelihoodType=TSG` call asserts the second reading for every NOTCH3 truncation it reports. For a PEST-domain stop in a breast or ovarian tumour, that is the wrong sign, and it is the actionable one — PEST-mutant tumours are the ones reported as gamma-secretase-inhibitor sensitive.
 
 ### amplification — supporting (high)
 
-Flags: `reportAmplification` · Groups: adult_solid (Hartwig_AS), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -83,11 +96,11 @@ Flags: `reportAmplification` · Groups: adult_solid (Hartwig_AS), paediatric
 
 - None found. No publication was found arguing that the 19p13.12 amplicon is a passenger.
 
-Well supported, with a dependency experiment behind it, and it assumes gain of function. The four Hartwig adult panels set it, as does ITCC_PEAD; TSO500_AS does not.
+Well supported, with a dependency experiment behind it, and it assumes gain of function. Adult solid and paediatric settings report it; the competing TSG classification does not.
 
 ### hotspot — mixed (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -98,11 +111,11 @@ Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
 
 - Every CADASIL mutation identified results in the loss or gain of one cysteine residue within an EGF-like repeat, so the most recurrent NOTCH3 amino-acid changes in any database are germline alleles of a hereditary small-vessel arteriopathy — [PMID:11706120](https://pubmed.ncbi.nlm.nih.gov/11706120/), [PMID:8878478](https://pubmed.ncbi.nlm.nih.gov/8878478/)
 
-`mixed` for a reason that is practical rather than biological. Recurrent activating NOTCH3 positions do exist and are worth reporting. But NOTCH3's *most* recurrent substitutions are the CADASIL cysteine changes in the extracellular EGF repeats, and a hotspot list built from aggregated variant frequencies can inherit them. In a tumour-only assay such as TSO500_AS, a CADASIL allele will be called somatic.
+`mixed` for a reason that is practical rather than biological. Recurrent activating NOTCH3 positions do exist and are worth reporting. But NOTCH3's *most* recurrent substitutions are the CADASIL cysteine changes in the extracellular EGF repeats, and a hotspot list built from aggregated variant frequencies can inherit them. In a tumour-only assay, a CADASIL allele will be called somatic.
 
 ### missense — mixed (moderate)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -117,7 +130,7 @@ The sign flips by tissue, and a missense call carries no information about which
 
 ### expression — mixed (moderate)
 
-Flags: `reportHighExpression` · Groups: adult_solid (Hartwig_AS 3.0.0)
+Groups: adult_solid
 
 **Supporting**
 
@@ -132,7 +145,7 @@ High NOTCH3 means dependency in ovarian serous carcinoma and low NOTCH3 is the a
 
 ### deletion — untested (low)
 
-Flags: `reportDeletion` · Groups: adult_solid (TSO500_AS), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -142,7 +155,7 @@ No cohort reporting recurrent somatic homozygous deletion of NOTCH3 in cancer wa
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid (TSO500_AS), paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -152,7 +165,7 @@ The only structural NOTCH3 event located is a BRD4–NOTCH3 fusion, described in
 
 ## Evidence against
 
-Searched deliberately, and for this gene the refuting half is as well developed as the supporting half — which is why the verdict is `contested` rather than `established`. `NOTCH3[Title] AND tumor suppressor[Title]` returns three papers and all three are genuine suppressor claims in different diseases: senescence control in breast cancer and melanoma [PMID:23610446](https://pubmed.ncbi.nlm.nih.gov/23610446/), medullary thyroid carcinoma [PMID:25512616](https://pubmed.ncbi.nlm.nih.gov/25512616/), and a non-canonical tumour-suppressive NOTCH3 activity recovered in chronic lymphocytic leukaemia [PMID:32570839](https://pubmed.ncbi.nlm.nih.gov/32570839/). The strongest refutation of a blanket ONCO call is the SCLC genome study, where NOTCH-family mutations are inactivating in a quarter of tumours and forcing Notch activity suppresses the disease [PMID:26168399](https://pubmed.ncbi.nlm.nih.gov/26168399/).
+Searched deliberately, and for this gene the refuting half is as well developed as the supporting half — which is why the verdict is `mixed-signals` rather than `established`. `NOTCH3[Title] AND tumor suppressor[Title]` returns three papers and all three are genuine suppressor claims in different diseases: senescence control in breast cancer and melanoma [PMID:23610446](https://pubmed.ncbi.nlm.nih.gov/23610446/), medullary thyroid carcinoma [PMID:25512616](https://pubmed.ncbi.nlm.nih.gov/25512616/), and a non-canonical tumour-suppressive NOTCH3 activity recovered in chronic lymphocytic leukaemia [PMID:32570839](https://pubmed.ncbi.nlm.nih.gov/32570839/). The strongest refutation of a blanket ONCO call is the SCLC genome study, where NOTCH-family mutations are inactivating in a quarter of tumours and forcing Notch activity suppresses the disease [PMID:26168399](https://pubmed.ncbi.nlm.nih.gov/26168399/).
 
 Searched under aliases as well: NOTCH3's only widely used alternative designations are disease names (CADASIL, CASIL), and those searches return the cerebrovascular literature, which is the germline hazard recorded above rather than a cancer literature.
 
@@ -207,9 +220,9 @@ Citation metadata from PubMed.
     "NOTCH 3"
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
-  "generated": "2026-12-03",
-  "verdict": "contested",
-  "summary": "NOTCH3 flips sign by tissue: amplification at 19p13.12 and PEST-domain mutations activate it in ovarian serous and triple-negative breast cancer, while inactivating NOTCH-family mutations occur in 25% of small cell lung cancers and forcing Notch activity suppresses that disease. No single likelihoodType can be right, and the panels encode both - Hartwig calls it ONCO, TSO500 calls it TSG in the same cancer type group. The sharpest practical problem is that a PEST-domain truncation removes a negative regulatory domain and is activating, so reportNonsense under TSG inverts the variant's meaning; CADASIL cysteine alleles are a second, germline hazard for the hotspot and missense flags.",
+  "generated": "2026-12-09",
+  "verdict": "established",
+  "summary": "NOTCH3 is an established cancer gene whose sign flips by tissue: amplification at 19p13.12 and PEST-domain mutations activate it in ovarian serous and triple-negative breast cancer, while inactivating NOTCH-family mutations occur in 25% of small cell lung cancers and forcing Notch activity suppresses that disease. OncoKB annotates it ONCOGENE_AND_TSG, so the dual sign is the field's position and belongs per event rather than in the whole-gene verdict. The sharpest practical problem is that a PEST-domain truncation removes a negative regulatory domain and is activating, so nonsense under TSG inverts the variant's meaning; CADASIL cysteine alleles are a second, germline hazard for the hotspot and missense flags - and CACAO's NOTCH3 listing proves to be almost entirely those alleles rather than cancer hotspots.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -262,10 +275,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -280,13 +289,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:26168399"
       ],
-      "note": "A NOTCH3 truncation has two opposite meanings decided by where the stop falls: a stop in or just upstream of the C-terminal PEST domain removes the degron limiting the half-life of the cleaved intracellular domain and activates the receptor, as in triple-negative breast cancer and in the heterodimerisation-plus-PEST pattern of NOTCH1 in T-ALL. A stop in the extracellular EGF repeats destroys the receptor, the inactivating pattern seen in a quarter of small cell lung cancers where Notch activity suppresses the disease. A boolean reportNonsense cannot express that, and TSO500_AS 2.3.0 asserts the loss-of-function reading for every NOTCH3 truncation by setting likelihoodType=TSG."
+      "note": "A NOTCH3 truncation has two opposite meanings decided by where the stop falls: a stop in or just upstream of the C-terminal PEST domain removes the degron limiting the half-life of the cleaved intracellular domain and activates the receptor, as in triple-negative breast cancer and in the heterodimerisation-plus-PEST pattern of NOTCH1 in T-ALL. A stop in the extracellular EGF repeats destroys the receptor, the inactivating pattern seen in a quarter of small cell lung cancers where Notch activity suppresses the disease. A boolean nonsense cannot express that, and a likelihoodType=TSG call asserts the loss-of-function reading for every NOTCH3 truncation."
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -298,13 +304,10 @@ Citation metadata from PubMed.
         "PMID:25564152"
       ],
       "refuting": [],
-      "note": "Well supported and unambiguously a gain-of-function flag. A 19p13.12 amplicon was found in 6 of 31 high-grade ovarian serous carcinomas with Notch3 the most overexpressed gene in the minimal interval, copy number correlated with protein across 111 tumours, and both a gamma-secretase inhibitor and Notch3 siRNA suppressed amplified lines but not low-Notch3 lines. Focal NOTCH3 amplification was also reported in TCGA breast cancer, and the flag is set by the four Hartwig adult panels and by ITCC_PEAD but not by TSO500_AS."
+      "note": "Well supported and unambiguously a gain-of-function flag. A 19p13.12 amplicon was found in 6 of 31 high-grade ovarian serous carcinomas with Notch3 the most overexpressed gene in the minimal interval, copy number correlated with protein across 111 tumours, and both a gamma-secretase inhibitor and Notch3 siRNA suppressed amplified lines but not low-Notch3 lines. Focal NOTCH3 amplification was also reported in TCGA breast cancer, and the event is reported in adult solid and paediatric settings but not under the competing TSG classification."
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -323,9 +326,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -343,9 +343,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -358,13 +355,10 @@ Citation metadata from PubMed.
         "PMID:23610446",
         "PMID:25512616"
       ],
-      "note": "Tumour-type conditional in both directions. High NOTCH3 marks the amplified, Notch3-dependent high-grade ovarian serous carcinomas in which inhibition kills the cells, while low NOTCH3 is the adverse feature elsewhere: expression is significantly decreased in primary breast cancer and melanoma with restoration inducing senescence, and medullary thyroid carcinomas lack active Notch3 with reinstatement suppressing proliferation. Only Hartwig_AS 3.0.0 sets the flag, and the panel row records no tumour-type condition."
+      "note": "Tumour-type conditional in both directions. High NOTCH3 marks the amplified, Notch3-dependent high-grade ovarian serous carcinomas in which inhibition kills the cells, while low NOTCH3 is the adverse feature elsewhere: expression is significantly decreased in primary breast cancer and melanoma with restoration inducing senescence, and medullary thyroid carcinomas lack active Notch3 with reinstatement suppressing proliferation. Only the latest adult solid revision reports the event, and no tumour-type condition is recorded with it."
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -377,9 +371,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -391,313 +382,136 @@ Citation metadata from PubMed.
       "note": "The only structural NOTCH3 event found is a BRD4-NOTCH3 fusion, reported in one lung adenocarcinoma case and counted in 87 of 233,804 specimens (0.04%), predominantly gynaecological. The breakpoint analysis in that report argues the preserved functional domains are BRD4's, and no functional work tests NOTCH3's contribution. That is a frequency observation, not evidence that a NOTCH3 structural variant drives anything."
     }
   ],
-  "panel_claims": {
-    "gene": "NOTCH3",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "amplification",
-          "expression",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Oncogene/Tumor_Suppressor; 3 of 18 entries reach the threshold, best 4 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "in NCG as a CANDIDATE only -- 7 supporting screen(s), no Canonical Cancer Driver row, and the criterion asks for known cancer genes",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "listed",
+      "role": "",
+      "detail": "ClinVar pathogenic: 106 locus/loci (p.Y2244, p.A2233fs, p.P2231fs, p.Y2221, ...)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Gene Type: ONCOGENE_AND_TSG",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:16778208",

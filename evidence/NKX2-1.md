@@ -1,20 +1,33 @@
 # NKX2-1 — evidence as a cancer driver
 
-NKX2-1 — better known in pathology as TTF-1 — is the master transcription factor of lung and thyroid lineage, and it is the clearest genuine dual-role gene in this batch. Amplified at 14q13.3 it is a lineage-survival oncogene that lung adenocarcinoma cells depend on; lost, it releases the same tumours into a poorly differentiated, metastatic, mucinous state. Both readings are supported by primary work, and the panels in this repository have split along exactly that line: four Hartwig adult panels call it ONCO and flag amplification, while TSO500_AS and the ITCC paediatric panel call it TSG and flag the loss events. Neither is wrong. What is missing is anywhere in the panel files that says which direction a given flag assumes — and a second problem that only bites the tumour-only assay: every characterised NKX2-1 *point* mutation and whole-gene deletion in the published literature is **germline**, causing brain–lung–thyroid syndrome.
+NKX2-1 — better known in pathology as TTF-1 — is the master transcription factor of lung and thyroid lineage, and it is the clearest genuine dual-role gene in this batch. Amplified at 14q13.3 it is a lineage-survival oncogene that lung adenocarcinoma cells depend on; lost, it releases the same tumours into a poorly differentiated, metastatic, mucinous state. Both readings are supported by primary work, and the curated calls split along exactly that line: adult solid curation calls it ONCO and reports amplification, while a competing adult classification and paediatric curation call it TSG and report the loss events. Neither is wrong. What is missing is anything that records which direction a given event assumes — and a second problem that only bites the tumour-only assay: every characterised NKX2-1 *point* mutation and whole-gene deletion in the published literature is **germline**, causing brain–lung–thyroid syndrome.
 
-**Verdict:** `contested` · **Reviewed:** 2026-12-03 · **Panels listing it:** 6
+**Verdict:** `established` · **Reviewed:** 2026-12-09
 
-## Panel claims
+*Verdict changed from `mixed-signals` to `established` on 2026-12-09.* The earlier value came from a mechanical migration of the retired `contested` label and misread this gene. `mixed-signals` means the published work does not line up behind the claim; here it lines up precisely, on the finding that NKX2-1 acts in both directions depending on the event and the histology - a conclusion the cited authors state outright and CancerMine records independently. The disagreement is between the panels, and it is carried per event below.
 
-`gene_context.py` reports the class disagreement, and it runs between vendors and groups rather than between versions.
+## Resource coverage
 
-| Cancer type group | Panels | Class | Events flagged |
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | ONCO | amplification; expression (`reportHighExpression`, 3.0.0 only) |
-| `adult_solid` | TSO500_AS 2.3.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-| `paediatric` | ITCC_PEAD 1.0.0 | TSG | hotspot, missense, truncating, disruption, deletion |
-
-NKX2-1 is absent from Hartwig_AS 5.34 (created 2024-08-26) and present from 2.0.0 (2025-04-10) onwards: it was **added**, and the whole-genome and targeted panels from the same creator then disagreed about what it is. It is absent from the IntOGen haematological panel.
+| CancerMine | listed | ONCO/TSG | Oncogene/Tumor_Suppressor; 4 of 17 entries reach the threshold, best 23 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 2 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | listed | — | listed, no role assigned |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | listed | — | on the panel's gene list (via OncoKB list) |
+| MSK-IMPACT Heme | listed | — | on the panel's gene list (via OncoKB list) |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | listed | — | listed, no role assigned |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | listed | — | on the panel's gene list (via OncoKB list) |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -32,13 +45,13 @@ No panel in this repository lists NKX2-1 in the haematological group, so no haem
 
 ### Paediatric — no cancer evidence found (low confidence)
 
-No paediatric cancer cohort implicating NKX2-1 was found, and NKX2-1 does not appear among the findings reported for the 961-tumour paediatric pan-cancer landscape [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/). The ITCC TSG call is recorded here as `tsg` because that is the direction the adult loss-of-function literature points, but it should be read as **untested in children** rather than as supported. The paediatric NKX2-1 literature that does exist is constitutional and non-malignant: heterozygous loss-of-function variants — one complete gene deletion, one missense and three nonsense — cause choreoathetosis, hypothyroidism and pulmonary disease presenting in infancy and early childhood [PMID:11854319](https://pubmed.ncbi.nlm.nih.gov/11854319/). That is the opposite of a reason to report NKX2-1 loss as a paediatric somatic driver.
+No paediatric cancer cohort implicating NKX2-1 was found, and NKX2-1 does not appear among the findings reported for the 961-tumour paediatric pan-cancer landscape [PMID:29489754](https://pubmed.ncbi.nlm.nih.gov/29489754/). The paediatric TSG call is recorded here as `tsg` because that is the direction the adult loss-of-function literature points, but it should be read as **untested in children** rather than as supported. The paediatric NKX2-1 literature that does exist is constitutional and non-malignant: heterozygous loss-of-function variants — one complete gene deletion, one missense and three nonsense — cause choreoathetosis, hypothyroidism and pulmonary disease presenting in infancy and early childhood [PMID:11854319](https://pubmed.ncbi.nlm.nih.gov/11854319/). That is the opposite of a reason to report NKX2-1 loss as a paediatric somatic driver.
 
 ## Events
 
 ### amplification — supporting (high)
 
-Flags: `reportAmplification` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -50,11 +63,11 @@ Flags: `reportAmplification` · Groups: adult_solid
 
 - None found. The suppressor literature argues about *loss* of NKX2-1, never that the amplicon is a passenger.
 
-This flag assumes gain of function, it is set only by the four Hartwig adult panels, and it is the best-supported claim made about this gene anywhere in the repository. It is also tumour-type specific: the amplification is a lung (and to a lesser extent thyroid) event, not a pan-cancer one.
+This event assumes gain of function, it is reported in adult solid tumours only, and it is the best-supported claim made about this gene anywhere here. It is also tumour-type specific: the amplification is a lung (and to a lesser extent thyroid) event, not a pan-cancer one.
 
 ### expression — supporting (high)
 
-Flags: `reportHighExpression` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting**
 
@@ -65,11 +78,11 @@ Flags: `reportHighExpression` · Groups: adult_solid
 
 - None found, but read the direction carefully: *low* NKX2-1 is the adverse feature in the progression literature [PMID:21471965](https://pubmed.ncbi.nlm.nih.gov/21471965/), [PMID:23523371](https://pubmed.ncbi.nlm.nih.gov/23523371/).
 
-`reportHighExpression=TRUE` in Hartwig_AS 3.0.0 is well supported as a dependency marker. The thing worth writing down is that this gene's expression is informative in **both** directions and the panel can only flag one of them: a high call means a lineage-dependent, probably amplified, well-differentiated tumour; the absence of a call in an NKX2-1-negative tumour is also meaningful and is invisible to the flag.
+`expression`, added in the latest adult solid revision, is well supported as a dependency marker. The thing worth writing down is that this gene's expression is informative in **both** directions and only one of them can be reported: a high call means a lineage-dependent, probably amplified, well-differentiated tumour; the absence of a call in an NKX2-1-negative tumour is also meaningful and is invisible to the flag.
 
 ### deletion — mixed (moderate)
 
-Flags: `reportDeletion` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -85,7 +98,7 @@ Flags: `reportDeletion` · Groups: adult_solid, paediatric
 
 ### truncating — mixed (moderate)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -96,11 +109,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
 
 - The published NKX2-1 nonsense variants are germline: three nonsense and one frameshift-type insertion among five patients with choreoathetosis, hypothyroidism and pulmonary disease — [PMID:11854319](https://pubmed.ncbi.nlm.nih.gov/11854319/)
 
-The mechanism is right — truncating NKX2-1 is loss of function, and loss of function is tumour-promoting in the mouse models — so this is *not* the activating-truncation trap that catches NOTCH and EPOR. The problem is different and more mundane: there is no published somatic NKX2-1 truncating cohort in human cancer, while there is a well-populated germline one. In a tumour-only assay such as TSO500, an NKX2-1 nonsense call is more likely to be a constitutional brain–lung–thyroid allele than a somatic driver.
+The mechanism is right — truncating NKX2-1 is loss of function, and loss of function is tumour-promoting in the mouse models — so this is *not* the activating-truncation trap that catches NOTCH and EPOR. The problem is different and more mundane: there is no published somatic NKX2-1 truncating cohort in human cancer, while there is a well-populated germline one. In a tumour-only assay, an NKX2-1 nonsense call is more likely to be a constitutional brain–lung–thyroid allele than a somatic driver.
 
 ### missense — mixed (low)
 
-Flags: `reportMissense` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -114,7 +127,7 @@ Both characterised NKX2-1 missense variants are **germline**, and they point in 
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -124,7 +137,7 @@ No recurrent somatic NKX2-1 hotspot residue has been published. The one recurren
 
 ### disruption — untested (low)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting / Refuting**
 
@@ -179,9 +192,9 @@ Citation metadata from PubMed.
     "Nkx2-1"
   ],
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
-  "generated": "2026-12-03",
-  "verdict": "contested",
-  "summary": "NKX2-1 (TTF-1) is a genuine dual-role gene: amplified at 14q13.3 in about 12% of lung adenocarcinomas it is a lineage-survival oncogene those tumours depend on, while loss of its function drives dedifferentiation, a mucinous gastric-like program and metastasis in mouse models. The panels have split along that line - Hartwig ONCO with amplification, TSO500 and ITCC TSG with the loss events - and neither is wrong, but nothing records which direction each flag assumes. Separately, every characterised NKX2-1 point mutation and whole-gene deletion in the literature is germline, causing brain-lung-thyroid syndrome.",
+  "generated": "2026-12-09",
+  "verdict": "established",
+  "summary": "NKX2-1 (TTF-1) is established as a cancer gene and is the clearest genuine dual-role case in this set: amplified at 14q13.3 in about 12% of lung adenocarcinomas it is a lineage-survival oncogene those tumours depend on, while loss of its function drives dedifferentiation, a mucinous gastric-like program and metastasis in mouse models. Both readings rest on primary work and CancerMine independently records the same Oncogene/Tumor_Suppressor role, so the two signs belong per event rather than in the whole-gene verdict. The curated calls split along that line - ONCO with amplification in adult solid tumours, TSG with the loss events under a competing adult classification and in paediatric cancers - and neither is wrong, but nothing records which direction each event assumes. Separately, every characterised NKX2-1 point mutation and whole-gene deletion in the literature is germline, causing brain-lung-thyroid syndrome.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -223,9 +236,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -237,13 +247,10 @@ Citation metadata from PubMed.
         "PMID:17616654"
       ],
       "refuting": [],
-      "note": "The best-supported claim made about this gene anywhere in the repository, and it assumes gain of function. 14q13.3 amplification is the most common focal event among 57 recurrent events in 371 lung adenocarcinomas, at about 12% of samples; the amplicon is specific to lung among tumour types; amplified lines overexpress the protein and are killed by siRNA knockdown; and TTF-1-expressing adenocarcinoma lines show a lineage-specific survival dependency on sustained expression. Set only by the four Hartwig adult panels."
+      "note": "The best-supported claim made about this gene anywhere here, and it assumes gain of function. 14q13.3 amplification is the most common focal event among 57 recurrent events in 371 lung adenocarcinomas, at about 12% of samples; the amplicon is specific to lung among tumour types; amplified lines overexpress the protein and are killed by siRNA knockdown; and TTF-1-expressing adenocarcinoma lines show a lineage-specific survival dependency on sustained expression. Reported in adult solid tumours only."
     },
     {
       "event": "expression",
-      "panel_columns": [
-        "reportHighExpression"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -254,13 +261,10 @@ Citation metadata from PubMed.
         "PMID:18212743"
       ],
       "refuting": [],
-      "note": "Well supported as a dependency marker: adenocarcinoma lines that express TTF-1 require it for survival, and amplification raises both RNA and protein. The caveat worth recording is that NKX2-1 expression is informative in both directions and a high-expression flag can only see one of them - low or absent NKX2-1 marks the poorly differentiated, mucinous, metastasis-prone tumours, and that signal is invisible to this flag. Set only by Hartwig_AS 3.0.0."
+      "note": "Well supported as a dependency marker: adenocarcinoma lines that express TTF-1 require it for survival, and amplification raises both RNA and protein. The caveat worth recording is that NKX2-1 expression is informative in both directions and a high-expression flag can only see one of them - low or absent NKX2-1 marks the poorly differentiated, mucinous, metastasis-prone tumours, and that signal is invisible to this flag. Reported in the latest adult solid revision only."
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -279,10 +283,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -296,13 +296,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:11854319"
       ],
-      "note": "Mechanistically consistent rather than inverted: truncating NKX2-1 is loss of function, and loss of function is tumour-promoting in the mouse models, so this is not the activating-truncation trap seen with NOTCH or EPOR. The problem is evidential \u2014 no somatic NKX2-1 truncating cohort in human cancer was found, while the germline series is well populated, with three nonsense alleles and an insertion among five patients with choreoathetosis, hypothyroidism and pulmonary disease. In a tumour-only assay an NKX2-1 nonsense call is more likely constitutional than somatic."
+      "note": "Mechanistically consistent rather than inverted: truncating NKX2-1 is loss of function, and loss of function is tumour-promoting in the mouse models, so this is not the activating-truncation trap seen with NOTCH or EPOR. The problem is evidential — no somatic NKX2-1 truncating cohort in human cancer was found, while the germline series is well populated, with three nonsense alleles and an insertion among five patients with choreoathetosis, hypothyroidism and pulmonary disease. In a tumour-only assay an NKX2-1 nonsense call is more likely constitutional than somatic."
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -319,9 +316,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -334,9 +328,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -348,249 +339,136 @@ Citation metadata from PubMed.
       "note": "No publication describing a recurrent structural rearrangement of NKX2-1 in cancer was found under NKX2-1, TITF1 or TTF-1. The structural events described at this locus are copy-number events, principally the 14q13.3 amplicon."
     }
   ],
-  "panel_claims": {
-    "gene": "NKX2-1",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "expression",
-            "label": "Expression outlier",
-            "columns": {
-              "reportHighExpression": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "tso500-2.3.0",
-        "name": "TSO500_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "illumina",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/illumina/tso500-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "true"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "true"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true",
-              "reportSplice": "true"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "true"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0",
-          "tso500-2.3.0"
-        ],
-        "classes": [
-          "onco",
-          "tsg"
-        ],
-        "events": [
-          "amplification",
-          "expression",
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO/TSG",
+      "detail": "Oncogene/Tumor_Suppressor; 4 of 17 entries reach the threshold, best 23 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 2 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "listed",
+      "role": "",
+      "detail": "listed, no role assigned",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:17982442",

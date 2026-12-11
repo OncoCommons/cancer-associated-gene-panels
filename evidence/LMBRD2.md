@@ -1,18 +1,8 @@
 # LMBRD2 — evidence as a cancer driver
 
-LMBRD2 encodes an evolutionarily ancient, ubiquitously expressed multi-pass transmembrane protein of the LMBR1 family. Four Hartwig adult solid panels list it as an oncogene with a single flag, `reportAmplification`. This review re-runs an earlier one under every symbol the gene carries — **DENBA, MLHNS, DKFZp434H2226**, the spelled-out *LMBR1 domain containing 2*, and the bare symbol without `[Title]` — because the first pass searched too narrowly. The widened search returned **no new cancer paper at all**: the two NCBI aliases are disease acronyms that collide with unrelated text from 2002, 2003 and later, and the HGNC clone-name alias returns nothing. What the re-review did change is the strength of the bystander explanation. LMBRD2 and SKP2 are now confirmed on the human reference to be immediate neighbours separated by 224 bp, and two further studies name SKP2 as the target of 5p amplification in glioblastoma and myxofibrosarcoma. The verdict stays `insufficient` — nobody has published positive evidence that LMBRD2 is a passenger either — but the panel call now has a well-documented alternative explanation sitting 224 bases away.
+LMBRD2 encodes an evolutionarily ancient, ubiquitously expressed multi-pass transmembrane protein of the LMBR1 family. In adult solid tumours it is listed as an oncogene with a single reported event, `amplification`. This review re-runs an earlier one under every symbol the gene carries — **DENBA, MLHNS, DKFZp434H2226**, the spelled-out *LMBR1 domain containing 2*, and the bare symbol without `[Title]` — because the first pass searched too narrowly. The widened search returned **no new cancer paper at all**: the two NCBI aliases are disease acronyms that collide with unrelated text from 2002, 2003 and later, and the HGNC clone-name alias returns nothing. What the re-review did change is the strength of the bystander explanation. LMBRD2 and SKP2 are now confirmed on the human reference to be immediate neighbours separated by 224 bp, and two further studies name SKP2 as the target of 5p amplification in glioblastoma and myxofibrosarcoma. The verdict stays `insufficient` — nobody has published positive evidence that LMBRD2 is a passenger either — but the call now has a well-documented alternative explanation sitting 224 bases away.
 
-**Verdict:** `insufficient` · **Reviewed:** 2026-12-04 · **Panels listing it:** 4
-
-## Panel claims
-
-| Cancer type group | Panels | Class | Events flagged |
-| --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 5.34 / 2.0.0 / 2.2.0 / 2.3.0 | ONCO | amplification |
-
-A single flag and a single class, identical across four releases. LMBRD2 is absent from TSO500_AS 2.3.0, from the ITCC paediatric panel and from the IntOGen haematological panel. Ordering the Hartwig releases by `panelCreated` — 5.34 (2024-08-26), 2.0.0 (2025-04-10), 2.2.0 (2025-08-02), 2.3.0 (2025-12-11), 3.0.0 (2026-09-01) — **LMBRD2 is absent from 3.0.0**, the most recent release. It has already been dropped, and nothing in this review argues for putting it back.
-
-The minimal flag set is worth noticing in its own right. `reportAmplification` alone, with no point-mutation or structural flags, is the signature of a gene that entered a driver list through a copy-number analysis rather than through a mutation-significance analysis. That narrows the question considerably: the only claim to test is whether focal LMBRD2 amplification has a published consequence.
+**Verdict:** `insufficient` · **Reviewed:** 2026-12-04
 
 ## Aliases searched
 
@@ -29,6 +19,29 @@ Recorded here because the verdict is negative, and a negative verdict is only wo
 | `C5orf36` | searched in the **previous** review | 2 records, about postaxial polydactyly and bile-duct methylation. **C5orf36 is not an LMBRD2 alias.** NCBI and HGNC both assign it to KIAA0825 (GeneID 285600, 5q15, alias PAPA10). The earlier review's one "alias" search was searching a different gene on a different arm of chromosome 5. |
 
 Total new cancer-relevant yield from the alias pass: zero papers. For this gene the narrow query was not the reason the evidence looked thin; the evidence is thin.
+
+## Resource coverage
+
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
+
+| Resource | Status | Role | What it says |
+| --- | --- | --- | --- |
+| CancerMine | absent | — | no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in the OncoKB cancer gene list |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in the OncoKB cancer gene list |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT | absent | — | not in the OncoKB cancer gene list |
+| MSK-IMPACT Heme | absent | — | not in the OncoKB cancer gene list |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | not in the OncoKB cancer gene list |
+| FoundationOne Heme | absent | — | not in the OncoKB cancer gene list |
 
 ## Gene class by cancer type
 
@@ -52,7 +65,7 @@ No panel in this repository lists LMBRD2 in the paediatric group, so no paediatr
 
 ### amplification — untested (moderate)
 
-Flags: `reportAmplification` · Groups: adult_solid
+Groups: adult_solid
 
 **Supporting / Refuting**
 
@@ -104,7 +117,7 @@ Citation metadata from PubMed.
   ],
   "generated": "2026-12-04",
   "verdict": "insufficient",
-  "summary": "Four Hartwig adult solid panels report LMBRD2 amplification as an oncogenic event, but no publication describes LMBRD2 amplification or any cancer phenotype for this gene under any of its symbols (LMBRD2, DENBA, MLHNS, DKFZp434H2226). LMBRD2 ends 224 bp before SKP2 on GRCh38, and SKP2 is the named target of 5p amplification in several tumour types, so the likeliest explanation for the call is amplicon adjacency rather than selection on LMBRD2.",
+  "summary": "Adult solid curation reports LMBRD2 amplification as an oncogenic event, but no publication describes LMBRD2 amplification or any cancer phenotype for this gene under any of its symbols (LMBRD2, DENBA, MLHNS, DKFZp434H2226). LMBRD2 ends 224 bp before SKP2 on GRCh38, and SKP2 is the named target of 5p amplification in several tumour types, so the likeliest explanation for the call is amplicon adjacency rather than selection on LMBRD2.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -139,9 +152,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "adult_solid"
       ],
@@ -152,116 +162,136 @@ Citation metadata from PubMed.
       "note": "No publication reports LMBRD2 amplification in a human tumour under any symbol. LMBRD2 ends 224 bp before SKP2 on GRCh38 (chr5:36,098,406-36,151,886 vs 36,152,110-36,193,529), and SKP2 is explicitly identified as the target of 5p amplification in glioblastoma (PMID:16232199) and myxofibrosarcoma (PMID:22322669); untested rather than refuting because no paper has analysed LMBRD2 amplification and called it a passenger."
     }
   ],
-  "panel_claims": {
-    "gene": "LMBRD2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-5.34",
-        "name": "Hartwig_AS",
-        "version": "5.34",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-5.34.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "true"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-5.34"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "no non-Driver entry in CancerMine (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the OncoKB cancer gene list",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:32820033",

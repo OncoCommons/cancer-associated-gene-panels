@@ -1,19 +1,31 @@
 # HMGA2 — evidence as a cancer driver
 
-HMGA2 (HGNC:5009, high mobility group AT-hook 2, previously HMGIC, 12q14.3) is a small non-histone chromatin architectural protein. It is an oncogene, and the way it is activated is unusually specific: a breakpoint in intron 3 separates the three exons encoding the AT-hook DNA-binding domains from the 3'UTR, and the 3'UTR is what carries the let-7 microRNA sites that normally keep the protein switched off. Lose the 3'UTR — by translocation, by fusion to any of many partners, or by truncation — and an intact, functional HMGA2 protein is expressed at levels it should never reach. **This is a structural event, not a point mutation.** Hartwig_AS 3.0.0 flags exactly one thing for HMGA2 in adult solid tumours, `reportDisruption`, and on this evidence that is the right call and a well-targeted one. The ITCC paediatric panel flags four events, of which hotspot and missense have no oncological basis at all — the HMGA2 point-mutation literature is about constitutional short stature, not cancer, and it describes loss of function.
+HMGA2 (HGNC:5009, high mobility group AT-hook 2, previously HMGIC, 12q14.3) is a small non-histone chromatin architectural protein. It is an oncogene, and the way it is activated is unusually specific: a breakpoint in intron 3 separates the three exons encoding the AT-hook DNA-binding domains from the 3'UTR, and the 3'UTR is what carries the let-7 microRNA sites that normally keep the protein switched off. Lose the 3'UTR — by translocation, by fusion to any of many partners, or by truncation — and an intact, functional HMGA2 protein is expressed at levels it should never reach. **This is a structural event, not a point mutation.** In adult solid tumours exactly one event is reported for HMGA2, `disruption`, and on this evidence that is the right call and a well-targeted one. In paediatric cancers four events are reported, of which hotspot and missense have no oncological basis at all — the HMGA2 point-mutation literature is about constitutional short stature, not cancer, and it describes loss of function.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-02 · **Panels listing it:** 2
+**Verdict:** `established` · **Reviewed:** 2026-12-02
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` finds HMGA2 in two groups and two panels, both calling it `ONCO`. HMGA2 is the newest addition of the five genes reviewed in this batch: it appears only in Hartwig_AS 3.0.0 and in no earlier Hartwig panel, and not in TSO500_AS 2.3.0.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 3.0.0 | ONCO | disruption |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, disruption, amplification |
-
-Both panels agree on the class, and the class is right. The disagreement that matters is about which events to report.
+| CancerMine | listed | ONCO | Oncogene; 6 of 32 entries reach the threshold, best 6 citations (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | listed | — | NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries |
+| COSMIC CGC tier 1 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | unchecked | — | in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too. |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -41,7 +53,7 @@ The paediatric evidence this review located is a single case: whole-genome SNP g
 
 ### disruption — supporting (moderate)
 
-Flags: `reportDisruption` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -54,11 +66,11 @@ Flags: `reportDisruption` · Groups: adult_solid, paediatric
 
 - None found.
 
-This is the right event for this gene and it is the only event Hartwig_AS 3.0.0 flags. The direction is `supporting` without qualification; the confidence is `moderate` rather than `high` only because the large, replicated cohorts are in benign mesenchymal tumours and the malignant adult solid evidence is a small number of reports. One practical implication for the maintainers: the functionally meaningful breakpoint is intronic (intron 3), separating the coding exons from the 3'UTR, so a disruption call that requires a coding-sequence break, or that treats a 3'UTR-only breakpoint as non-coding and therefore uninteresting, will miss the canonical lesion.
+This is the right event for this gene and it is the only one reported in adult solid tumours. The direction is `supporting` without qualification; the confidence is `moderate` rather than `high` only because the large, replicated cohorts are in benign mesenchymal tumours and the malignant adult solid evidence is a small number of reports. One practical implication for the maintainers: the functionally meaningful breakpoint is intronic (intron 3), separating the coding exons from the 3'UTR, so a disruption call that requires a coding-sequence break, or that treats a 3'UTR-only breakpoint as non-coding and therefore uninteresting, will miss the canonical lesion.
 
 ### amplification — mixed (low)
 
-Flags: `reportAmplification` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -73,7 +85,7 @@ The one study is cited on both sides deliberately. HMGA2 copy gain is real and r
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -87,7 +99,7 @@ No recurrent somatic coding hotspot in HMGA2 has been reported in any tumour typ
 
 ### missense — refuting (moderate)
 
-Flags: `reportMissense` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -158,7 +170,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene GeneID:8091 \"Also known as\" (E-utilities esummary), read 2026-12-07",
   "generated": "2026-12-02",
   "verdict": "established",
-  "summary": "HMGA2 is an established oncogene activated by a structural event: an intron 3 breakpoint separates its AT-hook coding exons from the let-7-containing 3'UTR, so an intact protein escapes microRNA repression and is massively over-expressed. Hartwig_AS 3.0.0 flags disruption alone, which is exactly right; the paediatric panel's missense flag is mechanistically backwards, since every characterised HMGA2 small variant is a loss-of-function allele causing short stature, not cancer.",
+  "summary": "HMGA2 is an established oncogene activated by a structural event: an intron 3 breakpoint separates its AT-hook coding exons from the let-7-containing 3'UTR, so an intact protein escapes microRNA repression and is massively over-expressed. Adult solid reporting flags disruption alone, which is exactly right; the paediatric missense event is mechanistically backwards, since every characterised HMGA2 small variant is a loss-of-function allele causing short stature, not cancer.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -210,9 +222,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -230,9 +239,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -249,9 +255,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -263,9 +266,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -280,105 +280,136 @@ Citation metadata from PubMed.
       "note": "Mechanistically backwards for this gene: HMGA2 is oncogenic through over-expression of an intact AT-hook protein that has escaped let-7 repression, while every characterised HMGA2 small variant is a constitutional loss-of-function allele causing short stature (Silver-Russell syndrome, isolated GH deficiency, 12q14 microdeletion)."
     }
   ],
-  "panel_claims": {
-    "gene": "HMGA2",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "disruption"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "disruption",
-          "amplification"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Oncogene; 6 of 32 entries reach the threshold, best 6 citations (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "listed",
+      "role": "",
+      "detail": "NCG known cancer gene: 1 Canonical Cancer Driver row(s) across 1 supporting entries",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "unchecked",
+      "role": "",
+      "detail": "in COSMIC CGC v99 per the OncoKB mirror, but the tier is not given there -- open the Census entry to split tier 1 from tier 2 Confirmed present in the ICGC Census export too.",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": ""
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:17322030",

@@ -1,19 +1,31 @@
 # EPOR — evidence as a cancer driver
 
-EPOR encodes the erythropoietin receptor. It is a real and well-characterised cancer gene, but in leukaemia: rearrangements that truncate its cytoplasmic tail produce a hyperactive receptor and cause B-cell acute lymphoblastic leukaemia in mice. Four Hartwig adult solid panels list EPOR as a tumour suppressor with a single flag, `reportNonsense`. That call has the mechanism backwards — EPOR truncation is a gain of function, which is precisely why it was first described in a congenital polycythemia, a disease of too much signalling. The ITCC paediatric panel calls it ONCO, which is right, and then attaches four more flags that nothing supports.
+EPOR encodes the erythropoietin receptor. It is a real and well-characterised cancer gene, but in leukaemia: rearrangements that truncate its cytoplasmic tail produce a hyperactive receptor and cause B-cell acute lymphoblastic leukaemia in mice. In adult solid tumours EPOR is called a tumour suppressor with a single event, `nonsense`. That call has the mechanism backwards — EPOR truncation is a gain of function, which is precisely why it was first described in a congenital polycythemia, a disease of too much signalling. The paediatric call is ONCO, which is right, and then attaches four more events that nothing supports.
 
-**Verdict:** `established` · **Reviewed:** 2026-12-02, haematological section added 2026-12-07 · **Panels listing it:** 5
+**Verdict:** `established` · **Reviewed:** 2026-12-02, haematological section added 2026-12-07
 
-## Panel claims
+## Resource coverage
 
-`gene_context.py` reports that the panels do not agree on this gene's class, and the split runs along the group boundary.
+Checked on 2026-12-10 with `scripts/resource_hits.py`. Each row is what the resource itself says, quoted rather than interpreted.
 
-| Cancer type group | Panels | Class | Events flagged |
+| Resource | Status | Role | What it says |
 | --- | --- | --- | --- |
-| `adult_solid` | Hartwig_AS 2.0.0 / 2.2.0 / 2.3.0 / 3.0.0 | TSG | truncating (`reportNonsense` only) |
-| `paediatric` | ITCC_PEAD 1.0.0 | ONCO | hotspot, missense, truncating, disruption, amplification, deletion |
-
-EPOR is absent from Hartwig_AS 5.34, from TSO500_AS 2.3.0, and — the omission that matters most — from the IntOGen haematological panel.
+| CancerMine | absent | — | in CancerMine but BELOW the threshold: 1 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations) |
+| Network of Cancer Genes | absent | — | not in NCG |
+| COSMIC CGC tier 1 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| CACAO hotspots | absent | — | no entry in cacao.grch38.bed (all four entry kinds) |
+| CPSR superpanel | absent | — | not in the membership table |
+| COSMIC CGC tier 2 | absent | — | not in COSMIC CGC v99 per the OncoKB mirror |
+| AZ300 | unchecked | — | no public per-gene list under a stable URL |
+| Familial Cancer | unchecked | — | no public per-gene list under a stable URL |
+| OncoKB | listed | ONCO | Gene Type: ONCOGENE |
+| MSK-IMPACT | absent | — | — |
+| MSK-IMPACT Heme | absent | — | — |
+| Peter Mac CCP | absent | — | not in the membership table |
+| Illumina TSO500 | absent | — | not in the membership table |
+| Tempus xT | unchecked | — | no public per-gene list under a stable URL |
+| FoundationOne CDx | absent | — | — |
+| FoundationOne Heme | listed | — | on the panel's gene list (via OncoKB list) |
 
 ## Gene class by cancer type
 
@@ -55,7 +67,7 @@ Whichever way that argument settles, it does not produce a tumour suppressor. Th
 
 ### truncating — mixed (high)
 
-Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
+Groups: adult_solid, paediatric
 
 **Supporting**
 
@@ -66,11 +78,11 @@ Flags: `reportNonsense`, `reportSplice` · Groups: adult_solid, paediatric
 
 - No functional EpoR detectable in 209 human tumour cell lines across 16 tumour types; no ESA-induced receptor activation in the highest-expressing lines — [PMID:20124514](https://pubmed.ncbi.nlm.nih.gov/20124514/)
 
-`mixed` because the same event is well supported in one group and unsupported in the other. The sentence the maintainers need is this: **EPOR truncation is activating.** `reportNonsense` under `likelihoodType=TSG` is not a marginal call, it is the wrong sign.
+`mixed` because the same event is well supported in one group and unsupported in the other. The sentence the maintainers need is this: **EPOR truncation is activating.** `nonsense` under `likelihoodType=TSG` is not a marginal call, it is the wrong sign.
 
 ### disruption — supporting (high)
 
-Flags: `reportDisruption` · Groups: paediatric
+Groups: paediatric
 
 **Supporting**
 
@@ -80,11 +92,11 @@ Flags: `reportDisruption` · Groups: paediatric
 
 - None found.
 
-The best-supported flag on any panel for this gene, and only the paediatric panel sets it. An adult panel that sets `reportNonsense` alone cannot see the event that actually defines EPOR as a cancer gene.
+The best-supported flag on any panel for this gene, and only the paediatric panel sets it. An adult panel that sets `nonsense` alone cannot see the event that actually defines EPOR as a cancer gene.
 
 ### hotspot — untested (moderate)
 
-Flags: `reportSomaticHotspot` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -94,7 +106,7 @@ There is no published EPOR hotspot residue in cancer. What recurs is the region 
 
 ### missense — untested (low)
 
-Flags: `reportMissense` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -104,7 +116,7 @@ EPOR missense mutations are published, but as germline causes of congenital eryt
 
 ### amplification — untested (moderate)
 
-Flags: `reportAmplification` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -114,7 +126,7 @@ Raised EPOR levels in ALL come from rearrangement to an immunoglobulin locus and
 
 ### deletion — untested (moderate)
 
-Flags: `reportDeletion` · Groups: paediatric
+Groups: paediatric
 
 **Supporting / Refuting**
 
@@ -172,7 +184,7 @@ Citation metadata from PubMed.
   "aliases_source": "NCBI Gene (E-utilities esummary), cross-checked against this file by repository audit 2026-12-04",
   "generated": "2026-12-02",
   "verdict": "established",
-  "summary": "EPOR is an established cancer gene in haematological malignancy: rearrangements that truncate its cytoplasmic tail and place it under immunoglobulin-enhancer control define a subset of Philadelphia chromosome-like B-ALL in children and adults, cause ALL in mice and select patients for a JAK inhibitor, and EPOR/JAK2 amplification marks a TP53-mutated pure erythroid leukaemia. The truncation is a gain of function — it removes the SHP-1-binding negative regulatory domain — so the Hartwig adult solid panels' TSG call with reportNonsense has the mechanism backwards, and the adult solid claim itself is unsupported.",
+  "summary": "EPOR is an established cancer gene in haematological malignancy: rearrangements that truncate its cytoplasmic tail and place it under immunoglobulin-enhancer control define a subset of Philadelphia chromosome-like B-ALL in children and adults, cause ALL in mice and select patients for a JAK inhibitor, and EPOR/JAK2 amplification marks a TP53-mutated pure erythroid leukaemia. The truncation is a gain of function — it removes the SHP-1-binding negative regulatory domain — so the adult solid TSG call with nonsense reporting has the mechanism backwards, and the adult solid claim itself is unsupported.",
   "cancer_types": [
     {
       "group": "adult_solid",
@@ -223,10 +235,6 @@ Citation metadata from PubMed.
   "events": [
     {
       "event": "truncating",
-      "panel_columns": [
-        "reportNonsense",
-        "reportSplice"
-      ],
       "groups": [
         "adult_solid",
         "paediatric"
@@ -240,13 +248,10 @@ Citation metadata from PubMed.
       "refuting": [
         "PMID:20124514"
       ],
-      "note": "Supporting, emphatically, in leukaemia: truncation of the EPOR cytoplasmic tail removes the receptor's negative regulatory domain, and expressing truncated EPOR in mouse B cell progenitors induced ALL in vivo; the same class of C-terminal truncation had established that gain-of-function mechanism twenty years earlier as the cause of primary familial and congenital polycythemia, by increasing erythroid progenitor sensitivity to EPO. Refuting in adult solid tumours: no functional EpoR was detectable in 209 human tumour cell lines, so there is no substrate there for a truncation to act on. The crucial point for the panels is that EPOR truncation is activating, which makes reportNonsense under likelihoodType=TSG a mode-of-action error rather than a borderline call."
+      "note": "Supporting, emphatically, in leukaemia: truncation of the EPOR cytoplasmic tail removes the receptor's negative regulatory domain, and expressing truncated EPOR in mouse B cell progenitors induced ALL in vivo; the same class of C-terminal truncation had established that gain-of-function mechanism twenty years earlier as the cause of primary familial and congenital polycythemia, by increasing erythroid progenitor sensitivity to EPO. Refuting in adult solid tumours: no functional EpoR was detectable in 209 human tumour cell lines, so there is no substrate there for a truncation to act on. The crucial point for the panels is that EPOR truncation is activating, which makes nonsense under likelihoodType=TSG a mode-of-action error rather than a borderline call."
     },
     {
       "event": "disruption",
-      "panel_columns": [
-        "reportDisruption"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -256,13 +261,10 @@ Citation metadata from PubMed.
         "PMID:26859458"
       ],
       "refuting": [],
-      "note": "The best-supported flag on the paediatric panel, and arguably the most important one for this gene: the driver event in Ph-like ALL is a structural rearrangement of EPOR, not a point mutation. Four different rearrangements were described. Only the paediatric panel sets this flag; the adult panels, which set reportNonsense alone, would miss the event entirely."
+      "note": "The best-supported flag on the paediatric panel, and arguably the most important one for this gene: the driver event in Ph-like ALL is a structural rearrangement of EPOR, not a point mutation. Four different rearrangements were described. Only the paediatric panel sets this flag; the adult panels, which set nonsense alone, would miss the event entirely."
     },
     {
       "event": "hotspot",
-      "panel_columns": [
-        "reportSomaticHotspot"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -274,9 +276,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "missense",
-      "panel_columns": [
-        "reportMissense"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -288,9 +287,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "amplification",
-      "panel_columns": [
-        "reportAmplification"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -302,9 +298,6 @@ Citation metadata from PubMed.
     },
     {
       "event": "deletion",
-      "panel_columns": [
-        "reportDeletion"
-      ],
       "groups": [
         "paediatric"
       ],
@@ -315,191 +308,136 @@ Citation metadata from PubMed.
       "note": "No cohort reporting recurrent EPOR deletion in cancer was found, and a deletion flag is mechanistically hard to reconcile with the gain-of-function role established in ALL."
     }
   ],
-  "panel_claims": {
-    "gene": "EPOR",
-    "panels": [
-      {
-        "panel": "hartwig-wgts-panel-2.0.0",
-        "name": "Hartwig_AS",
-        "version": "2.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.2.0",
-        "name": "Hartwig_AS",
-        "version": "2.2.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.2.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-2.3.0",
-        "name": "Hartwig_AS",
-        "version": "2.3.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-2.3.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "true"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "hartwig-wgts-panel-3.0.0",
-        "name": "Hartwig_AS",
-        "version": "3.0.0",
-        "group": "adult_solid",
-        "vendor": "hartwig",
-        "creator": "Hartwig Medical Foundation",
-        "file": "adult_solid/hartwig/hartwig-wgts-panel-3.0.0.DriverGenePanel.tsv",
-        "likelihoodType": "TSG",
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE"
-            }
-          }
-        ]
-      },
-      {
-        "panel": "itcc-pedcan",
-        "name": "ITCC_PEAD",
-        "version": "1.0.0",
-        "group": "paediatric",
-        "vendor": "itcc",
-        "creator": "ITCC",
-        "file": "paediatric/itcc/itcc-pedcan.DriverGenePanel.tsv",
-        "likelihoodType": "ONCO",
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          {
-            "event": "hotspot",
-            "label": "Recurrent somatic hotspot",
-            "columns": {
-              "reportSomaticHotspot": "TRUE"
-            }
-          },
-          {
-            "event": "missense",
-            "label": "Missense variant",
-            "columns": {
-              "reportMissense": "TRUE"
-            }
-          },
-          {
-            "event": "truncating",
-            "label": "Nonsense / frameshift / splice (loss of function)",
-            "columns": {
-              "reportNonsense": "TRUE",
-              "reportSplice": "TRUE"
-            }
-          },
-          {
-            "event": "disruption",
-            "label": "Structural disruption of the gene body",
-            "columns": {
-              "reportDisruption": "TRUE"
-            }
-          },
-          {
-            "event": "amplification",
-            "label": "Focal amplification",
-            "columns": {
-              "reportAmplification": "TRUE"
-            }
-          },
-          {
-            "event": "deletion",
-            "label": "Homozygous deletion",
-            "columns": {
-              "reportDeletion": "TRUE"
-            }
-          }
-        ]
-      }
-    ],
-    "by_group": [
-      {
-        "group": "adult_solid",
-        "panels": [
-          "hartwig-wgts-panel-2.0.0",
-          "hartwig-wgts-panel-2.2.0",
-          "hartwig-wgts-panel-2.3.0",
-          "hartwig-wgts-panel-3.0.0"
-        ],
-        "classes": [
-          "tsg"
-        ],
-        "events": [
-          "truncating"
-        ]
-      },
-      {
-        "group": "paediatric",
-        "panels": [
-          "itcc-pedcan"
-        ],
-        "classes": [
-          "onco"
-        ],
-        "events": [
-          "hotspot",
-          "missense",
-          "truncating",
-          "disruption",
-          "amplification",
-          "deletion"
-        ]
-      }
-    ]
-  },
+  "resources": [
+    {
+      "resource": "cancermine",
+      "status": "absent",
+      "role": "",
+      "detail": "in CancerMine but BELOW the threshold: 1 entries, best 1 citation(s), 0 reaching 3 (rule: >=2 entries at >=3 citations)",
+      "url": "http://bionlp.bcgsc.ca/cancermine/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "ncg",
+      "status": "absent",
+      "role": "",
+      "detail": "not in NCG",
+      "url": "http://network-cancer-genes.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier1",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cacao",
+      "status": "absent",
+      "role": "",
+      "detail": "no entry in cacao.grch38.bed (all four entry kinds)",
+      "url": "https://github.com/sigven/cacao",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cpsr",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://sigven.github.io/cpsr/articles/virtual_panels.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "cgc_tier2",
+      "status": "absent",
+      "role": "",
+      "detail": "not in COSMIC CGC v99 per the OncoKB mirror",
+      "url": "https://cancer.sanger.ac.uk/census",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "az300",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "familial_cancer",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "",
+      "checked_on": ""
+    },
+    {
+      "resource": "oncokb",
+      "status": "listed",
+      "role": "ONCO",
+      "detail": "Gene Type: ONCOGENE",
+      "url": "https://www.oncokb.org/cancer-genes",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_impact",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "mskcc_heme",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.mskcc.org/msk-impact",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "pmcc_ccp",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://www.petermac.org/",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "illumina_ts500",
+      "status": "absent",
+      "role": "",
+      "detail": "not in the membership table",
+      "url": "https://emea.illumina.com/products/by-type/clinical-research-products/trusight-oncology-500.html",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "tempus",
+      "status": "unchecked",
+      "role": "",
+      "detail": "no public per-gene list under a stable URL",
+      "url": "https://www.tempus.com/oncology/genomic-profiling/",
+      "checked_on": ""
+    },
+    {
+      "resource": "foundation_one",
+      "status": "absent",
+      "role": "",
+      "detail": "",
+      "url": "https://www.foundationmedicine.com/test/foundationone-cdx",
+      "checked_on": "2026-12-10"
+    },
+    {
+      "resource": "foundation_heme",
+      "status": "listed",
+      "role": "",
+      "detail": "on the panel's gene list (via OncoKB list)",
+      "url": "https://www.foundationmedicine.com/test/foundationone-heme",
+      "checked_on": "2026-12-10"
+    }
+  ],
   "sources": [
     {
       "id": "PMID:26859458",
